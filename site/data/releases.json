@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-01T02:29:31.932Z",
+ "generatedAt": "2026-12-01T06:15:02.809Z",
  "releases": [
   {
    "id": "claude-code@2.1.333",
@@ -1887,7 +1887,2504 @@
     }
    ],
    "hash": "a3da98381ac3",
-   "ko": null
+   "ko": {
+    "model": "codex-cli",
+    "summary": "`/code-review`가 기본 브랜치 루트의 `REVIEW.md`를 따르고, 워크플로에서 실행 중인 에이전트 하나만 중지할 수 있다. 모드 API와 CLI·VS Code의 안정성도 개선됐다.",
+    "items": [
+     "`/code-review`가 기본 브랜치 루트의 `REVIEW.md`를 따라 로컬 리뷰를 진행한다.",
+     "Claude가 워크플로의 실행 중인 에이전트 하나를 중지해도 나머지는 계속 실행된다.",
+     "사용자 지출 한도에 도달한 429 응답에 `error.details.error_code: spend_limit_reached`가 추가된다.",
+     "`CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP=1`로 느린 PowerShell 파서를 재시도 전에 멈춰 동시 실행을 막는다.",
+     "다른 세션에서 보류된 메시지가 답변 없이 만료되면 알림을 표시한다.",
+     "자체 호스팅 러너 기능에서 어떤 러너든 새 Claude Code 프로세스가 재개한 하위 에이전트에게 이전 미푸시 파일 변경이 사라졌을 수 있다고 한 번 알린다.",
+     "`claude plugin validate`에 플러그인이나 마켓플레이스 파일에 명시된 명령과 서버의 `Runs` 목록이 추가된다.",
+     "`/plugin`의 Built-in 탭에서 내장 플러그인을 그룹별 이름으로 보고 조직 설정에 따른 활성화 잠금 상태도 확인한다.",
+     "모드가 자체 기록을 `claude_code.plugin_event`로 OpenTelemetry 수집기에 보낼 수 있다.",
+     "`claude plugin validate --json`에 모드가 등록한 이름과 다른 이름을 등록할 수 있는 호출의 표시가 추가된다.",
+     "모드의 `$.prompt.submit`에 `consent`, `next.origin.isByPerson`에 사용자 시작 여부가 추가된다.",
+     "모드의 `$.prompt.submit`에 `wait: false`를 주면 프롬프트가 현재 턴의 다음 단계에 들어간다.",
+     "모드가 `CommandRow`로 명령의 슬래시 메뉴 라벨을 그릴 수 있다.",
+     "Claude Code 재시작 시 모드에 `session.end`가 발생하고, 플러그인 비활성화나 제거 시 이유 `unload`가 전달된다.",
+     "`$.state.set`의 `lasts: \"transcript\"` 값은 재개·분기·되감기·압축 후에도 유지된다.",
+     "모드가 이름 붙인 행에서 터미널이 `ui.render`를 발생시키고, 그리는 모드가 없으면 흐린 텍스트 한 줄을 표시한다.",
+     "`$.session.append` 행에 `name`과 `data`를 추가하고 `$.session.messages({ name })`으로 읽는다. 이름 있는 행은 내용이 없어도 된다.",
+     "`$.ui.render`로 모드가 그린 컴포넌트를 다른 모드가 감싸거나 스타일을 바꾸거나 대체할 수 있다.",
+     "모드의 `$.process`에 `terminal`과 `sandbox` 옵션이 추가된다.",
+     "모드의 `$.http.stream`은 응답을 스트리밍한다. `$.http.fetch`는 `{ base64 }` 본문, 최대 10분의 `timeoutMs`, `redirect: \"manual\"`을 지원한다.",
+     "모드의 `$.command.register`, `$.tool.register`, `$.agent.register` 반환값에 `dispose()`가 추가된다.",
+     "터미널 세션의 모드가 `$.session.messages({ id })`로 같은 프로젝트의 다른 저장된 세션을 읽을 수 있다.",
+     "모드가 `$.session.messages({ id })`로 최근 압축 이후 실행 중인 세션의 행과 각 핸들을 읽을 수 있다.",
+     "모드가 `Ask` 렌더 위치에서 도구 권한 요청 위에 설명을 그릴 수 있고 `AskUserQuestion` 렌더 속성에 `tool_use_id`가 추가된다.",
+     "모드가 턴 사이에 `$.session.load`로 대화를 재개·초기화·분기·되감기할 수 있다.",
+     "`/resume`, `/clear`, `/branch`, `/rewind`에서 모드가 거부할 수 있는 `session.load` 이벤트가 발생한다. `*`와 `session.*` 훅도 이를 받는다.",
+     "모드에 busy·waiting·idle 상태의 `session.state` 이벤트와 `$.session.info()`의 `state`가 추가된다. 기존 `*`와 `session.*` 훅도 이벤트를 받는다.",
+     "모드 Button의 단축키에 `/`와 `?` 같은 문장 부호를 지정할 수 있다.",
+     "터미널의 모드 `ui.key` 훅이 프롬프트·패널 등에서 누른 키를 전달·가로채거나 편집·이동 동작으로 바꿀 수 있다.",
+     "모드 파일 작업에 조건부 변경이 추가된다. `$.fs.stat`의 `version`을 `$.fs.write`와 `$.fs.remove`의 `ifVersion`에 쓴다.",
+     "모드에 `$.fs.remove`, `$.fs.rename`, `$.fs.copy`와 `$.fs.write`의 바이트 쓰기가 추가된다.",
+     "모드의 `$.store`에서 키 버전을 읽고 `ifVersion`으로 해당 버전일 때만 `set` 또는 `delete`할 수 있다.",
+     "`$.tool.register` 도구에 읽기 전용·동시 실행 안전성·파괴적 동작·코드 실행·검색 힌트·사용 시점·표시 제목 특성을 지정할 수 있다.",
+     "모드의 `tool.run` 응답에 `content`와 `isEnd`가 추가되어 텍스트·이미지 블록을 전달하고 턴을 끝낼 수 있다.",
+     "모드가 `Placeholder` 위치에서 빈 프롬프트의 예시 문구를 설정할 수 있다. `/plugin`의 \"Example prompts\"로 \"Try …\" 예시를 끌 수 있다.",
+     "모드의 `$.session.usage()`와 `session.measure`에 캐시 준비 상태·만료 시점·최근 실패 이유를 담은 `promptCache`가 추가된다.",
+     "모드가 `$.model.stream`으로 모델 응답을 생성 중에 조각별로 읽을 수 있다.",
+     "모드의 `$.model.complete`에 JSON 응답용 `schema`와 확장 사고용 `thinking`이 추가되고 결과에 응답 모델명이 포함된다.",
+     "모드가 `$.session.waitUntil`로 작업을 등록하면 `claude -p`와 SDK 실행이 종료 시 최대 30초 기다린다.",
+     "모드의 `$` 호출에서 `next.origin`에 `pluginId`와 해당 시 `isOfficial`이 추가된다. 이를 정확히 비교하는 테스트는 새 필드를 고려해야 한다.",
+     "모드가 `plugin: \"engine\"`의 읽기 전용 `$.state`에서 권한 모드·규칙·MCP 서버·터미널 포커스를 읽을 수 있다.",
+     "모드가 `plugin: \"engine\"`의 읽기 전용 `$.state`에서 로드된 플러그인을 읽을 수 있다.",
+     "`$.ui.toast`에 `place`, `key`, `priority`가 추가되어 알림 표시줄의 한 줄을 유지·교체·제거할 수 있다.",
+     "모드의 `$.ui.open`에 `wait`가 추가된다. 패널이 닫힐 때 `$.ui.close`에 전달한 `value`로 호출이 완료된다.",
+     "모드가 제공하는 명사의 메서드를 `async function*`로 스트리밍할 수 있다. 기본값 없는 두 번째 매개변수에는 `{ signal }`이 전달된다.",
+     "모드 명사 이벤트의 `next.origin`에 `agentId`와 `tool_use_id`가 추가되어 요청한 하위 에이전트나 도구 호출을 구분한다.",
+     "`/plugin`의 `Used by` 행에 모드가 제공하는 명사를 호출하는 모드가 표시된다.",
+     "macOS·Linux에서 `claude -p`의 파이프 출력 끝부분이 누락되던 문제를 고쳤다. 최대 30초 기다리고 읽지 못한 출력이 있으면 경고한다.",
+     "느리거나 멈춘 `git status` 때문에 첫 프롬프트·하위 에이전트·`-p`가 최대 10분 대기하던 문제를 고쳤다. 30초 뒤 계속한다.",
+     "토큰 수 요청이 응답하지 않을 때 큰 파일·MCP 결과·`@` 멘션·`/context`가 10분 이상 멈추던 문제를 고쳤다.",
+     "GET 스트림이 없는 HTTP MCP 서버나 프록시가 응답 없이 스트림을 닫으면 도구 호출이 최대 5분 멈추던 문제를 고쳤다.",
+     "Linux에서 빌드 등이 저장소 파일을 대량 생성·삭제할 때 메모리가 수 GB 늘고 CPU가 100%를 유지하던 문제를 고쳤다.",
+     "`/background` 또는 깨우기 후 계정에 없는 모델로 해석되어 백그라운드 세션에 모델 오류가 나던 문제를 고쳤다.",
+     "플러그인 언어 서버가 시작 중 종료되거나 응답하지 않아 턴이 멈추던 문제를 고쳤다. 종료 즉시 실패하고 무응답 호출은 기본 60초 후 포기한다.",
+     "클라우드·헤드리스 세션에서 표준 입력을 읽는 `!` 명령이 10분간 멈추던 문제를 고쳤다.",
+     "코드 2로 빠르게 종료하는 `asyncRewake` 훅의 무한 깨우기를 막았다. 8회 연속 후 중단하며 `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP`으로 변경한다.",
+     "`sandbox.failIfUnavailable` 설정에서 샌드박스 시작 실패 시 전체 화면 종료 또는 백그라운드 세션에 이유가 없던 문제를 고쳤다.",
+     "원격 세션 재시작 시 중지한 응답이 다시 실행되거나 재시작 중 중지한 메시지를 Claude가 보지 못하던 문제를 고쳤다.",
+     "여러 줄·인용 경로·`--input`을 쓴 `gh api`로 연 PR이 PR 수와 세션 링크에서 빠지던 문제를 고쳤다.",
+     "모델 대체 후 하위 에이전트가 훅과 셸 명령에 주 대화의 사고 수준을 보고하던 문제를 고쳤다.",
+     "하위 에이전트의 MCP 서버가 같은 이름의 다른 MCP 서버 도구 설명을 받던 문제를 고쳤다.",
+     "새로 추가되거나 갱신된 mTLS 클라이언트 인증서가 모델 요청에 전달되지 않던 문제를 고쳤다. 인증서 오류에 확인할 내용도 표시한다.",
+     "API가 첫 응답으로 \"overloaded\"를 보낼 때 `/model`과 SDK 모델 전환이 실패하던 문제를 고쳤다. 최대 2.5초 재시도한다.",
+     "저장된 프롬프트나 응답이 없는 세션에서 `CLAUDE_CODE_RESUME_INTERRUPTED_TURN`이 요청하지 않은 작업을 보내던 문제를 고쳤다.",
+     "시간 제한·취소·종료로 중단된 `awsAuthRefresh`나 `gcpAuthRefresh` 로그인을 완료로 처리하던 문제를 고쳤다.",
+     "실패한 편집 당시 없었다가 복원된 파일을 `/rewind`가 삭제하던 문제를 고쳤다.",
+     "재시작 후 Code 탭 세션이 이미 벗어난 worktree로 돌아가던 문제를 고쳤다.",
+     "zip에서 로드한 플러그인의 SessionEnd 훅이 종료 시 \"Plugin directory does not exist\"로 실패하던 문제를 고쳤다.",
+     "도구 실행 중 Esc를 누르면 중단된 도구 결과 없이 대기 메시지가 전송되던 문제를 고쳤다.",
+     "두 세션이 동시에 다운로드할 때 플러그인 마켓플레이스 추가·갱신이 실패하거나 마켓플레이스가 삭제·불완전해지던 문제를 고쳤다.",
+     "클립보드가 응답하지 않을 때 WSL·Windows 프롬프트가 \"Pasting…\"에 멈춰 Enter를 무시하던 문제를 고쳤다.",
+     "Windows에서 감시 중인 폴더 삭제 후 유휴 세션이 CPU 코어 하나를 모두 쓰던 문제를 고쳤다.",
+     "Windows의 일부 네트워크·가상 드라이브 루트에서 도구 호출이 거부되던 문제를 고쳤다.",
+     "Claude Desktop의 읽기 전용 보조 채팅이 언어 설정을 무시하던 문제를 고쳤다.",
+     "Remote Control의 자격 증명 거부 반복으로 CPU 사용량이 높아지거나 재연결 후 다른 기기의 Stop이 두 번 적용되던 문제를 고쳤다.",
+     "긴 세션에서 터미널 스크롤백 행이 사라지던 문제를 고쳤다. Windows의 큰 권한 요청이나 모션 축소 설정에서도 발생했다.",
+     "Claude Desktop Code 탭의 하위 에이전트에 앱이 거부하는 작업 목록·마무리 도구가 제공되던 문제를 고쳤다.",
+     "Claude가 명령으로 폴더를 바꾼 후 Desktop Code 탭의 `@` 멘션이 잘못된 파일을 첨부하거나 빠뜨리던 문제를 고쳤다.",
+     "Desktop Code 탭의 계획 모드에서 Rewind 후 계획이 사라지던 문제를 고쳤다.",
+     "시작 시 존재하지 않던 같은 폴더의 여러 감시 파일 중 하나에만 `FileChanged` 훅이 발생하던 문제를 고쳤다.",
+     "긴 프롬프트로 시작한 세션이 나열될 때 에이전트 보기의 입력이 느려지던 문제를 고쳤다.",
+     "파일을 살펴볼 수 없는 유휴 세션과 새 폴더·없는 경로의 `FileChanged` 훅에서 파일 감시가 CPU를 많이 쓰던 문제를 고쳤다.",
+     "화면 읽기 모드에서 에이전트 보기의 음성 입력이 입력 행을 계속 다시 그리던 문제를 고쳤다.",
+     "`--plugin-dir` 모드 폴더에 코드나 JSON이 아닌 빌드 파일이 많을 때 CPU 사용량이 높던 문제를 고쳤다.",
+     "`claude -p`의 훅·MCP 서버·언어 서버가 많은 출력이나 알림을 계속 내면 메모리가 무한히 늘던 문제를 고쳤다.",
+     "에이전트 팀 받은편지함의 읽기·쓰기 실패로 메시지가 손실되거나 팀원이 턴을 무한 반복하던 문제를 고쳤다.",
+     "WSL에서 `claude mcp add-from-claude-desktop`이 Windows용 Claude Desktop 서버를 찾지 못하거나 오래된 서버를 찾던 문제를 고쳤다.",
+     "워크플로 스크립트가 빠르게 로그를 반복할 때 메모리를 수 GB 쓰던 문제를 고쳤다.",
+     "OpenTelemetry 내용 로깅을 켠 긴 세션에서 특히 수집기가 느리거나 중단됐을 때 메모리가 수 GB 늘던 문제를 고쳤다.",
+     "언어 서버가 유휴 상태나 긴 명령 중 진단을 재게시하면 메모리가 늘고 다음 턴이 멈추던 문제를 고쳤다.",
+     "수천 개 IDE 진단이 있는 파일을 편집한 뒤 Ctrl+O로 기록을 열 때 멈추고 메모리를 많이 쓰던 문제를 고쳤다.",
+     "CLI가 잠시 멈추거나 전사 중 Space를 누르면 음성 입력이 시작되지 않거나 프롬프트를 보내거나 말을 잃던 문제를 고쳤다.",
+     "`!` 모드에서 탭 방식·자동 전송 음성 입력이 전사된 말을 즉시 셸 명령으로 실행하던 문제를 고쳤다.",
+     "좁은 터미널에서 모델 종료 경고가 잘리거나 높은 터미널에서 Ctrl+O 반복 후 전체 화면 상단이 비던 문제를 고쳤다.",
+     "백그라운드 실행 중 터미널·출력 파이프가 사라지면 `claude remote-control`이 중단되고 컴퓨터가 온라인으로 남던 문제를 고쳤다.",
+     "`/compact` 후 클라우드 세션의 마지막 상태와 한 줄 요약이 사라지던 문제를 고쳤다.",
+     "Windows 줄바꿈 파일의 규칙·스킬·명령·에이전트·출력 스타일 헤더에 따옴표 없는 콜론이나 glob이 있으면 무시되던 문제를 고쳤다.",
+     "홀수 바이트 UTF-16LE 파일 편집에서 마지막 바이트가 조용히 누락되던 문제를 고쳤다. Edit와 NotebookEdit가 이런 파일을 거부한다.",
+     "모드의 `session.compact` 훅이 자동 압축을 대체한 뒤 \"Running SessionStart hooks…\"가 턴 종료까지 남던 문제를 고쳤다.",
+     "팀원이 긴 명령이나 MCP 호출을 실행하는 동안 보기가 비어 보이던 문제를 고쳤다.",
+     "연결된 작업 여러 개를 동시에 삭제할 때 삭제한 작업이 다시 나타나던 문제를 고쳤다.",
+     "사용자 지정 헤더가 없는 서버에서 백그라운드 하위 에이전트가 작업을 기다릴 때 세션을 백그라운드로 옮기면 원격 MCP 도구가 두 번 실행되던 문제를 고쳤다.",
+     "일부 \"Always allow\" 규칙을 설정 파일에 저장하지 못해도 Desktop 등 SDK 호스트에 알리지 않던 문제를 고쳤다.",
+     "Google Cloud Agent Platform의 자격 증명이 없는 Desktop 세션에서 macOS가 로컬 네트워크 기기 검색 권한을 묻던 문제를 고쳤다. `GCE_METADATA_HOST`의 서버는 계속 사용한다.",
+     "클라우드 세션에서 늦은 권한 응답 후 읽기 전용 MCP 도구 호출을 건너뛰면 Claude가 반환값이 없다고 보고하던 문제를 고쳤다.",
+     "큰 이미지 여러 개를 동시에 읽을 때 메모리 사용량이 높던 문제를 고쳤다.",
+     "Claude 작동 중 입력한 프롬프트가 전송 전에 종료되면 대부분 기록에서 사라지던 문제를 고쳤다.",
+     "실행 중인 워크플로 에이전트에게 메시지를 보내면 워크플로 밖에 두 번째 복사본이 시작되던 문제를 고쳤다.",
+     "Windows에서 `/desktop`과 `claude --desktop`이 Desktop 창 없이 앱을 시작하던 문제를 고쳤다.",
+     "SendMessage가 팀 메시지 수신 시점을 잘못 알리던 문제를 고쳤다. 바쁜 팀원·리드는 턴 종료 후 읽고 팀원이 없는 리드는 `main`으로 보내야 한다.",
+     "세션 간 메시지 전송 중 일부 클라우드 세션이 오프라인 Remote Control 세션으로 표시되던 문제를 고쳤다.",
+     "서비스가 잠시 멈추면 클라우드·Remote Control 세션 메시지가 실패하던 문제를 고쳤다. 최대 1분 기다려 재시도한다.",
+     "일부 프록시 뒤에서 스트리밍 응답이 압축 해제 오류로 끝나던 문제를 고쳤다.",
+     "일부 보안 소프트웨어가 실행 중인 Windows 컴퓨터에서 충돌하던 문제를 고쳤다.",
+     "Google Cloud Agent Platform에서 자격 증명 실행 파일이 없거나 종료되면 요청이 멈추던 문제를 고쳤다.",
+     "새 아티팩트용 질문에 답한 뒤 Claude가 디자인 시스템 등 추가 질문을 하던 문제를 고쳤다.",
+     "활성화된 플러그인이 누락되지 않았는데도 클라우드 세션이 마켓플레이스를 가져올 수 없다고 경고하던 문제를 고쳤다.",
+     "Read 거부 규칙이 있을 때 Grep이 많은 파일과 일치하면 멈추던 문제를 고쳤다.",
+     "게이트웨이의 이미지·PDF 관련 400 오류가 전체 요청을 인용하면 멈추던 문제를 고쳤다.",
+     "로컬·SSH·WSL의 `/goal` 이후 Desktop Code 탭이 유휴 상태로 보이던 문제를 고쳤다.",
+     "Claude가 유휴 상태일 때 백그라운드 명령·에이전트가 끝나도 Desktop Code 탭에 새로고침 전까지 알림이 없던 문제를 고쳤다.",
+     "Git 요약이 플래그 값이나 문장 부호를 병합 브랜치로 표시하고 이미 병합·종료된 PR을 다시 보고하던 문제를 고쳤다.",
+     "Opus 4.8·Sonnet 5.5 이상에서 프롬프트 제안·`/btw`·`/recap` 같은 백그라운드 요청이 advisor를 참조하던 문제를 고쳤다.",
+     "클라우드 Cowork 세션의 Write·Edit·NotebookEdit가 연결 폴더를 마운트 경로로 지정할 때 파일 저장을 잘못 보고하던 문제를 고쳤다.",
+     "Linux에서 명령이 폴더를 제거하고 다시 만들면 Bash 편집 diff가 변경을 놓치던 문제를 고쳤다.",
+     "`/autofix-pr` 메시지의 클라우드 세션 중단 안내를 보관 안내로 바꿨다. 시작 중 Esc를 눌러도 실행됐을 수 있다고 알린다.",
+     "큰 git 저장소에서 명령이 폴더를 대량 제거·이동·생성하면 Linux 터미널이 멈추던 문제를 고쳤다.",
+     "큰 git 저장소에서 Linux 샌드박스 명령 후 일시 중지가 두 번 발생하던 문제를 고쳤다.",
+     "새 컴퓨터의 첫 세션에서 `/reload-plugins`·`plugin marketplace add`·백그라운드 업데이트가 선택적 의존성 하나만 설치하던 문제를 고쳤다.",
+     "동명 스킬 폴더가 있을 때 플러그인 스킬 이름이 세션마다 다른 스킬을 실행하던 문제를 고쳤다. `/plugin`에서 폴더 이름을 경고한다.",
+     "모드·설정 변경 후 모델에 전달되는 도구 설명이 오래된 채 남던 문제를 고쳤다. 주 대화 압축과 `/clear`에서 갱신한다.",
+     "Code Mode에서 큰 MCP 결과·명령 출력을 받는 호출이 많으면 실행 중과 종료 후 메모리를 많이 쓰던 문제를 고쳤다.",
+     "여러 백그라운드 명령이 있는 재시작 후, 실패한 턴 후, Remote Control 스킬 시작 시 앱에 내부 텍스트가 보이던 문제를 고쳤다.",
+     "`aws login`으로 로그인한 Bedrock 세션에서 토큰 갱신 후 `awsAuthRefresh`가 다시 실행되거나 만료로 보고되던 문제를 고쳤다.",
+     "자체 호스팅 러너의 긴 프로세스에서 세션 토큰 갱신 후 `git fetch`·`git push`가 실패하던 문제를 고쳤다. 래퍼는 토큰 파일의 복사본이나 단일 파일 마운트가 아닌 해당 폴더를 노출해야 한다.",
+     "`/code-review` 등 하위 에이전트 실행 후 `@`만 입력하면 파일 제안이 숨겨지던 문제를 고쳤다. 첫 글자를 입력하면 하위 에이전트 이름을 완성한다.",
+     "macOS 파일명 같은 분해된 악센트·가나·한글 텍스트가 ctrl+r 기록 검색에서 빠지던 문제를 고쳤다.",
+     "긴 도구 결과를 한꺼번에 접으면 전체 화면 모드가 충돌하던 문제를 고쳤다.",
+     "여러 패널을 열었을 때 ctrl+x가 화면의 패널 대신 숨은 패널로 전환하던 문제를 고쳤다.",
+     "다른 세션이나 스크립트의 메시지를 보류·해제·취소할 때 `claude remote-control` 터미널에 아무것도 보이지 않던 문제를 고쳤다.",
+     "SDK 호스트의 설정 저장이 자체 ConfigChange 훅에서 허용한 최신 파일 수정을 덮어쓰던 문제를 고쳤다.",
+     "설정 파일이 `/nix/store` 같은 크고 활발한 폴더로 연결되면 유휴 세션의 CPU 사용량이 높던 문제를 고쳤다.",
+     "macOS·Linux에서 시작 파일에 멈춘 셸이 Claude Code 종료 후에도 남아 CPU 코어를 쓰던 문제를 고쳤다.",
+     "완료된 작업으로 깨어난 유휴 백그라운드 세션이 종료되지 않아 프로세스가 며칠씩 남던 문제를 고쳤다.",
+     "`claude remote-control`이 변동이 없어도 매초 전체 상태를 로그나 systemd 저널에 쓰던 문제를 고쳤다.",
+     "모드가 긴 텍스트나 다른 `Code` 블록 옆에 `Code`를 그리면 충돌하거나 멈추던 문제를 고쳤다.",
+     "모드가 100ms 이내에 그리거나 답할 때 빈 행·스피너·턴 요약 등이 깜박이던 문제를 고쳤다. 프롬프트 텍스트 기준은 16ms다.",
+     "포그라운드에 남는 `$BROWSER`가 10분 후나 Claude Code 종료 시 닫히던 문제를 고쳤다.",
+     "코드 울타리 뒤에 응답 블록이 더 있으면 모드의 `CodeBlock`이 스크롤백에서 사라지거나 보낸 프롬프트가 숨겨지던 문제를 고쳤다.",
+     "모드의 `$.agent.spawn`에서 `cwd`가 무시되던 문제를 고쳤다. 지정 폴더에서 실행하거나 이유와 함께 생성 요청을 거부한다.",
+     "큰 git 저장소에서 Bash 편집 diff를 기다리는 시간을 개선했다. 빠른 성공 없이 8번 실패하면 해당 세션에서 재시도를 멈춘다.",
+     "macOS가 `sandbox_apply: Operation not permitted`로 샌드박스를 거부하면 다른 샌드박스일 가능성을 오류에 알린다.",
+     "터미널 세션·모드 로드 세션과 최근 세션이 많은 컴퓨터의 `/usage`에서 메모리 사용량을 개선했다.",
+     "화면 읽기 모드나 구문 강조를 끈 상태에서 긴 diff를 보여줄 때 멈춤과 높은 메모리 사용량을 개선했다.",
+     "Windows의 느린 컴퓨터에서 PowerShell 명령 대기 시간을, Git Bash에서 대부분 명령 훅의 시작 속도를 개선했다.",
+     "훅이 많은 긴 세션에서 도구 호출 중 입력 응답성을 개선했다.",
+     "Windows에서 이미지 붙여넣기 속도를 개선했다.",
+     "백그라운드 세션 시작 실패 진단을 개선했다. macOS·Linux의 `daemon.log`에 오류 시작 부분을 보이고 macOS 폴더 거부는 Privacy & Security를 안내한다.",
+     "느린 디스크에서 파일을 많이 쓰는 Bash 명령의 권한 확인 중 키·Esc·Ctrl+C 응답 속도를 개선했다. 자동 모드에도 적용된다.",
+     "파일 diff 계산 속도를 개선했으며 큰 파일 재작성에서 효과가 크다.",
+     "API가 크기 문제로 거부한 이미지 목록을 주면 해당 이미지만 제거하고 이후 턴에도 제거 상태를 유지한다.",
+     "Windows에서 git 플러그인 마켓플레이스 추가·갱신 중 다른 프로그램이 다운로드 파일을 사용하면 재시도한다.",
+     "Artifact 도구의 에셋 업로드 최대 크기를 20MiB에서 32MiB로 늘렸다.",
+     "Bedrock 모델 식별자 오류에서 `eu.` 같은 지역 접두사를 확인할 수 없으면 이유와 해결법을 안내한다.",
+     "`claude plugin validate`가 모드의 `$.command.register`·`$.tool.register`·`$.agent.register`에 명시된 이름을 나열한다.",
+     "`/diff`의 질문 버튼이 파일을 첨부하지 않을 때 이를 알린다.",
+     "모드가 로드된 경우 일치하지 않는 matcher의 훅이 관련 없는 호출·행·요청을 늦추지 않도록 했다.",
+     "일치하지 않는 `prompt.edit`·`prompt.autocomplete` 훅이 관련 없는 키 입력을 늦추지 않도록 했다.",
+     "시작 시와 `claude plugin validate`에서 모드 로드 속도를 개선했다.",
+     "`tool.call` matcher가 많은 모드의 타입 검사 속도를 검증기와 편집기에서 개선했다.",
+     "`claude plugin validate`가 프롬프트의 Enter를 가로챌 수 있는 `ui.key` 훅의 모드를 나열한다.",
+     "모드의 `$.session.authorize()`에서 저장된 claude.ai 로그인 핸들이 로그인 갱신 후에도 작동한다.",
+     "모드가 `ui.offer`로 \"Your issue has been closed\" 알림도 거절할 수 있다.",
+     "SDK 호스트 종료 후 하위 에이전트가 없으면 백그라운드 명령·감시·깨우기를 끝낸다. `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0`으로 제외하고 stream-json에는 `keep_alive` 행을 추가한다.",
+     "`--allowedTools`와 `--tools`에 목록을 여러 값으로 주면 일부 경우 실행이 중단된다. `--allowedTools \"Read,Edit,Write\"`처럼 한 값으로 준다.",
+     "압축 후 업로드·다운로드·저장된 도구 결과를 다시 첨부하지 않는다. 필요하면 Claude가 다시 읽는다.",
+     "OpenTelemetry 추적을 켠 세션에서도 Code Mode를 사용할 수 있고 코드의 각 도구 호출에 별도 span이 생긴다.",
+     "Team·Enterprise의 `/team-onboarding`은 claude.ai 로그인 세션에서만 팀 공유를 제안한다.",
+     "You should know 플러그인은 이전 세션의 주제를 다른 표현으로 다시 보여줄 수 있다. 같은 문구의 반복은 계속 제외한다.",
+     "자체 호스팅 러너에서 일부 Linux 호스트의 `SessionEnd` 훅이 시간 제한을 넘기면 시작한 백그라운드 프로그램도 종료한다.",
+     "macOS에서 상위 폴더부터 검색하면 Claude의 `find`·`grep`과 Desktop Code 탭의 Grep·Glob이 `~/Library/Containers`와 `~/Library/Group Containers`를 건너뛴다.",
+     "WSL의 `claude mcp add-from-claude-desktop`이 Windows 경로로 보이거나 설정되지 않은 변수를 쓰는 서버를 건너뛰고 이름과 가져오는 설정 파일을 알린다.",
+     "터미널 진행 막대·`/radio`·스피너 팁·탭 제목 상태 표시를 `/plugin`에서 끌 수 있는 내장 플러그인으로 옮겼다.",
+     "`/stickers`·`/radio`·기본 스피너 문구·예시 프롬프트·탭 제목 표시에는 관련 내장 플러그인이 실행 중이어야 한다. `spinnerTipsOverride`와 `spinnerVerbs`는 계속 표시된다.",
+     "내장 플러그인이 꺼졌거나 실행되지 않는 명령의 안내에 `/plugin`에 표시된 플러그인 이름을 넣는다.",
+     "`/compact` 출력은 `command` 대신 `compaction` 경로로 `session.append`에 도달한다. `command`에서 이 출력을 찾는 모드는 영향을 받는다.",
+     "`prompt.attachment` 훅의 첨부 변경·제외를 재개 시 다시 적용한다. 새 모드가 훅을 추가하거나 `$.ui.invalidate('prompt.attachment')`를 호출하면 다시 처리한다.",
+     "스피너와 턴 종료 문구를 `/plugin`에서 끌 수 있는 내장 모드로 옮겼다.",
+     "내장 verbs 모드가 `-p`·SDK·Desktop·IDE 확장에서도 실행된다. 비활성화하면 VS Code에서 내보낸 대화에도 적용된다.",
+     "명령 응답에는 작성한 플러그인만 표시한다.",
+     "VS Code 패널의 새 디자인을 시험하는 `claudeCode.newLook` 설정이 추가된다. 다시 로드하면 적용된다.",
+     "VS Code 대화에서 대체 모델이 응답하면 알림을 남긴다.",
+     "VS Code에서 Claude가 편집기로 볼 수 없는 파일을 덮어쓰면 diff 탭과 권한 요청에 알린다.",
+     "VS Code 패널이 표시할 수 없는 입력을 MCP 서버가 요청하면 알린다. 이전에는 조용히 거부됐다.",
+     "VS Code에 다른 세션의 보류 메시지를 거부·전달·항상 전달하는 Deny·Deliver·Always deliver 버튼이 추가된다.",
+     "Claude 앱 게이트웨이가 세션을 더 이상 받지 않을 때 VS Code 오류에 Sign in 링크가 추가된다.",
+     "VS Code의 \"Resolve in Terminal\"이 화면 읽기 사용자를 위해 터미널에서 화면 읽기 모드로 열리고 키보드 포커스를 옮긴다. 알림도 선택지를 가리지 않는다.",
+     "VS Code의 \"Sign in again\"이 로그아웃 완료 전에 로그인 화면을 열어 새 로그인을 지우던 문제를 고쳤다.",
+     "VS Code에서 에이전트 기록 파일이 없으면 기록이 비거나 한 응답의 여러 도구 호출·결과가 누락되던 문제를 고쳤다.",
+     "편집기가 패널 첫 로드 중 닫히면 VS Code 패널 스타일이 적용되지 않던 문제를 고쳤다.",
+     "VS Code 대화상자 주변 클릭·diff 검색창의 Escape·붙여넣기와 실행 취소가 입력 내용이나 뒤쪽 초안을 잘못 바꾸던 문제를 고쳤다.",
+     "VS Code에서 `Bash(*)` 같은 수동 권한 규칙을 제거할 때 \"rule not found\"가 뜨던 문제를 고쳤다.",
+     "Claude 시작 직후 VS Code MCP 서버 대화상자에 claude.ai 연결이 빠지거나 느린 로드 후 편집기 키보드 포커스를 빼앗던 문제를 고쳤다.",
+     "VS Code 명령 행이 사용자·훅·플러그인의 실행 전 호출 변경을 표시하지 않던 문제를 고쳤다.",
+     "VS Code Account & Usage가 인증 토큰을 \"Anthropic Console\"로 표시하던 문제를 고쳤다.",
+     "Claude가 계획을 쓰지 않았는데 VS Code 계획 카드가 \"Accept this plan?\"을 묻던 문제를 고쳤다.",
+     "VS Code에서 세션을 되감거나 분기하면 북마크가 사라지던 문제를 고쳤다.",
+     "원격 VS Code 창에서 백그라운드 터미널의 `@terminal` 멘션이 출력을 보내지 않던 문제를 고쳤다.",
+     "브라우저 없이 Claude in Chrome을 켰을 때 VS Code 배너가 \"Browser connected\"라고 하던 문제를 고쳤다.",
+     "확대·메뉴 열기·No 응답·접힌 도구 호출 열기 후 VS Code 대화가 입력창이나 권한 요청 뒤로 밀리거나 끝까지 스크롤되지 않던 문제를 고쳤다.",
+     "VS Code에서 전송 실패 시 피드백이 사라지고 저장 실패 시 샌드박스 패턴이 지워지던 문제를 고쳤다.",
+     "VS Code 로그인 시작 오류가 깜박이거나 중복·잔류하던 문제를 고쳤다. 화면 읽기에도 오류를 알린다.",
+     "VS Code에서 `/focus`가 사용 불가로 답하거나 슬래시 목록에 내부 명령이 보이고 `/usage-credits`가 `/usage`보다 앞서던 문제를 고쳤다.",
+     "창을 다시 로드한 뒤 보류 중인 편집의 VS Code diff 탭이 오류 페이지로 남던 문제를 고쳤다.",
+     "잘못된 타입의 도구 입력이 VS Code에서 실패 행 대신 \"Something went wrong\"으로 보이거나 에이전트 카드에서 패널을 중단시키던 문제를 고쳤다.",
+     "VS Code 플러그인 패널·팝업의 상태 행 이동, 뒤에 열리는 패널, 제목 너머로 열리는 큰 팝업을 고쳤다.",
+     "VS Code 입력창의 마이크 버튼 Enter·Space 무반응, Tab 후 인수 힌트 소실, 빈 파일 누락 시 알림 부재를 고쳤다.",
+     "Linux의 Orca가 1,000자 넘는 VS Code 응답·오류를 읽지 않던 문제를 고쳤다.",
+     "VS Code 에이전트 맵에서 이전 실행 보고서·원시 JSON·원시 태그 표시와 열린 행의 순서 변경을 고쳤다. 하위 에이전트 보고서에 Claude Code 메모도 추가된다.",
+     "VS Code에서 연 클라우드 세션이 과거 API 오류를 Claude에게 자신의 응답처럼 반복하던 문제를 고쳤다.",
+     "원격 창에서 Claude 탭으로 돌아와도 VS Code 입력창에 키보드 포커스가 없던 문제를 고쳤다.",
+     "느린 연결에서 VS Code 창을 열 때 로그아웃되던 한 원인을 고쳤다. 로그인 갱신에 최대 25초를 준다.",
+     "VS Code 자동 모드에서 백그라운드 에이전트 메시지가 보고서 대신 Claude용 텍스트로 열리던 문제를 고쳤다.",
+     "편집기 응답이 10~30초 걸릴 때 VS Code 편집 권한 요청의 Yes가 diff 탭 변경을 누락하던 문제를 고쳤다.",
+     "간격 없는 `/loop`가 창을 연 상태에서 세션 종료·재시작으로 멈추면 VS Code 채팅에 종료와 재시작 방법을 알린다.",
+     "VS Code에서 언어 없는 코드 블록의 svn·diff -u 패치를 복사하면 마지막 줄바꿈이 빠져 git apply가 거부하던 문제를 고쳤다.",
+     "Use Terminal 설정이 이미 켜졌는데 VS Code가 터미널 전환 배너를 보이던 문제를 고쳤다.",
+     "빈 `args`가 있는 Accept·Reject Proposed Changes 단축키가 VS Code에서 작동하지 않던 문제를 고쳤다.",
+     "VS Code 채팅 행의 Grep·Glob 개수, 중단 후 \"Thinking...\", 재개 후 \"No response requested.\", Windows 경로, 슬래시 명령 색상 코드 표시를 고쳤다.",
+     "settings.json의 `model`이 문자열이 아니면 VS Code 패널에 \"Something went wrong\"이 뜨던 문제를 고쳤다.",
+     "서버가 약 1분 안에 연결·실패해도 VS Code MCP 대화상자가 재개 전까지 \"Connecting…\"에 머물던 문제를 고쳤다.",
+     "VS Code의 `/plugin`이 Manage plugins 대신 `/plugin-authoring` 스킬을 실행하던 문제를 고쳤다.",
+     "좁거나 낮은 VS Code 패널에서 Modes 메뉴·자동 모드 카드가 잘리고 긴 질문이 첫 줄을 지나 스크롤되어 열리던 문제를 고쳤다.",
+     "VS Code 채팅 링크가 정확한 파일 대신 유사한 이름을 열거나 CRLF 파일의 여러 줄 편집 링크가 파일 맨 위를 열던 문제를 고쳤다.",
+     "대부분의 채팅에서 큰 편집마다 VS Code 패널이 약 5초 멈추던 문제를 고쳤다. 매우 큰 diff는 전체 줄이 변경으로 보일 수 있다.",
+     "Claude 시작 중 모델 둘을 연달아 선택하면 첫 VS Code 메시지가 첫 모델로 실행되던 문제를 고쳤다.",
+     "VS Code 창이 백그라운드일 때 완료된 응답에 읽지 않음 표시가 없던 문제를 고쳤다.",
+     "창 재로드 전까지 Desktop·터미널에서 시작한 세션이 VS Code 세션 목록에 빠지던 문제를 고쳤다.",
+     "제목이 같은 Claude 탭이 Restart Extensions 후 다시 열리지 않던 문제를 고쳤다. 다음 업데이트부터 적용된다.",
+     "VS Code의 Learn Claude Code 체크리스트 누락·좁은 팝업 잘림·단계 완료 표시 지연을 고쳤다.",
+     "VS Code에서 Option+Enter(Alt+Enter)가 줄바꿈 대신 메시지를 보내던 문제를 고쳤다.",
+     "VS Code로 이동한 세션의 취소 후 분기 부재·분기 알림 재등장·제목 소실·로컬 파일 링크 오류를 고쳤다.",
+     "Claude in Chrome 연결 실패나 설치 알림 미응답 때 VS Code의 `@browser` 메시지가 사라지던 문제를 고쳤다.",
+     "플러그인 옵션 저장 후 Manage plugins를 닫으면 VS Code 재시작 알림이 사라지던 문제를 고쳤다.",
+     "GitHub Copilot Chat 활성화·OpenTelemetry 내보내기 비활성화 환경이나 동일 변수 재설정 때 VS Code 새 채팅이 재시작되고 SessionStart 훅을 재실행하던 문제를 고쳤다.",
+     "새 VS Code 패널이 초기 권한 요청 클릭을 무시하고 초당 한 번만 갱신되던 문제를 고쳤다.",
+     "Claude 작업 중 VS Code의 `/model`이 설명 없이 모델 선택기를 닫던 문제를 고쳤다.",
+     "VS Code에서 반복 클릭으로 다른 플러그인 제거·MCP 서버 비활성화·코드 되감기·스타일 파일 교체 등이 발생하던 문제를 고쳤다.",
+     "응답 중 모델 전환 후 VS Code 모델 버튼이 이전 모델을 다시 표시하던 문제를 고쳤다.",
+     "커서 4개 이상에서 제안 diff를 바로 저장하면 마지막 글자나 붙여넣기가 사라지던 문제를 고쳤다.",
+     "VS Code 채팅의 Select All·Copy가 아무것도 복사하지 않던 문제를 고쳤다.",
+     "VS Code의 Send·Stop 클릭 후 입력이 사라지거나 실행 중인 턴이 멈추던 문제를 고쳤다.",
+     "VS Code 음성 입력 오류가 입력·전송 후에도 남고 화면 읽기에 알려지지 않던 문제를 고쳤다.",
+     "VS Code 셸 출력·도구 오류가 페르시아어·우르두어·힌디어 등 언어의 필수 보이지 않는 문자를 문자 이름으로 표시하던 문제를 고쳤다.",
+     "채팅 로딩 중 전송한 VS Code 프롬프트가 대화에서 사라지던 문제를 고쳤다.",
+     "응답 중 패널 이동·새 창 이동·Reload Webviews 후 VS Code 대화의 응답 일부가 빠지던 문제를 고쳤다.",
+     "스킬·명령이 많을 때 VS Code Slash commands 필터의 입력 속도를 개선했다.",
+     "플러그인이 많을 때 VS Code Manage plugins 열기·검색 속도를 개선했다.",
+     "플러그인이 다시 그리는 동안 긴 VS Code 대화의 성능을 개선했다.",
+     "수식이 있는 긴 VS Code 대화의 복사 속도를 개선했다.",
+     "VS Code 패널의 권한 카드·세션·첨부·플러그인·에이전트 맵·대화상자·메뉴에 화면 읽기용 이름·제목·알림을 보강했다.",
+     "VS Code Cloud 탭에서 Remote Control 세션에 라벨을 붙이고 열기 거부 이유와 열기 실패 시 claude.ai 링크를 표시한다.",
+     "느린 셸 프로필 때문에 최근 채팅이 첫 채팅 열기를 지연하던 문제를 개선했다. 프로필은 Claude를 열지 않아도 창 시작 시 실행된다.",
+     "VS Code에서 git 저장소 세션 재개 응답과 여러 채팅의 입력·선택 속도 및 닫힌 diff 메모리 해제를 개선했다.",
+     "압축이 많은 매우 긴 VS Code 세션 복원 시 확장 호스트의 메모리 사용량을 개선했다.",
+     "VS Code Cloud 세션 목록은 로컬 복사본이 있는 동안 새로 이동한 세션을 계속 숨긴다.",
+     "VS Code의 `vscode://anthropic.claude-code/open` 링크는 5,000자를 넘는 프롬프트를 거부한다.",
+     "VS Code 출력 로그는 시작 이후 Claude Code 디버그 행을 Debug 로그 수준에서만 표시한다."
+    ],
+    "features": [
+     {
+      "index": 0,
+      "title": "REVIEW.md 기반 코드 리뷰",
+      "what": "`/code-review`가 기본 브랜치 루트의 `REVIEW.md`를 따라 로컬 리뷰를 진행한다. CLI에 적용된다.",
+      "steps": [
+       "기본 브랜치 루트에 `REVIEW.md`를 둔다.",
+       "`/code-review`로 로컬 리뷰를 실행한다."
+      ],
+      "terminal": {
+       "title": "",
+       "lines": [
+        {
+         "kind": "cmd",
+         "text": "> /code-review"
+        }
+       ]
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": true
+     },
+     {
+      "index": 1,
+      "title": "워크플로 에이전트 개별 중지",
+      "what": "Claude가 워크플로의 실행 중인 에이전트 하나를 중지해도 나머지는 계속 실행된다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": true
+     },
+     {
+      "index": 2,
+      "title": "지출 한도 오류 코드",
+      "what": "사용자 지출 한도에 도달한 429 응답에 `error.details.error_code: spend_limit_reached`가 추가된다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 3,
+      "title": "PowerShell 파서 중복 실행 방지",
+      "what": "`CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP=1`로 느린 PowerShell 파서를 재시도 전에 멈춰 동시 실행을 막는다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 4,
+      "title": "보류 메시지 만료 알림",
+      "what": "다른 세션에서 보류된 메시지가 답변 없이 만료되면 알림을 표시한다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 5,
+      "title": "재개된 하위 에이전트 알림",
+      "what": "자체 호스팅 러너 기능에서 어떤 러너든 새 Claude Code 프로세스가 재개한 하위 에이전트에게 이전 미푸시 파일 변경이 사라졌을 수 있다고 한 번 알린다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 6,
+      "title": "플러그인 Runs 목록",
+      "what": "`claude plugin validate`에 플러그인이나 마켓플레이스 파일에 명시된 명령과 서버의 `Runs` 목록이 추가된다. CLI에 적용된다.",
+      "steps": [
+       "`claude plugin validate`를 실행한다.",
+       "`Runs` 목록에서 파일이 명시한 명령과 서버를 확인한다."
+      ],
+      "terminal": {
+       "title": "",
+       "lines": [
+        {
+         "kind": "cmd",
+         "text": "$ claude plugin validate"
+        }
+       ]
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 7,
+      "title": "내장 플러그인 목록",
+      "what": "`/plugin`의 Built-in 탭에서 내장 플러그인을 그룹별 이름으로 보고 조직 설정에 따른 활성화 잠금 상태도 확인한다. CLI에 적용된다.",
+      "steps": [
+       "`/plugin`을 연다.",
+       "Built-in 탭에서 그룹별 내장 플러그인과 조직 설정의 잠금 상태를 확인한다."
+      ],
+      "terminal": {
+       "title": "",
+       "lines": [
+        {
+         "kind": "cmd",
+         "text": "> /plugin"
+        }
+       ]
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 8,
+      "title": "모드 OpenTelemetry 이벤트",
+      "what": "모드가 자체 기록을 `claude_code.plugin_event`로 OpenTelemetry 수집기에 보낼 수 있다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 9,
+      "title": "모드 등록 이름 검증",
+      "what": "`claude plugin validate --json`에 모드가 등록한 이름과 다른 이름을 등록할 수 있는 호출의 표시가 추가된다. CLI에 적용된다.",
+      "steps": [
+       "`claude plugin validate --json`을 실행한다.",
+       "등록 이름과 추가 등록 가능 표시를 확인한다."
+      ],
+      "terminal": {
+       "title": "",
+       "lines": [
+        {
+         "kind": "cmd",
+         "text": "$ claude plugin validate --json"
+        }
+       ]
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 10,
+      "title": "사용자 시작 턴 식별",
+      "what": "모드의 `$.prompt.submit`에 `consent`, `next.origin.isByPerson`에 사용자 시작 여부가 추가된다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 11,
+      "title": "실행 중 턴에 프롬프트 제출",
+      "what": "모드의 `$.prompt.submit`에 `wait: false`를 주면 프롬프트가 현재 턴의 다음 단계에 들어간다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 12,
+      "title": "명령 메뉴 행 렌더링",
+      "what": "모드가 `CommandRow`로 명령의 슬래시 메뉴 라벨을 그릴 수 있다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 13,
+      "title": "모드 종료 이벤트",
+      "what": "Claude Code 재시작 시 모드에 `session.end`가 발생하고, 플러그인 비활성화나 제거 시 이유 `unload`가 전달된다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 14,
+      "title": "대화 기록에 모드 상태 보존",
+      "what": "`$.state.set`의 `lasts: \"transcript\"` 값은 재개·분기·되감기·압축 후에도 유지된다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 15,
+      "title": "이름 붙인 행 렌더링",
+      "what": "모드가 이름 붙인 행에서 터미널이 `ui.render`를 발생시키고, 그리는 모드가 없으면 흐린 텍스트 한 줄을 표시한다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 16,
+      "title": "모드 행의 이름과 데이터",
+      "what": "`$.session.append` 행에 `name`과 `data`를 추가하고 `$.session.messages({ name })`으로 읽는다. 이름 있는 행은 내용이 없어도 된다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 17,
+      "title": "모드 컴포넌트 렌더링",
+      "what": "`$.ui.render`로 모드가 그린 컴포넌트를 다른 모드가 감싸거나 스타일을 바꾸거나 대체할 수 있다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 18,
+      "title": "모드 프로세스 옵션",
+      "what": "모드의 `$.process`에 `terminal`과 `sandbox` 옵션이 추가된다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 19,
+      "title": "모드 HTTP 스트리밍과 요청 옵션",
+      "what": "모드의 `$.http.stream`은 응답을 스트리밍한다. `$.http.fetch`는 `{ base64 }` 본문, 최대 10분의 `timeoutMs`, `redirect: \"manual\"`을 지원한다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 20,
+      "title": "모드 등록 해제",
+      "what": "모드의 `$.command.register`, `$.tool.register`, `$.agent.register` 반환값에 `dispose()`가 추가된다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 21,
+      "title": "다른 저장된 세션 읽기",
+      "what": "터미널 세션의 모드가 `$.session.messages({ id })`로 같은 프로젝트의 다른 저장된 세션을 읽을 수 있다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 22,
+      "title": "실행 세션의 행 읽기",
+      "what": "모드가 `$.session.messages({ id })`로 최근 압축 이후 실행 중인 세션의 행과 각 핸들을 읽을 수 있다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 23,
+      "title": "권한 요청 설명 렌더링",
+      "what": "모드가 `Ask` 렌더 위치에서 도구 권한 요청 위에 설명을 그릴 수 있고 `AskUserQuestion` 렌더 속성에 `tool_use_id`가 추가된다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 24,
+      "title": "모드의 대화 불러오기",
+      "what": "모드가 턴 사이에 `$.session.load`로 대화를 재개·초기화·분기·되감기할 수 있다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 25,
+      "title": "세션 불러오기 이벤트",
+      "what": "`/resume`, `/clear`, `/branch`, `/rewind`에서 모드가 거부할 수 있는 `session.load` 이벤트가 발생한다. `*`와 `session.*` 훅도 이를 받는다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 26,
+      "title": "세션 상태 이벤트",
+      "what": "모드에 busy·waiting·idle 상태의 `session.state` 이벤트와 `$.session.info()`의 `state`가 추가된다. 기존 `*`와 `session.*` 훅도 이벤트를 받는다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 27,
+      "title": "Button 문장 부호 단축키",
+      "what": "모드 Button의 단축키에 `/`와 `?` 같은 문장 부호를 지정할 수 있다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 28,
+      "title": "키 입력 이벤트",
+      "what": "터미널의 모드 `ui.key` 훅이 프롬프트·패널 등에서 누른 키를 전달·가로채거나 편집·이동 동작으로 바꿀 수 있다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 29,
+      "title": "파일 버전 조건부 변경",
+      "what": "모드 파일 작업에 조건부 변경이 추가된다. `$.fs.stat`의 `version`을 `$.fs.write`와 `$.fs.remove`의 `ifVersion`에 쓴다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 30,
+      "title": "모드 파일 작업",
+      "what": "모드에 `$.fs.remove`, `$.fs.rename`, `$.fs.copy`와 `$.fs.write`의 바이트 쓰기가 추가된다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 31,
+      "title": "저장소 버전 조건부 변경",
+      "what": "모드의 `$.store`에서 키 버전을 읽고 `ifVersion`으로 해당 버전일 때만 `set` 또는 `delete`할 수 있다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 32,
+      "title": "등록 도구 특성",
+      "what": "`$.tool.register` 도구에 읽기 전용·동시 실행 안전성·파괴적 동작·코드 실행·검색 힌트·사용 시점·표시 제목 특성을 지정할 수 있다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 33,
+      "title": "도구 응답 블록과 턴 종료",
+      "what": "모드의 `tool.run` 응답에 `content`와 `isEnd`가 추가되어 텍스트·이미지 블록을 전달하고 턴을 끝낼 수 있다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 34,
+      "title": "프롬프트 예시 렌더링",
+      "what": "모드가 `Placeholder` 위치에서 빈 프롬프트의 예시 문구를 설정할 수 있다. `/plugin`의 \"Example prompts\"로 \"Try …\" 예시를 끌 수 있다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 35,
+      "title": "프롬프트 캐시 상태",
+      "what": "모드의 `$.session.usage()`와 `session.measure`에 캐시 준비 상태·만료 시점·최근 실패 이유를 담은 `promptCache`가 추가된다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 36,
+      "title": "모델 응답 스트리밍",
+      "what": "모드가 `$.model.stream`으로 모델 응답을 생성 중에 조각별로 읽을 수 있다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 37,
+      "title": "모델 JSON 응답과 확장 사고",
+      "what": "모드의 `$.model.complete`에 JSON 응답용 `schema`와 확장 사고용 `thinking`이 추가되고 결과에 응답 모델명이 포함된다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 38,
+      "title": "모드 작업 종료 대기",
+      "what": "모드가 `$.session.waitUntil`로 작업을 등록하면 `claude -p`와 SDK 실행이 종료 시 최대 30초 기다린다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 39,
+      "title": "모드 호출 출처 필드",
+      "what": "모드의 `$` 호출에서 `next.origin`에 `pluginId`와 해당 시 `isOfficial`이 추가된다. 이를 정확히 비교하는 테스트는 새 필드를 고려해야 한다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 40,
+      "title": "엔진 권한·서버 상태",
+      "what": "모드가 `plugin: \"engine\"`의 읽기 전용 `$.state`에서 권한 모드·규칙·MCP 서버·터미널 포커스를 읽을 수 있다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 41,
+      "title": "로드된 플러그인 상태",
+      "what": "모드가 `plugin: \"engine\"`의 읽기 전용 `$.state`에서 로드된 플러그인을 읽을 수 있다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 42,
+      "title": "알림 행 제어",
+      "what": "`$.ui.toast`에 `place`, `key`, `priority`가 추가되어 알림 표시줄의 한 줄을 유지·교체·제거할 수 있다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 43,
+      "title": "패널 닫힘 대기",
+      "what": "모드의 `$.ui.open`에 `wait`가 추가된다. 패널이 닫힐 때 `$.ui.close`에 전달한 `value`로 호출이 완료된다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 44,
+      "title": "모드 명사 메서드 스트리밍",
+      "what": "모드가 제공하는 명사의 메서드를 `async function*`로 스트리밍할 수 있다. 기본값 없는 두 번째 매개변수에는 `{ signal }`이 전달된다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 45,
+      "title": "요청 에이전트·도구 식별",
+      "what": "모드 명사 이벤트의 `next.origin`에 `agentId`와 `tool_use_id`가 추가되어 요청한 하위 에이전트나 도구 호출을 구분한다. CLI에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 46,
+      "title": "모드 사용처 표시",
+      "what": "`/plugin`의 `Used by` 행에 모드가 제공하는 명사를 호출하는 모드가 표시된다. CLI에 적용된다.",
+      "steps": [
+       "`/plugin`을 연다.",
+       "`Used by` 행에서 명사를 호출하는 모드를 확인한다."
+      ],
+      "terminal": {
+       "title": "",
+       "lines": [
+        {
+         "kind": "cmd",
+         "text": "> /plugin"
+        }
+       ]
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 180,
+      "title": "macOS 검색 제외 폴더",
+      "what": "macOS에서 상위 폴더부터 검색하면 Claude의 `find`·`grep`과 Desktop Code 탭의 Grep·Glob이 `~/Library/Containers`와 `~/Library/Group Containers`를 건너뛴다. macOS에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [
+        {
+         "title": "상위 폴더 검색",
+         "note": "macOS에서 대상 폴더의 상위 위치부터 검색한다.",
+         "changed": false
+        },
+        {
+         "title": "제외 폴더 건너뛰기",
+         "note": "Claude의 `find`·`grep`과 Desktop Code 탭의 Grep·Glob이 두 Containers 폴더를 건너뛴다.",
+         "changed": true
+        }
+       ],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 188,
+      "title": "내장 verbs 모드 적용 범위",
+      "what": "내장 verbs 모드가 `-p`·SDK·Desktop·IDE 확장에서도 실행된다. 비활성화하면 VS Code에서 내보낸 대화에도 적용된다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 190,
+      "title": "패널 새 디자인 설정",
+      "what": "VS Code 패널의 새 디자인을 시험하는 `claudeCode.newLook` 설정이 추가된다. 다시 로드하면 적용된다. VS Code 확장에 적용된다.",
+      "steps": [
+       "`claudeCode.newLook`을 설정한다.",
+       "VS Code 창을 다시 로드해 패널에 적용한다."
+      ],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 191,
+      "title": "대체 모델 응답 알림",
+      "what": "VS Code 대화에서 대체 모델이 응답하면 알림을 남긴다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 192,
+      "title": "볼 수 없는 파일 덮어쓰기 알림",
+      "what": "VS Code에서 Claude가 편집기로 볼 수 없는 파일을 덮어쓰면 diff 탭과 권한 요청에 알린다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 193,
+      "title": "MCP 입력 요청 알림",
+      "what": "VS Code 패널이 표시할 수 없는 입력을 MCP 서버가 요청하면 알린다. 이전에는 조용히 거부됐다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 194,
+      "title": "세션 간 보류 메시지 버튼",
+      "what": "VS Code에 다른 세션의 보류 메시지를 거부·전달·항상 전달하는 Deny·Deliver·Always deliver 버튼이 추가된다. VS Code 확장에 적용된다.",
+      "steps": [
+       "다른 세션의 보류 메시지를 확인한다.",
+       "Deny·Deliver·Always deliver 중 하나를 선택한다."
+      ],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 195,
+      "title": "세션 만료 시 로그인 링크",
+      "what": "Claude 앱 게이트웨이가 세션을 더 이상 받지 않을 때 VS Code 오류에 Sign in 링크가 추가된다. VS Code 확장에 적용된다.",
+      "steps": [
+       "세션을 받지 않는다는 오류를 확인한다.",
+       "Sign in 링크를 연다."
+      ],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 196,
+      "title": "터미널 해결 접근성",
+      "what": "VS Code의 \"Resolve in Terminal\"이 화면 읽기 사용자를 위해 터미널에서 화면 읽기 모드로 열리고 키보드 포커스를 옮긴다. 알림도 선택지를 가리지 않는다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 197,
+      "title": "재로그인 순서",
+      "what": "VS Code의 \"Sign in again\"이 로그아웃 완료 전에 로그인 화면을 열어 새 로그인을 지우던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 198,
+      "title": "에이전트 기록 표시",
+      "what": "VS Code에서 에이전트 기록 파일이 없으면 기록이 비거나 한 응답의 여러 도구 호출·결과가 누락되던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 199,
+      "title": "패널 초기 스타일",
+      "what": "편집기가 패널 첫 로드 중 닫히면 VS Code 패널 스타일이 적용되지 않던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 200,
+      "title": "대화상자 입력 보존",
+      "what": "VS Code 대화상자 주변 클릭·diff 검색창의 Escape·붙여넣기와 실행 취소가 입력 내용이나 뒤쪽 초안을 잘못 바꾸던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 201,
+      "title": "수동 권한 규칙 제거",
+      "what": "VS Code에서 `Bash(*)` 같은 수동 권한 규칙을 제거할 때 \"rule not found\"가 뜨던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 202,
+      "title": "MCP 서버 대화상자",
+      "what": "Claude 시작 직후 VS Code MCP 서버 대화상자에 claude.ai 연결이 빠지거나 느린 로드 후 편집기 키보드 포커스를 빼앗던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 203,
+      "title": "변경된 명령 호출 표시",
+      "what": "VS Code 명령 행이 사용자·훅·플러그인의 실행 전 호출 변경을 표시하지 않던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 204,
+      "title": "인증 토큰 계정 표시",
+      "what": "VS Code Account & Usage가 인증 토큰을 \"Anthropic Console\"로 표시하던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 205,
+      "title": "빈 계획 카드",
+      "what": "Claude가 계획을 쓰지 않았는데 VS Code 계획 카드가 \"Accept this plan?\"을 묻던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 206,
+      "title": "세션 북마크 보존",
+      "what": "VS Code에서 세션을 되감거나 분기하면 북마크가 사라지던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 207,
+      "title": "원격 터미널 멘션 출력",
+      "what": "원격 VS Code 창에서 백그라운드 터미널의 `@terminal` 멘션이 출력을 보내지 않던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 208,
+      "title": "브라우저 연결 배너",
+      "what": "브라우저 없이 Claude in Chrome을 켰을 때 VS Code 배너가 \"Browser connected\"라고 하던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 209,
+      "title": "대화 스크롤 위치",
+      "what": "확대·메뉴 열기·No 응답·접힌 도구 호출 열기 후 VS Code 대화가 입력창이나 권한 요청 뒤로 밀리거나 끝까지 스크롤되지 않던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 210,
+      "title": "실패한 피드백·설정 보존",
+      "what": "VS Code에서 전송 실패 시 피드백이 사라지고 저장 실패 시 샌드박스 패턴이 지워지던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 211,
+      "title": "로그인 오류 표시",
+      "what": "VS Code 로그인 시작 오류가 깜박이거나 중복·잔류하던 문제를 고쳤다. 화면 읽기에도 오류를 알린다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 212,
+      "title": "슬래시 명령 목록",
+      "what": "VS Code에서 `/focus`가 사용 불가로 답하거나 슬래시 목록에 내부 명령이 보이고 `/usage-credits`가 `/usage`보다 앞서던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 213,
+      "title": "보류 편집 diff 탭",
+      "what": "창을 다시 로드한 뒤 보류 중인 편집의 VS Code diff 탭이 오류 페이지로 남던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 214,
+      "title": "잘못된 도구 입력 표시",
+      "what": "잘못된 타입의 도구 입력이 VS Code에서 실패 행 대신 \"Something went wrong\"으로 보이거나 에이전트 카드에서 패널을 중단시키던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 215,
+      "title": "플러그인 패널·팝업",
+      "what": "VS Code 플러그인 패널·팝업의 상태 행 이동, 뒤에 열리는 패널, 제목 너머로 열리는 큰 팝업을 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 216,
+      "title": "메시지 입력창",
+      "what": "VS Code 입력창의 마이크 버튼 Enter·Space 무반응, Tab 후 인수 힌트 소실, 빈 파일 누락 시 알림 부재를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 217,
+      "title": "Orca 화면 읽기",
+      "what": "Linux의 Orca가 1,000자 넘는 VS Code 응답·오류를 읽지 않던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 218,
+      "title": "에이전트 맵 표시",
+      "what": "VS Code 에이전트 맵에서 이전 실행 보고서·원시 JSON·원시 태그 표시와 열린 행의 순서 변경을 고쳤다. 하위 에이전트 보고서에 Claude Code 메모도 추가된다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 219,
+      "title": "클라우드 세션 API 오류",
+      "what": "VS Code에서 연 클라우드 세션이 과거 API 오류를 Claude에게 자신의 응답처럼 반복하던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 220,
+      "title": "원격 탭 입력 포커스",
+      "what": "원격 창에서 Claude 탭으로 돌아와도 VS Code 입력창에 키보드 포커스가 없던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 221,
+      "title": "느린 연결의 로그인 갱신",
+      "what": "느린 연결에서 VS Code 창을 열 때 로그아웃되던 한 원인을 고쳤다. 로그인 갱신에 최대 25초를 준다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 222,
+      "title": "백그라운드 에이전트 메시지",
+      "what": "VS Code 자동 모드에서 백그라운드 에이전트 메시지가 보고서 대신 Claude용 텍스트로 열리던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 223,
+      "title": "편집 권한 승인",
+      "what": "편집기 응답이 10~30초 걸릴 때 VS Code 편집 권한 요청의 Yes가 diff 탭 변경을 누락하던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 224,
+      "title": "간격 없는 반복 작업 알림",
+      "what": "간격 없는 `/loop`가 창을 연 상태에서 세션 종료·재시작으로 멈추면 VS Code 채팅에 종료와 재시작 방법을 알린다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 225,
+      "title": "패치 복사 줄바꿈",
+      "what": "VS Code에서 언어 없는 코드 블록의 svn·diff -u 패치를 복사하면 마지막 줄바꿈이 빠져 git apply가 거부하던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 226,
+      "title": "터미널 전환 배너",
+      "what": "Use Terminal 설정이 이미 켜졌는데 VS Code가 터미널 전환 배너를 보이던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 227,
+      "title": "변경 승인 단축키",
+      "what": "빈 `args`가 있는 Accept·Reject Proposed Changes 단축키가 VS Code에서 작동하지 않던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 228,
+      "title": "채팅 행 텍스트",
+      "what": "VS Code 채팅 행의 Grep·Glob 개수, 중단 후 \"Thinking...\", 재개 후 \"No response requested.\", Windows 경로, 슬래시 명령 색상 코드 표시를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 229,
+      "title": "모델 설정 오류",
+      "what": "settings.json의 `model`이 문자열이 아니면 VS Code 패널에 \"Something went wrong\"이 뜨던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 230,
+      "title": "MCP 서버 연결 상태",
+      "what": "서버가 약 1분 안에 연결·실패해도 VS Code MCP 대화상자가 재개 전까지 \"Connecting…\"에 머물던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 231,
+      "title": "플러그인 관리 명령",
+      "what": "VS Code의 `/plugin`이 Manage plugins 대신 `/plugin-authoring` 스킬을 실행하던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [
+       "VS Code에서 `/plugin`을 실행한다.",
+       "Manage plugins가 열리는지 확인한다."
+      ],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 232,
+      "title": "좁은 패널의 메뉴·질문",
+      "what": "좁거나 낮은 VS Code 패널에서 Modes 메뉴·자동 모드 카드가 잘리고 긴 질문이 첫 줄을 지나 스크롤되어 열리던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 233,
+      "title": "채팅 파일 링크",
+      "what": "VS Code 채팅 링크가 정확한 파일 대신 유사한 이름을 열거나 CRLF 파일의 여러 줄 편집 링크가 파일 맨 위를 열던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 234,
+      "title": "큰 편집의 패널 응답",
+      "what": "대부분의 채팅에서 큰 편집마다 VS Code 패널이 약 5초 멈추던 문제를 고쳤다. 매우 큰 diff는 전체 줄이 변경으로 보일 수 있다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 235,
+      "title": "시작 중 모델 선택",
+      "what": "Claude 시작 중 모델 둘을 연달아 선택하면 첫 VS Code 메시지가 첫 모델로 실행되던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 236,
+      "title": "백그라운드 응답 읽지 않음 표시",
+      "what": "VS Code 창이 백그라운드일 때 완료된 응답에 읽지 않음 표시가 없던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 237,
+      "title": "다른 앱의 세션 목록",
+      "what": "창 재로드 전까지 Desktop·터미널에서 시작한 세션이 VS Code 세션 목록에 빠지던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 238,
+      "title": "동명 Claude 탭 복원",
+      "what": "제목이 같은 Claude 탭이 Restart Extensions 후 다시 열리지 않던 문제를 고쳤다. 다음 업데이트부터 적용된다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 239,
+      "title": "학습 체크리스트",
+      "what": "VS Code의 Learn Claude Code 체크리스트 누락·좁은 팝업 잘림·단계 완료 표시 지연을 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 240,
+      "title": "Option+Enter 줄바꿈",
+      "what": "VS Code에서 Option+Enter(Alt+Enter)가 줄바꿈 대신 메시지를 보내던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 241,
+      "title": "이동한 세션 상태",
+      "what": "VS Code로 이동한 세션의 취소 후 분기 부재·분기 알림 재등장·제목 소실·로컬 파일 링크 오류를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 242,
+      "title": "브라우저 멘션 메시지",
+      "what": "Claude in Chrome 연결 실패나 설치 알림 미응답 때 VS Code의 `@browser` 메시지가 사라지던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 243,
+      "title": "플러그인 재시작 알림",
+      "what": "플러그인 옵션 저장 후 Manage plugins를 닫으면 VS Code 재시작 알림이 사라지던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 244,
+      "title": "새 채팅 불필요한 재시작",
+      "what": "GitHub Copilot Chat 활성화·OpenTelemetry 내보내기 비활성화 환경이나 동일 변수 재설정 때 VS Code 새 채팅이 재시작되고 SessionStart 훅을 재실행하던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 245,
+      "title": "새 패널의 권한 클릭",
+      "what": "새 VS Code 패널이 초기 권한 요청 클릭을 무시하고 초당 한 번만 갱신되던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 246,
+      "title": "작업 중 모델 선택기",
+      "what": "Claude 작업 중 VS Code의 `/model`이 설명 없이 모델 선택기를 닫던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 247,
+      "title": "반복 클릭의 중복 동작",
+      "what": "VS Code에서 반복 클릭으로 다른 플러그인 제거·MCP 서버 비활성화·코드 되감기·스타일 파일 교체 등이 발생하던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 248,
+      "title": "모델 버튼 상태",
+      "what": "응답 중 모델 전환 후 VS Code 모델 버튼이 이전 모델을 다시 표시하던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 249,
+      "title": "다중 커서 diff 저장",
+      "what": "커서 4개 이상에서 제안 diff를 바로 저장하면 마지막 글자나 붙여넣기가 사라지던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 250,
+      "title": "채팅 전체 복사",
+      "what": "VS Code 채팅의 Select All·Copy가 아무것도 복사하지 않던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 251,
+      "title": "전송·중지 클릭 후 입력",
+      "what": "VS Code의 Send·Stop 클릭 후 입력이 사라지거나 실행 중인 턴이 멈추던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 252,
+      "title": "음성 입력 오류 알림",
+      "what": "VS Code 음성 입력 오류가 입력·전송 후에도 남고 화면 읽기에 알려지지 않던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 253,
+      "title": "다국어 보이지 않는 문자",
+      "what": "VS Code 셸 출력·도구 오류가 페르시아어·우르두어·힌디어 등 언어의 필수 보이지 않는 문자를 문자 이름으로 표시하던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 254,
+      "title": "로딩 중 프롬프트 보존",
+      "what": "채팅 로딩 중 전송한 VS Code 프롬프트가 대화에서 사라지던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 255,
+      "title": "패널 이동 중 응답 보존",
+      "what": "응답 중 패널 이동·새 창 이동·Reload Webviews 후 VS Code 대화의 응답 일부가 빠지던 문제를 고쳤다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 256,
+      "title": "슬래시 필터 입력 속도",
+      "what": "스킬·명령이 많을 때 VS Code Slash commands 필터의 입력 속도를 개선했다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 257,
+      "title": "플러그인 관리 속도",
+      "what": "플러그인이 많을 때 VS Code Manage plugins 열기·검색 속도를 개선했다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 258,
+      "title": "긴 대화 렌더링 성능",
+      "what": "플러그인이 다시 그리는 동안 긴 VS Code 대화의 성능을 개선했다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 259,
+      "title": "수식 포함 대화 복사",
+      "what": "수식이 있는 긴 VS Code 대화의 복사 속도를 개선했다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 260,
+      "title": "패널 화면 읽기 지원",
+      "what": "VS Code 패널의 권한 카드·세션·첨부·플러그인·에이전트 맵·대화상자·메뉴에 화면 읽기용 이름·제목·알림을 보강했다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 261,
+      "title": "Cloud 세션 열기 안내",
+      "what": "VS Code Cloud 탭에서 Remote Control 세션에 라벨을 붙이고 열기 거부 이유와 열기 실패 시 claude.ai 링크를 표시한다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 262,
+      "title": "첫 채팅 열기 속도",
+      "what": "느린 셸 프로필 때문에 최근 채팅이 첫 채팅 열기를 지연하던 문제를 개선했다. 프로필은 Claude를 열지 않아도 창 시작 시 실행된다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 263,
+      "title": "세션·입력·diff 성능",
+      "what": "VS Code에서 git 저장소 세션 재개 응답과 여러 채팅의 입력·선택 속도 및 닫힌 diff 메모리 해제를 개선했다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 264,
+      "title": "긴 세션 복원 메모리",
+      "what": "압축이 많은 매우 긴 VS Code 세션 복원 시 확장 호스트의 메모리 사용량을 개선했다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 265,
+      "title": "이동한 Cloud 세션 숨기기",
+      "what": "VS Code Cloud 세션 목록은 로컬 복사본이 있는 동안 새로 이동한 세션을 계속 숨긴다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 266,
+      "title": "링크 프롬프트 길이 제한",
+      "what": "VS Code의 `vscode://anthropic.claude-code/open` 링크는 5,000자를 넘는 프롬프트를 거부한다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 267,
+      "title": "디버그 로그 표시 수준",
+      "what": "VS Code 출력 로그는 시작 이후 Claude Code 디버그 행을 Debug 로그 수준에서만 표시한다. VS Code 확장에 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     }
+    ]
+   }
   },
   {
    "id": "claude-code@2.1.332",
