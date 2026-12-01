@@ -53457,16 +53457,16 @@
   }
  },
  "codex@changelog:codex-2025-10-06": {
-  "hash": "c310c2fa51c5",
+  "hash": "d4b8f7698a55",
   "ko": {
    "model": "codex-cli",
-   "summary": "Codex가 정식 출시되며 Slack 연동, Codex SDK, 관리자 도구가 추가된다. 이용 가능한 요금제와 Codex Cloud 사용량 산정 시점도 안내한다.",
+   "summary": "Codex가 정식 출시되며 Slack 연동, Codex SDK, 새로운 관리자 도구를 제공한다.",
    "items": [
-    "Codex가 정식 출시되며 Slack의 @Codex, Codex SDK, 새 관리자 도구가 추가된다.",
-    "Slack에서 Codex에 질문하고 작업을 바로 할당할 수 있다.",
-    "Codex CLI와 같은 에이전트를 TypeScript용 Codex SDK로 도구와 워크플로에 통합할 수 있다. Codex GitHub Action으로 CI/CD 워크플로에도 Codex를 추가할 수 있다.",
-    "ChatGPT 워크스페이스 관리자는 Codex Cloud 환경을 편집하거나 삭제할 수 있다. 관리형 설정 파일로 CLI 및 IDE 사용의 안전한 기본값을 정하고 Codex의 로컬 명령 사용을 모니터링할 수 있으며, 분석 대시보드에서 사용량과 코드 검토 피드백을 추적할 수 있다.",
-    "Slack 연동과 Codex SDK는 ChatGPT Plus, Pro, Business, Edu, Enterprise 요금제 개발자에게 제공된다. 새 관리자 기능은 Business, Edu, Enterprise에 제공되며, 10월 20일부터 Codex Cloud 작업은 Codex 사용량에 포함된다."
+    "Codex가 정식 출시되며 Slack의 @Codex, Codex SDK, 새로운 관리자 도구를 제공한다.",
+    "Slack에서 Codex에 질문하고 작업을 할당할 수 있다.",
+    "Typescript용 Codex SDK로 CLI와 동일한 에이전트를 도구와 워크플로에 통합할 수 있다. Codex GitHub Action을 CI/CD 워크플로에 추가할 수도 있다.",
+    "ChatGPT 워크스페이스 관리자는 Codex Cloud 환경을 수정하거나 삭제할 수 있다. 관리형 설정 파일로 CLI와 IDE의 안전한 기본값을 지정하고 Codex의 로컬 명령 사용을 모니터링할 수 있으며, 분석 대시보드에서 사용량과 코드 리뷰 피드백을 추적할 수 있다.",
+    "Slack 연동과 Codex SDK는 ChatGPT Plus, Pro, Business, Edu, Enterprise 요금제 개발자에게 제공되며, 새 관리자 기능은 Business, Edu, Enterprise에 제공된다. 10월 20일부터 Codex Cloud 작업이 Codex 사용량에 포함된다."
    ],
    "features": []
   }
