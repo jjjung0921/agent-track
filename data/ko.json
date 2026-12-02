@@ -79681,5 +79681,132 @@
     }
    ]
   }
+ },
+ "codex@rust-v0.173.0": {
+  "hash": "94f06391f9eb",
+  "ko": {
+   "model": "codex-cli",
+   "summary": "사용자 지정 상태 표시줄에서 항목을 정렬하거나 터미널 너비에 맞춰 펼칠 수 있다. MCP 연결 공유, 도구 실행 차단 훅, 데몬 업데이트 관리와 OAuth 엔드포인트 자동 검색도 추가된다.",
+   "items": [
+    "사용자 지정 상태 표시줄 항목을 왼쪽·가운데·오른쪽에 정렬하거나 터미널 너비 전체에 펼칠 수 있다.",
+    "터미널 Markdown이 Mermaid 순서도 화살표의 여러 줄 라벨, 표시 수식의 라벨이 있는 밑줄 괄호, 한 글자 위의 `\\widetilde` 렌더링을 지원한다.",
+    "Codex가 기본적으로 MCP 연결을 공유하며, 첫 요청으로 `initialize`를 요구하는 구형 로컬 서버도 지원한다.",
+    "지원되는 동기식 명령 및 MCP 도구 훅에서 `onFailure`를 `block`으로 설정할 수 있다. `PreToolUse` 검사가 실패하면 도구 실행을 막는다.",
+    "관리자는 관리형 `requirements.toml` 또는 로컬 MDM 정책에서 `features.daemon_updates = false`로 예약 및 수동 데몬 업데이트를 모두 차단할 수 있다.",
+    "`config_server.oauth`가 생략되면 Codex가 구성 서버에서 공개한 OAuth 엔드포인트를 자동으로 찾는다.",
+    "열린 사이드바 미리보기가 디스크의 파일 변경 사항을 반영한다. 편집기가 저장할 때 파일을 교체하는 경우도 포함된다.",
+    "이미지 경로를 붙여 넣으면 비공개 사본이 만들어져, 전송 전에 원본을 옮기거나 삭제해도 첨부 파일이 유지된다.",
+    "다른 클라이언트가 변경하면 Agents 개요의 Cloud 스레드 이름, 상태, 읽지 않음 표시가 새로 고쳐진다.",
+    "작업 멘션 선택기가 표시된 제목을 대상으로 퍼지 검색하고 최근 스레드도 결과에 유지한다.",
+    "구성을 다시 불러오거나 로그인·로그아웃하면 실행 중인 스레드에 변경된 승인 요건과 Guardian 정책이 적용된다.",
+    "업로드가 멈추거나 실패해도 Codex가 WebSocket 요청이 거부된 이유를 보고할 수 있으며, 요청 크기 초과도 포함된다.",
+    "TUI 스타일 가이드가 `esc close` 같은 스타일 힌트와 키보드 단축키를 동작에 연결하는 방법을 보여준다.",
+    "npm 패키지가 작아져 Codex 설치 및 업데이트 시 다운로드 용량이 줄어든다."
+   ],
+   "features": [
+    {
+     "index": 0,
+     "title": "상태 표시줄 항목 정렬",
+     "what": "사용자 지정 상태 표시줄 항목을 왼쪽, 가운데, 오른쪽에 맞추거나 터미널 너비 전체에 펼칠 수 있다.",
+     "steps": [],
+     "terminal": {
+      "title": "",
+      "lines": []
+     },
+     "desktop": {
+      "steps": [],
+      "before": "",
+      "after": ""
+     },
+     "screenshot_id": "",
+     "notable": true
+    },
+    {
+     "index": 1,
+     "title": "터미널 Markdown 수식·도표 렌더링",
+     "what": "터미널 Markdown이 Mermaid 순서도 화살표의 여러 줄 라벨과 표시 수식의 라벨이 있는 밑줄 괄호를 렌더링한다. 한 글자 위에 놓인 `\\widetilde`도 렌더링한다.",
+     "steps": [],
+     "terminal": {
+      "title": "",
+      "lines": []
+     },
+     "desktop": {
+      "steps": [],
+      "before": "",
+      "after": ""
+     },
+     "screenshot_id": "",
+     "notable": false
+    },
+    {
+     "index": 2,
+     "title": "MCP 연결 공유 및 구형 서버 지원",
+     "what": "Codex는 MCP 연결을 기본적으로 공유한다. 첫 요청으로 `initialize`를 요구하는 구형 로컬 서버도 지원한다.",
+     "steps": [],
+     "terminal": {
+      "title": "",
+      "lines": []
+     },
+     "desktop": {
+      "steps": [],
+      "before": "",
+      "after": ""
+     },
+     "screenshot_id": "",
+     "notable": false
+    },
+    {
+     "index": 3,
+     "title": "실패 시 도구 실행 차단",
+     "what": "지원되는 동기식 명령 및 MCP 도구 훅에서 `onFailure`를 `block`으로 설정할 수 있다. `PreToolUse` 검사가 실패하면 해당 도구가 실행되지 않는다.",
+     "steps": [],
+     "terminal": {
+      "title": "",
+      "lines": []
+     },
+     "desktop": {
+      "steps": [],
+      "before": "",
+      "after": ""
+     },
+     "screenshot_id": "",
+     "notable": true
+    },
+    {
+     "index": 4,
+     "title": "데몬 업데이트 차단 정책",
+     "what": "관리자는 관리형 `requirements.toml` 또는 로컬 MDM 정책에서 `features.daemon_updates = false`를 설정해 데몬 업데이트를 차단할 수 있다. 이 설정은 예약 업데이트와 수동 업데이트 모두에 적용된다.",
+     "steps": [],
+     "terminal": {
+      "title": "",
+      "lines": []
+     },
+     "desktop": {
+      "steps": [],
+      "before": "",
+      "after": ""
+     },
+     "screenshot_id": "",
+     "notable": false
+    },
+    {
+     "index": 5,
+     "title": "OAuth 엔드포인트 자동 검색",
+     "what": "`config_server.oauth`를 생략하면 Codex가 구성 서버에서 공개한 OAuth 엔드포인트를 자동으로 찾는다.",
+     "steps": [],
+     "terminal": {
+      "title": "",
+      "lines": []
+     },
+     "desktop": {
+      "steps": [],
+      "before": "",
+      "after": ""
+     },
+     "screenshot_id": "",
+     "notable": false
+    }
+   ]
+  }
  }
 }
