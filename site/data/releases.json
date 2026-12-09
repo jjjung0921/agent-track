@@ -1,6 +1,1137 @@
 {
- "generatedAt": "2026-12-08T18:42:55.401Z",
+ "generatedAt": "2026-12-09T05:35:32.051Z",
  "releases": [
+  {
+   "id": "codex@rust-v0.175.0",
+   "tool": "codex",
+   "version": "0.175.0",
+   "date": "2026-12-09T01:53:45Z",
+   "prerelease": false,
+   "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0",
+   "source": "github-releases",
+   "items": [
+    {
+     "cat": "new",
+     "text": "Run Cloud tasks from scripts with `codex exec --cloud`, resume existing Cloud threads, and stream results as JSON.",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "new",
+     "text": "`/diff` now shows staged, unstaged, and untracked changes across the entire worktree, even from a subdirectory.",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "new",
+     "text": "Set `tui.max_conversation_width` in `config.toml` to limit the width of conversations and the prompt box on wide terminals.",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "new",
+     "text": "Configure Unicode keyboard shortcuts and explore modifier combinations and action labels in the shortcut guide.",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "new",
+     "text": "View rate limits reported by custom model providers in `/status`.",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "new",
+     "text": "Agent Plugins can now declare hooks in `plugin.json` using the existing hook approval flow.",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Keep the TUI responsive while loading image previews or pasting images from the Windows clipboard in WSL.",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Restore Ctrl+C and Ctrl+D on non-ASCII keyboard layouts in supported terminals.",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Preserve directories supplied with `--add-dir` when starting local conversations and respect workspace changes made by other clients.",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Keep `--approve-for-me` from carrying over to later conversations opened with `/new` or `/resume`.",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Allow local `codex exec` runs on Unix to be interrupted even when an output pipe is blocked.",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Refresh terminal colors when switching themes, regaining focus, or returning from an external editor.",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "Document streaming assistant text and reading provider-specific spending limits through the app-server API.",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "Explain how to select WebSocket transport for SSH tunnels on networks that block HTTP `CONNECT`.",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "Deprecated `-c` and `--config` and restricted them to legacy configuration keys. Use dedicated flags or `config.toml` for other settings.",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "Removed the legacy `codex cloud` and `codex apply` commands. Use `codex exec --cloud` for non-interactive Cloud runs.",
+     "surfaces": [
+      "cli"
+     ]
+    }
+   ],
+   "hash": "a7b73e15d307",
+   "ko": {
+    "model": "codex-cli",
+    "summary": "스크립트에서 `codex exec --cloud`로 Cloud 작업을 실행하고 결과를 JSON으로 스트리밍할 수 있다. `/diff`는 하위 디렉터리에서도 전체 작업 트리의 변경 사항을 보여준다.",
+    "items": [
+     "스크립트에서 `codex exec --cloud`로 Cloud 작업을 실행하고 기존 Cloud 스레드를 이어서 JSON으로 결과를 스트리밍한다.",
+     "`/diff`가 하위 디렉터리에서도 전체 작업 트리의 스테이징·미스테이징·추적되지 않은 변경을 표시한다.",
+     "`config.toml`의 `tui.max_conversation_width`로 넓은 터미널에서 대화와 프롬프트 상자의 너비를 제한한다.",
+     "유니코드 키보드 단축키를 설정하고 단축키 안내에서 수정자 조합과 동작 이름을 확인한다.",
+     "`/status`에서 사용자 지정 모델 제공자가 보고한 속도 제한을 확인한다.",
+     "Agent Plugins가 기존 훅 승인 흐름을 사용해 `plugin.json`에 훅을 선언할 수 있다.",
+     "이미지 미리 보기를 불러오거나 WSL에서 Windows 클립보드 이미지를 붙여 넣을 때 TUI가 응답성을 유지한다.",
+     "지원되는 터미널의 비 ASCII 키보드 배열에서 Ctrl+C와 Ctrl+D가 다시 동작한다.",
+     "로컬 대화 시작 시 `--add-dir`로 지정한 디렉터리를 보존하고 다른 클라이언트의 작업 공간 변경 사항을 반영한다.",
+     "`--approve-for-me`가 `/new` 또는 `/resume`으로 연 후속 대화에 이어지지 않도록 수정한다.",
+     "Unix에서 출력 파이프가 막혀 있어도 로컬 `codex exec` 실행을 중단할 수 있다.",
+     "테마 전환, 포커스 복귀, 외부 편집기에서 돌아온 뒤 터미널 색상을 갱신한다.",
+     "app-server API에서 스트리밍되는 어시스턴트 텍스트와 제공자별 지출 한도 조회를 문서화한다.",
+     "HTTP `CONNECT`를 차단하는 네트워크에서 SSH 터널용 WebSocket 전송을 선택하는 방법을 설명한다.",
+     "`-c`와 `--config`를 폐기 예정으로 표시하고 기존 설정 키에만 제한한다. 다른 설정에는 전용 플래그나 `config.toml`을 사용한다.",
+     "기존 `codex cloud`와 `codex apply` 명령을 제거한다. 비대화형 Cloud 실행에는 `codex exec --cloud`를 사용한다."
+    ],
+    "features": [
+     {
+      "index": 0,
+      "title": "스크립트에서 Cloud 작업 실행",
+      "what": "스크립트에서 `codex exec --cloud`로 Cloud 작업을 실행할 수 있다. 기존 Cloud 스레드를 이어서 실행하고 결과를 JSON으로 스트리밍할 수 있다.",
+      "steps": [
+       "`codex exec --cloud`를 사용해 Cloud 작업을 실행한다.",
+       "기존 Cloud 스레드를 이어서 실행한다.",
+       "결과를 JSON으로 스트리밍한다."
+      ],
+      "terminal": {
+       "title": "Cloud 작업 실행",
+       "lines": [
+        {
+         "kind": "cmd",
+         "text": "$ codex exec --cloud"
+        }
+       ]
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": true
+     },
+     {
+      "index": 1,
+      "title": "전체 작업 트리 변경 사항 표시",
+      "what": "`/diff`가 스테이징된 변경, 스테이징되지 않은 변경, 추적되지 않은 변경을 모두 표시한다. 하위 디렉터리에서 실행해도 범위는 전체 작업 트리다.",
+      "steps": [
+       "`/diff`를 실행한다.",
+       "전체 작업 트리의 스테이징·미스테이징·추적되지 않은 변경을 확인한다."
+      ],
+      "terminal": {
+       "title": "변경 사항 확인",
+       "lines": [
+        {
+         "kind": "cmd",
+         "text": "> /diff"
+        }
+       ]
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 2,
+      "title": "대화 너비 설정",
+      "what": "`config.toml`에서 `tui.max_conversation_width`를 설정해 대화 너비를 제한할 수 있다. 이 설정은 넓은 터미널에서 프롬프트 상자의 너비도 제한한다.",
+      "steps": [
+       "`config.toml`을 연다.",
+       "`tui.max_conversation_width`를 설정한다."
+      ],
+      "terminal": {
+       "title": "설정 키",
+       "lines": [
+        {
+         "kind": "comment",
+         "text": "`config.toml`에서 `tui.max_conversation_width`를 설정한다. 원문에 값 예시는 없다."
+        }
+       ]
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 3,
+      "title": "유니코드 키보드 단축키",
+      "what": "유니코드 키보드 단축키를 설정할 수 있다. 단축키 안내에서 수정자 조합과 동작 이름을 살펴볼 수 있다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 4,
+      "title": "사용자 지정 제공자 속도 제한 확인",
+      "what": "`/status`에서 사용자 지정 모델 제공자가 보고한 속도 제한을 확인할 수 있다.",
+      "steps": [
+       "`/status`를 연다.",
+       "사용자 지정 모델 제공자가 보고한 속도 제한을 확인한다."
+      ],
+      "terminal": {
+       "title": "속도 제한 확인",
+       "lines": [
+        {
+         "kind": "cmd",
+         "text": "> /status"
+        }
+       ]
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 5,
+      "title": "플러그인 훅 선언",
+      "what": "Agent Plugins가 `plugin.json`에서 훅을 선언할 수 있다. 훅은 기존 훅 승인 흐름을 사용한다.",
+      "steps": [
+       "`plugin.json`에서 훅을 선언한다.",
+       "기존 훅 승인 흐름을 사용한다."
+      ],
+      "terminal": {
+       "title": "플러그인 설정",
+       "lines": [
+        {
+         "kind": "comment",
+         "text": "`plugin.json`에서 훅을 선언한다. 원문에는 구체적인 설정 형식이나 명령이 없다."
+        }
+       ]
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "claude-code@2.1.340",
+   "tool": "claude-code",
+   "version": "2.1.340",
+   "date": "2026-12-08T20:08:00.173Z",
+   "prerelease": false,
+   "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21340",
+   "items": [
+    {
+     "cat": "new",
+     "text": "Added `lockedEffortLevel` to managed settings, so admins can lock the effort level for their organization",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "new",
+     "text": "Added Google sign-in in `/login` for organizations that use Vertex AI and are managed in Anthropic's Enterprise Admin Console; it's used instead of your own gcloud credentials",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "new",
+     "text": "Added warnings when a plugin that your organization set up can't be installed, and when `claude -p` can't save its transcript",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "new",
+     "text": "Gateway: Added `managed.require_loaded_settings`, which refuses requests from people whose Claude Code hasn't loaded your organization's settings",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "new",
+     "text": "Gateway: Added sign-ins, and each request's IP address and user agent, to the audit events",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "new",
+     "text": "Gateway: Added startup warnings for four settings that Claude Desktop stops accepting on December 17, 2026, such as `chatTabEnabled`",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Fixed Claude Code crashing in Intel (x64) Linux containers on Macs with Apple silicon",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Fixed messages sometimes missing from a resumed conversation after Claude Code was killed in the middle of a response",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Fixed Claude Code hanging when git doesn't respond, such as when you quit, resume a session or use a worktree",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Fixed pasted text being lost when you paste twice in quick succession, and some garbled non-English characters",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Fixed a message you type at startup being taken as your answer to the question about Remote Control",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Fixed computer use not being available after you sign in until you restart Claude Code",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Fixed Code Mode sometimes closing questions and permission prompts before you could answer, and holding back your messages while a background agent was busy",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Fixed Code Mode stopping when it took over 20 seconds to read or edit a file; it now waits up to 5 minutes",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Fixed long waits with nothing on screen after an API error when telemetry is turned off",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Fixed auto mode refusing many actions that one of your hooks had changed",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Fixed MCP tools staying unavailable after a slow reply from a remote server, calls hanging after a bad reply, and results with many images being cut short",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Fixed HTTP hooks at `localhost` being refused on some computers, and SessionStart hooks' output not reaching Claude after you edit an earlier message in the desktop app",
+     "surfaces": [
+      "desktop"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Fixed artifacts that couldn't be published after `/clear`, a rewind or a fork, couldn't be opened after switching accounts, or were wrongly reported as missing",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Fixed `pkill` and `kill` commands that Claude runs sometimes crashing the desktop app or ending their own session",
+     "surfaces": [
+      "desktop"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Fixed Claude being told, in side chats and forks in the desktop app, that running background commands had stopped",
+     "surfaces": [
+      "desktop"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Fixed `/goal clear` doing nothing in the desktop app while Claude is working",
+     "surfaces": [
+      "desktop"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Fixed a `grep` or `diff` that was killed being reported as \"No matches found\" or \"Files differ\"",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Fixed pressing Esc in a cloud session sometimes stopping background agents too",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Fixed messages to a running subagent being refused in organizations that turn on the security-guidance plugin",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Fixed some plugins being turned off by an update (regression in 2.1.339)",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Fixed `claude respawn --all` repeating shell commands that had already run, and leaving finished background sessions on the old version after an update",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Fixed Ctrl+C and Ctrl+D doing nothing at some prompts, such as the ones about Chrome and Remote Control",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Fixed a mistyped `maxEffortLevel` or `forceLoginMethod` in managed settings being ignored without a warning",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Fixed `/logout` not being available on Bedrock, Vertex and Foundry in organizations managed in Anthropic's Enterprise Admin Console",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Fixed Claude Code crashing when `~/.claude.json` contains an invalid value",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Fixed Claude Code not starting when `NODE_OPTIONS` has `--inspect` in it",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Fixed workflows sometimes stopping with a \"bad file descriptor\" error",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Fixed a freeze when a long file or notebook cell is shown in a very narrow window",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Fixed descriptions of running commands not showing in Hindi, Thai and some other languages",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Remote Control: Fixed messages being lost when Claude Code closed or restarted before Claude had read them",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Windows: Fixed tools of local Python MCP servers hanging when they start another program, such as Git",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Windows: Fixed commands that hang or keep running after you stop them, on an unreachable network drive or over SSH",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "improved",
+     "text": "Improved the speed of diffs for small edits in very large files",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "Improved cloud scheduled tasks: if nobody answers when Claude asks to open a web page, it now searches for the page instead",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "improved",
+     "text": "Windows: Improved memory use, by about a quarter for each session, and how quickly hooks start on Bedrock, Vertex and Foundry",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "Changed accept edits mode to ask before every `mv`; headless, background and scheduled runs in that mode now need an allow rule such as `Bash(mv *)`",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "Changed auto mode to block browser and simulator actions from MCP servers, such as Playwright clicks, when its safety check flags them, even if a rule allows them",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "Changed computer use on macOS 15 or later to work in the background, so you can keep using your Mac; to go back, change \"How Claude uses the apps you allow\" in `/config`",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "Changed Claude Code to usually stop when a Team or Enterprise login expires, instead of continuing on a saved Console sign-in",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "Changed Remote Control to stop when the computer signs in to a different account, and in the desktop app to start without earlier messages that belong to another account",
+     "surfaces": [
+      "desktop"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "Changed plugins from third-party marketplaces: most edits to a plugin's marketplace listing now reach you only with a new version or a reinstall",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "Changed plugin downloads to fail when git can't apply an address rewrite (`insteadOf`) from your git template",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "Changed skills, commands, and agents from a project or plugin to not load if the frontmatter at the top of their file is over 64 KB; `/status` names the file",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "Changed Esc to also cancel a workflow that you asked to resume while Claude was working",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "Changed the \"You should know\" plugin to ask why you dismissed a note only about one time in five",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "Windows: Changed how Bash commands treat backslashes, to match Git Bash; check skills and instructions for commands with two backslashes in a row",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "Self-hosted runner: Changed (breaking) sessions to use the cloud provider and sign-in command in `managed-settings.json`, on your cloud bill; before you update, delete any there that you don't want",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "Self-hosted runner: Changed the orchestrator to delete the files it wrote to `--debug-dir` when it exits",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "[VSCode] Fixed typed text being lost and clicks being ignored in the chat panel, and keyboard shortcuts acting on the open file after you answer a prompt",
+     "surfaces": [
+      "vscode"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "[VSCode] Fixed the session list showing deleted sessions, and sometimes failing to load Web sessions",
+     "surfaces": [
+      "vscode"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "[VSCode] Fixed suggested tasks starting in your default mode instead of the one their session uses",
+     "surfaces": [
+      "vscode"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "[VSCode] Improved memory use, mostly in long sessions, and fixed a short freeze when a very long session opens",
+     "surfaces": [
+      "vscode"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "[VSCode] Improved how quickly Claude Code first starts after you install the extension, on macOS 14 or later",
+     "surfaces": [
+      "vscode"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "[VSCode] Improved the start screen in the new look: recent sessions now show which one needs your input",
+     "surfaces": [
+      "vscode"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "[Claude Code on the web] Added live output for more commands in some cloud sessions, so you can follow them while they run",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "[Claude Code on the web] Fixed Claude sometimes starting again just after you press Stop in a cloud session",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "[Claude Code on the web] Fixed scheduled tasks for draft pull requests often not running, and one-time tasks missing from the Scheduled tasks page while they run",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "[Claude Code on the web] Fixed the full output of long commands, and files in sessions without a repository, often not opening",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "[Claude Code on the web] Fixed `/output-style` being refused in cloud and Remote Control sessions",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "[Claude Code on the web] Improved files you have open: they now usually update while Claude edits them, not only when it finishes",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "[Claude Code on the web] Improved cloud sessions to accept more images in one message",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "[Claude Code on the web] Improved scheduled tasks that can't run because GitHub isn't connected: their page now usually says so",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "[Claude Code on the web] Changed archiving an idle cloud session to usually skip the confirmation when background tasks are running; archiving can stop them",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "[Remote Control] Fixed sessions seeming stuck while they wait for an answer that you can only give on your computer; they now say so (requires Claude Code v2.1.326 or later)",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "[Remote Control] Fixed Open in Terminal and `/teleport` sometimes giving you a command that opens an empty session",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "[Remote Control] Fixed claude.ai/code showing a cost of $0.00 for terminal sessions, and hiding unchanged lines with no way to show them",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "[Claude Tag] Added a record in the Compliance API, on Enterprise plans and with Slack IDs, when Claude is first added to or used in a Slack channel",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "[Claude Tag] Fixed an environment's setup script running again for most new Slack threads, so Claude can often start sooner",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "[Claude Tag] Fixed Claude sometimes being unable to use a channel's GitHub repositories when the environment has limited network access",
+     "surfaces": [
+      "cli"
+     ]
+    }
+   ],
+   "hash": "ec9dac3aaaef",
+   "ko": {
+    "model": "codex-cli",
+    "summary": "조직 관리 설정과 Gateway의 제어·감사 기능을 확장하고, 로그인 및 플러그인 관련 경고를 추가한다. VS Code와 데스크톱 앱의 여러 세션·입력 문제도 수정한다.",
+    "items": [
+     "관리 설정에 `lockedEffortLevel`을 추가해 관리자가 조직의 effort level을 고정할 수 있다.",
+     "Vertex AI를 사용하고 Anthropic Enterprise Admin Console에서 관리되는 조직을 위해 `/login`에 Google 로그인을 추가한다. 자체 gcloud 자격 증명 대신 사용한다.",
+     "조직이 설정한 플러그인을 설치할 수 없거나 `claude -p`가 대화 기록을 저장하지 못할 때 경고한다.",
+     "Gateway에 `managed.require_loaded_settings`를 추가한다. 조직 설정을 불러오지 않은 Claude Code 사용자의 요청을 거부한다.",
+     "Gateway 감사 이벤트에 로그인과 각 요청의 IP 주소 및 user agent를 추가한다.",
+     "Claude Desktop이 2026년 12월 17일부터 더 이상 받지 않는 설정 네 가지에 대해 Gateway 시작 시 경고한다. 예를 들어 `chatTabEnabled`가 해당한다.",
+     "Apple silicon Mac의 Intel(x64) Linux 컨테이너에서 Claude Code가 충돌하던 문제를 수정한다.",
+     "응답 도중 Claude Code가 종료된 뒤 대화를 재개하면 메시지가 누락되던 문제를 수정한다.",
+     "종료·세션 재개·worktree 사용 등에서 git이 응답하지 않을 때 Claude Code가 멈추던 문제를 수정한다.",
+     "텍스트를 연달아 두 번 붙여넣을 때 내용이 사라지거나 일부 비영어 문자가 깨지던 문제를 수정한다.",
+     "시작 시 입력한 메시지가 Remote Control 질문의 답변으로 처리되던 문제를 수정한다.",
+     "로그인 후 Claude Code를 재시작하기 전까지 컴퓨터 사용 기능을 사용할 수 없던 문제를 수정한다.",
+     "Code Mode에서 질문과 권한 요청이 답변 전에 닫히거나 백그라운드 에이전트가 작업 중일 때 메시지가 보류되던 문제를 수정한다.",
+     "파일 읽기나 수정에 20초 넘게 걸리면 Code Mode가 중단되던 문제를 수정한다. 이제 최대 5분까지 기다린다.",
+     "Telemetry가 꺼진 상태에서 API 오류 후 화면에 아무것도 표시되지 않고 오래 기다리던 문제를 수정한다.",
+     "후크가 변경한 여러 작업을 auto mode가 거부하던 문제를 수정한다.",
+     "원격 서버 응답이 느린 뒤 MCP 도구를 사용할 수 없거나, 잘못된 응답 뒤 호출이 멈추거나, 이미지가 많은 결과가 잘리던 문제를 수정한다.",
+     "일부 컴퓨터에서 `localhost`의 HTTP 후크가 거부되거나 데스크톱 앱에서 이전 메시지를 편집한 뒤 SessionStart 후크 출력이 Claude에 전달되지 않던 문제를 수정한다.",
+     "`/clear`·되감기·분기 뒤 게시할 수 없던 아티팩트, 계정 전환 뒤 열리지 않던 아티팩트, 잘못 누락으로 표시되던 아티팩트 문제를 수정한다.",
+     "Claude가 실행한 `pkill` 및 `kill` 명령이 데스크톱 앱을 충돌시키거나 실행 중인 세션을 끝내던 문제를 수정한다.",
+     "데스크톱 앱의 사이드 채팅과 분기에서 백그라운드 명령이 중지됐다고 잘못 알리던 문제를 수정한다.",
+     "Claude가 작업 중일 때 데스크톱 앱에서 `/goal clear`가 작동하지 않던 문제를 수정한다.",
+     "중단된 `grep` 또는 `diff`를 \"일치 항목 없음\" 또는 \"파일이 다름\"으로 표시하던 문제를 수정한다.",
+     "클라우드 세션에서 Esc를 누르면 백그라운드 에이전트도 중지되던 문제를 수정한다.",
+     "security-guidance 플러그인을 켠 조직에서 실행 중인 서브에이전트에 메시지를 보내지 못하던 문제를 수정한다.",
+     "2.1.339에서 발생해 업데이트 후 일부 플러그인이 꺼지던 문제를 수정한다.",
+     "`claude respawn --all`이 이미 실행한 셸 명령을 반복하거나 업데이트 후 끝난 백그라운드 세션을 이전 버전에 남기던 문제를 수정한다.",
+     "Chrome 및 Remote Control 질문 등 일부 프롬프트에서 Ctrl+C와 Ctrl+D가 작동하지 않던 문제를 수정한다.",
+     "관리 설정에서 `maxEffortLevel` 또는 `forceLoginMethod`를 잘못 입력해도 경고 없이 무시되던 문제를 수정한다.",
+     "Anthropic Enterprise Admin Console에서 관리되는 조직의 Bedrock, Vertex 및 Foundry에서 `/logout`을 사용할 수 없던 문제를 수정한다.",
+     "`~/.claude.json`에 유효하지 않은 값이 있을 때 Claude Code가 충돌하던 문제를 수정한다.",
+     "`NODE_OPTIONS`에 `--inspect`가 있으면 Claude Code가 시작되지 않던 문제를 수정한다.",
+     "워크플로가 \"bad file descriptor\" 오류로 중단되던 문제를 수정한다.",
+     "좁은 창에서 긴 파일이나 노트북 셀을 표시할 때 멈추던 문제를 수정한다.",
+     "힌디어, 태국어 및 일부 언어에서 실행 중인 명령 설명이 표시되지 않던 문제를 수정한다.",
+     "Claude가 메시지를 읽기 전에 Claude Code를 닫거나 재시작하면 Remote Control 메시지가 사라지던 문제를 수정한다.",
+     "Windows에서 로컬 Python MCP 서버 도구가 Git 같은 다른 프로그램을 시작할 때 멈추던 문제를 수정한다.",
+     "Windows에서 연결할 수 없는 네트워크 드라이브 또는 SSH에서 명령이 멈추거나 중단 뒤에도 계속 실행되던 문제를 수정한다.",
+     "매우 큰 파일의 작은 수정 사항에 대한 diff 속도를 개선한다.",
+     "클라우드 예약 작업에서 Claude가 웹 페이지를 열지 물었을 때 응답이 없으면 해당 페이지를 검색하도록 개선한다.",
+     "Windows에서 세션당 메모리 사용량을 약 4분의 1 줄이고 Bedrock, Vertex 및 Foundry에서 후크 시작 속도를 개선한다.",
+     "accept edits mode에서 모든 `mv` 실행 전에 확인하도록 변경한다. 이 모드의 headless·백그라운드·예약 실행에는 `Bash(mv *)` 같은 허용 규칙이 필요하다.",
+     "auto mode의 안전 검사에서 MCP 서버의 브라우저 및 시뮬레이터 작업(예: Playwright 클릭)이 위험하다고 판단하면 허용 규칙이 있어도 차단하도록 변경한다.",
+     "macOS 15 이상에서 컴퓨터 사용이 백그라운드에서 동작해 Mac을 계속 사용할 수 있다. 되돌리려면 `/config`에서 \"How Claude uses the apps you allow\"를 변경한다.",
+     "Team 또는 Enterprise 로그인이 만료되면 저장된 Console 로그인으로 계속 진행하는 대신 대체로 중단하도록 변경한다.",
+     "다른 계정으로 컴퓨터에 로그인하면 Remote Control을 중단하도록 변경한다. 데스크톱 앱에서는 다른 계정에 속한 이전 메시지 없이 시작한다.",
+     "타사 마켓플레이스 플러그인은 새 버전 또는 재설치가 있어야 마켓플레이스 목록의 대부분 수정 사항을 반영하도록 변경한다.",
+     "git이 git 템플릿의 주소 재작성(`insteadOf`)을 적용하지 못하면 플러그인 다운로드가 실패하도록 변경한다.",
+     "프로젝트나 플러그인의 skill, command, agent 파일에서 frontmatter가 64 KB를 넘으면 불러오지 않는다. `/status`에 파일 이름이 표시된다.",
+     "Claude가 작업 중에 재개하도록 요청한 워크플로도 Esc로 취소할 수 있게 변경한다.",
+     "\"You should know\" 플러그인이 노트를 닫은 이유를 약 다섯 번 중 한 번만 묻도록 변경한다.",
+     "Windows Bash 명령의 백슬래시 처리를 Git Bash와 일치시킨다. 연속된 백슬래시 두 개가 있는 명령은 skill과 지침에서 확인해야 한다.",
+     "호환성이 깨지는 변경으로, 셀프 호스팅 러너 세션이 `managed-settings.json`의 클라우드 공급자와 로그인 명령을 사용하며 해당 클라우드 비용이 청구된다. 업데이트 전에 원치 않는 항목을 삭제해야 한다.",
+     "오케스트레이터가 종료될 때 `--debug-dir`에 기록한 파일을 삭제하도록 변경한다.",
+     "VS Code 채팅 패널에서 입력한 텍스트가 사라지거나 클릭이 무시되고, 프롬프트에 답한 뒤 키보드 단축키가 열린 파일에 적용되던 문제를 수정한다.",
+     "VS Code 세션 목록에 삭제된 세션이 보이거나 웹 세션을 불러오지 못하던 문제를 수정한다.",
+     "VS Code에서 추천 작업이 해당 세션의 모드 대신 기본 모드로 시작하던 문제를 수정한다.",
+     "VS Code의 메모리 사용량을 주로 긴 세션에서 줄이고, 매우 긴 세션을 열 때 발생하던 짧은 멈춤을 수정한다.",
+     "macOS 14 이상에서 VS Code 확장 설치 후 Claude Code의 첫 시작 속도를 개선한다.",
+     "새 디자인의 VS Code 시작 화면에서 최근 세션 중 사용자 입력이 필요한 세션을 표시하도록 개선한다.",
+     "일부 클라우드 세션에서 더 많은 명령의 실시간 출력을 제공해 실행 중 진행 상황을 볼 수 있다.",
+     "클라우드 세션에서 Stop을 누른 직후 Claude가 다시 시작되던 문제를 수정한다.",
+     "초안 pull request용 예약 작업이 자주 실행되지 않거나 실행 중인 일회성 작업이 Scheduled tasks 페이지에 표시되지 않던 문제를 수정한다.",
+     "긴 명령의 전체 출력과 저장소가 없는 세션의 파일이 자주 열리지 않던 문제를 수정한다.",
+     "클라우드 및 Remote Control 세션에서 `/output-style`이 거부되던 문제를 수정한다.",
+     "열어 둔 파일이 Claude의 편집이 끝난 뒤에만 반영되지 않고 편집 중에도 대체로 업데이트되도록 개선한다.",
+     "클라우드 세션에서 한 메시지에 더 많은 이미지를 받을 수 있도록 개선한다.",
+     "GitHub가 연결되지 않아 실행할 수 없는 예약 작업의 페이지에 대체로 그 사유를 표시하도록 개선한다.",
+     "유휴 클라우드 세션을 보관할 때 백그라운드 작업이 실행 중이면 확인을 대체로 생략하도록 변경한다. 보관하면 작업이 중단될 수 있다.",
+     "컴퓨터에서만 답할 수 있는 응답을 기다리는 Remote Control 세션이 멈춘 듯 보이던 문제를 수정해 대기 사유를 표시한다. Claude Code v2.1.326 이상이 필요하다.",
+     "Open in Terminal과 `/teleport`가 빈 세션을 여는 명령을 제공하던 문제를 수정한다.",
+     "claude.ai/code가 터미널 세션 비용을 $0.00으로 표시하고 변경되지 않은 줄을 표시할 방법 없이 숨기던 문제를 수정한다.",
+     "Enterprise 요금제에서 Slack ID를 사용하는 경우 Claude를 Slack 채널에 처음 추가하거나 사용할 때 Compliance API에 기록을 추가한다.",
+     "대부분의 새 Slack 스레드에서 환경 설정 스크립트가 다시 실행되어 Claude 시작이 늦어지던 문제를 수정한다.",
+     "네트워크 접근이 제한된 환경에서 채널의 GitHub 저장소를 Claude가 사용하지 못하던 문제를 수정한다."
+    ],
+    "features": [
+     {
+      "index": 0,
+      "title": "조직 effort level 고정",
+      "what": "관리자가 관리 설정의 `lockedEffortLevel`로 조직의 effort level을 고정할 수 있다. 적용 범위는 해당 조직이다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": true
+     },
+     {
+      "index": 1,
+      "title": "Vertex AI Google 로그인",
+      "what": "Vertex AI를 사용하고 Anthropic Enterprise Admin Console에서 관리되는 조직은 `/login`에서 Google 로그인을 사용할 수 있다. 자체 gcloud 자격 증명을 대신한다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": true
+     },
+     {
+      "index": 2,
+      "title": "플러그인 및 transcript 저장 경고",
+      "what": "조직이 설정한 플러그인을 설치하지 못할 때 경고한다. `claude -p`가 transcript를 저장하지 못하는 경우에도 경고한다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 3,
+      "title": "Gateway 설정 로드 요구",
+      "what": "`managed.require_loaded_settings`가 조직 설정을 불러오지 않은 사용자의 요청을 거부한다. Gateway 관리 설정에 추가된 키다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 4,
+      "title": "Gateway 감사 이벤트 확장",
+      "what": "Gateway 감사 이벤트에 로그인과 요청별 IP 주소 및 user agent를 추가한다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 5,
+      "title": "중단 예정 Desktop 설정 경고",
+      "what": "Gateway 시작 시 Claude Desktop이 2026년 12월 17일부터 받지 않는 설정 네 가지에 대해 경고한다. `chatTabEnabled`는 예시로 언급된 설정이다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 45,
+      "title": "계정 전환 시 Remote Control 처리",
+      "what": "컴퓨터에 다른 계정으로 로그인하면 Remote Control이 중단된다. 데스크톱 앱은 다른 계정에 속한 이전 메시지 없이 시작한다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 54,
+      "title": "VS Code 채팅 입력 및 단축키 수정",
+      "what": "채팅 패널의 입력 손실, 무시되는 클릭, 프롬프트 응답 뒤 열린 파일에 적용되던 키보드 단축키 문제를 수정한다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 55,
+      "title": "VS Code 세션 목록 수정",
+      "what": "삭제된 세션이 목록에 남거나 웹 세션을 불러오지 못하던 문제를 수정한다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 56,
+      "title": "VS Code 추천 작업 모드 수정",
+      "what": "추천 작업이 해당 세션의 모드가 아닌 기본 모드로 시작하던 문제를 수정한다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 57,
+      "title": "VS Code 긴 세션 메모리 개선",
+      "what": "주로 긴 세션에서 메모리 사용량을 개선하고 매우 긴 세션을 열 때의 짧은 멈춤을 수정한다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 58,
+      "title": "VS Code 첫 시작 속도 개선",
+      "what": "macOS 14 이상에서 확장을 설치한 뒤 Claude Code가 처음 시작하는 속도를 개선한다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 59,
+      "title": "VS Code 시작 화면 개선",
+      "what": "새 디자인의 시작 화면에서 최근 세션 중 사용자의 입력이 필요한 세션을 표시한다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     }
+    ]
+   }
+  },
   {
    "id": "claude-code@2.1.339",
    "tool": "claude-code",
@@ -39093,7 +40224,7 @@
     },
     {
      "cat": "changed",
-     "text": "Changed `--add-dir` directories to register plugin marketplaces only once that directory's own trust dialog has been accepted",
+     "text": "Changed `--add-dir` directories to contribute `extraKnownMarketplaces`, and in interactive sessions `enabledPlugins`, only once that directory's own trust dialog has been accepted",
      "surfaces": [
       "cli"
      ]
@@ -39330,713 +40461,8 @@
      ]
     }
    ],
-   "hash": "a597c2b84897",
-   "ko": {
-    "model": "codex-cli",
-    "summary": "이번 릴리스는 MCP task의 백그라운드 처리와 권한·자동 모드 동작을 보강하고, Claude 앱 게이트웨이와 VSCode의 관리·사용 흐름을 개선한다. 다수의 세션 복구, 권한 검사, 파일 저장 문제도 수정한다.",
-    "items": [
-     "텔레메트리·기능 플래그를 끈 경우와 LLM 게이트웨이에서도 자동 모드의 서버 확인이 불가능한 호출은 사용자에게 묻거나 거부하며 내장 분류기로 대체하지 않는다. Bedrock·Vertex·Foundry는 그대로다. `CLAUDE_CODE_AUTO_MODE_SERVER=0`으로 이전 동작을 유지한다.",
-     "LLM 게이트웨이에서 `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS`가 설정돼도 `CLAUDE_CODE_AUTO_MODE_SERVER=1`이면 서버 확인을 사용한다. 관리 설정에서 전자를 설정하면 후자도 설정해야 한다.",
-     "MCP 서버가 도구 호출을 task로 실행하면 터미널에서 즉시 백그라운드로 옮기고, 완료 결과를 Claude에 전달한다.",
-     "`CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND` 환경 변수로 MCP task를 백그라운드로 옮기지 않고 도구 호출 안에서 기다리게 할 수 있다.",
-     "`permissions.denyInsteadOfPrompting` 설정은 권한 확인이 필요한 도구 호출을 거부하고 턴을 계속한다. 터미널 세션, 서브에이전트, 팀원에 적용된다.",
-     "`/claude-api latency-optimize`가 Claude API 코드의 대기 지점을 찾고 평가에 맞춰 빠른 설정을 시험한다.",
-     "`CLAUDE_CODE_DISABLE_FEATURE_FLAGS`는 텔레메트리는 유지하면서 기능 플래그 가져오기를 중단한다. 각 플래그는 내장 기본값을 사용한다.",
-     "버전이 이 릴리스 이상인 Claude 앱 게이트웨이를 쓰고 지출 한도가 없는 개발자는 `/usage`에서 오늘·이번 주·이번 달 지출을 확인할 수 있다.",
-     "Claude 앱 게이트웨이에 `admin.pooled_conflict_rule`과 `admin.pooled_priority_order`가 추가돼 여러 그룹에 속한 개발자의 비용을 어느 그룹 예산에서 먼저 지불할지 정한다.",
-     "Claude 앱 게이트웨이의 선택 설정 `login_notice`는 운영자가 정한 메시지를 브라우저 인증 페이지와 Claude Code 로그인 화면에 표시한다.",
-     "Claude 앱 게이트웨이에서 `CLAUDE_GATEWAY_LOG_FORMAT=json`을 설정하면 운영 로그를 `severity`, `time`, `message` 필드가 있는 JSON으로 출력한다.",
-     "다른 정책의 `availableModels`가 한 정책에서 이름으로 지정한 사용자 지정 모델 ID도 허용하는 경우, Claude 앱 게이트웨이가 시작할 때 경고한다.",
-     "`desktopHome`이 없는 정책이 `coworkTabEnabled: false` 또는 `chatSessionRetentionDays`에 의존하면 Claude 앱 게이트웨이가 시작 시 경고한다. Claude Desktop의 11월 10일 변경에 앞서 알려준다.",
-     "claude.ai 로그인이 끝난 뒤에도 `ant auth login` 인증으로 계속 실행하면 Claude Console 조직에 비용이 청구된다는 경고를 추가했다.",
-     "`ant auth login` 인증을 사용해 청구되는 경우 시작 시 비용이 청구될 Claude Console 조직명을 표시한다.",
-     "`/tasks`에 “Earlier in this session” 행을 추가해 완료된 서브에이전트를 보여준다. 목록에서 사라지거나 재시작한 뒤에도 다시 열고 메시지를 보낼 수 있다.",
-     "클라우드 세션의 `/loop` 확인 메시지에 타이머가 컨테이너와 함께 종료된다는 안내와 계속 실행되는 loop 제안을 추가한다.",
-     "이전 핸드셰이크를 쓰는 MCP 서버에 최신 서버 전용 확장을 알리면서 연결이 실패하거나 빈 결과를 반환하던 문제를 수정했다.",
-     "`--resume` 뒤 claude.ai 커넥터의 장시간 MCP 도구 호출 결과가 보고되지 않을 수 있던 문제를 수정했다.",
-     "Claude Code 실행 폴더에 `HEAD` 파일 또는 폴더가 있으면 claude.ai와 모바일 앱에서 세션 diff를 불러오지 못하던 문제를 수정했다.",
-     "Git 저장소 최상위에 `HEAD` 파일 또는 폴더가 있으면 `/diff`에 “Diff unavailable”이 표시되던 문제를 수정했다.",
-     "파일을 수정한 턴이 64회 이상인 세션에서 `/diff` 창이 비어 있던 문제를 수정했다.",
-     "앞에 공백·탭·개행이 있는 슬래시 명령이 실행되지 않고 일반 텍스트로 전송되던 문제를 수정했다.",
-     "401이 계속되는 요청이 재시도마다 로그인을 갱신해 다른 세션에도 401을 일으키던 문제를 수정했다.",
-     "`/context`가 이후 모든 턴에 전체 시각 그리드를 보내던 문제를 수정해 이제 표만 읽는다.",
-     "안전 확인을 사용할 수 없어 자동 모드 작업이 거부됐을 때 `claude -p`가 0으로 종료되던 문제를 수정했다. 텍스트·JSON 출력 모두 이제 1로 종료한다.",
-     "Linux에서 네트워크 파일 시스템(NFS, SMB, Lustre 등)의 프로젝트를 열 때 시작 시 모든 파일을 나열하던 문제를 수정했다.",
-     "클라이언트가 모델 변경과 자동 모드 복귀 요청을 연이어 보낼 때 자동 모드가 잘못 거부되던 문제를 수정했다.",
-     "서버 측 검토가 세션에 도달하지 않는 경우에도 `/status`에 “Auto mode server: Enabled”로 표시되던 문제를 수정했다.",
-     "조직에서 피드백을 거부한 뒤에도 Claude가 작성한 피드백·설문과 `/feedback`이 계속 표시되던 문제를 수정했다.",
-     "전송할 수 없는 타사 게이트웨이에서 Claude가 피드백을 작성하던 문제를 수정했다.",
-     "권한 규칙이나 `autoMode` 설정이 매우 클 때 자동 모드가 이유 없이 작업을 거부하던 문제를 수정했다. 이제 설명하고 `autoMode` 거부 규칙이 없으면 터미널에서 사용자에게 묻는다.",
-     "인용된 단어가 포함된 명령에서 Bash 거부·확인 규칙이 적용되지 않던 문제를 수정했다.",
-     "상세 모드 밖에서 펼친 서브에이전트 인계 보고서에 내부 표시와 출처 메모가 나타나던 문제를 수정했다.",
-     "MCP 서버가 없을 때 `claude -p --resume`이 프롬프트와 함께 보류된 도구 호출을 잃던 문제를 수정했다. 이제 1로 종료하고 호출을 보존하며 이후 입력을 거부한다.",
-     "SDK 클라이언트에 보내는 안내 메시지에서 텍스트가 누락되던 문제를 수정했다.",
-     "디스크가 꽉 찼을 때 Agent SDK 호스트에 실패한 실행 자체의 오류 대신 일반 종료 코드 오류를 전달하던 문제를 수정했다.",
-     "`CLAUDE_CODE_RESUME_INTERRUPTED_TURN`이 다른 권한 모드에서 세션을 재개할 때 계획 모드에서 중단된 턴을 다시 실행하던 문제를 수정했다.",
-     "Claude Code가 설정 파일을 쓴 직후 몇 초 안에 변경한 내용이 무시되던 문제를 수정했다.",
-     "이전 이름의 설정 파일이 경고 없이 설정을 가리던 문제를 수정했다. 홈에 설정 파일이 둘이면 사용 중인 파일을 stderr에 알린다.",
-     "읽기 전용 폴더나 bind mount 파일에 저장하는 동안 디스크가 가득 차 `~/.claude.json`, 설정 및 편집 파일이 비거나 잘리던 문제를 수정했다. 한 세션씩 저장한다.",
-     "덮어쓸 파일을 읽지 못하면 Write가 턴을 거부로 끝내던 문제를 수정했다.",
-     "매우 빨리 끝나는 백그라운드 Bash 명령이 완료로 보고되면서 출력은 사라지던 문제를 수정했다.",
-     "명령 종료 직전에 쓴 파일이 Bash 도구의 변경 파일 diff에서 빠지던 문제를 수정했다.",
-     "`opus-5-5` 같은 모델명 오타에 업데이트를 권하는 대신 의도한 모델을 제안한다.",
-     "권한 확인이 열린 동안 노트북이 바뀌면 `NotebookEdit`이 다른 셀을 수정하던 문제를 수정했다.",
-     "`/login` 성공 화면에서 Enter를 누른 뒤 약 0.5초 멈추던 문제를 수정했다. 대화상자를 즉시 닫고 로그인 후 새로고침은 백그라운드에서 실행한다.",
-     "스크린 리더 모드에서 질문의 “Other” 답변을 입력할 때 Ctrl+G로 외부 편집기가 열리지 않던 문제를 수정했다.",
-     "자체 DNS가 없는 컴퓨터에서 `CLAUDE_CODE_PROXY_RESOLVES_HOSTS` 설정 후 프록시를 통한 Monitor WebSocket 감시가 실패하던 문제를 수정했다.",
-     "호출하면 안 되는 도구에 통과 불가능한 `max: 0`을 제안하던 `claude plugin eval` 경고를 수정했다.",
-     "백그라운드 플러그인 자동 업데이트가 새 버전에서 추가한 의존성을 설치하지 않던 문제를 수정했다.",
-     "에이전트 보기에서 연 세션의 Ghostty/tmux 환경에서 Cmd+클릭으로 링크가 열리지 않던 문제를 수정했다.",
-     "`.claude/skills` 모드의 핫 리로드가 나타난 직후 삭제된 파일과 반환값을 놓치던 문제를 수정했다.",
-     "`/branch` 이전 체크포인트로 코드를 복원할 때 `/rewind`가 “No files were restored”를 표시하던 문제를 수정했다.",
-     "`/claude-api` 스킬의 Console 웹 설정 및 Managed Agents 세션 설명을 바로잡고 자격 증명·권한 예시를 개선했다.",
-     "`timeout 30 rg foo`처럼 읽기 전용 명령을 일반 `timeout DURATION`으로 감싼 경우 불필요한 권한 확인을 하던 문제를 수정했다.",
-     "WebFetch가 claude.ai 공유 채팅 링크를 빈 페이지라고 설명하던 문제를 수정했다. 공유 대화는 읽을 수 없으므로 내용을 붙여넣으라고 안내한다.",
-     "Artifact 데이터베이스가 없는 곳으로 데이터베이스 호출을 다시 보내던 문제를 수정하고, 오류에 재게시가 도움이 되는지 표시한다.",
-     "`out_dir` 폴더에 저장하는 Artifact 데이터베이스 읽기를 거부하던 문제를 수정했다.",
-     "상세 베타 추적이 클라이언트 인증서를 요구하는 수집기에 `CLAUDE_CODE_CLIENT_CERT`를 제공하지 않던 문제를 수정했다.",
-     "OpenTelemetry `claude_code.session.count`가 점유되지 않은 Agent SDK `prewarm()` 프로세스를 세던 문제를 수정했다. 사전 시작 프로세스는 점유 시 한 번 센다.",
-     "`/clear`가 계속 실행 중인 백그라운드 에이전트·팀원·워크플로와 그들의 포그라운드 서브에이전트 명령을 종료하던 문제를 수정했다.",
-     "Claude 앱 게이트웨이 로그인이 만료된 터미널이 거부되는 텔레메트리·관리 설정 요청을 보내 `invalid_token`으로 기록되던 문제를 수정했다.",
-     "권한 확인을 기다리는 백그라운드 세션에 에이전트 보기에서 답장을 보내는 것처럼 보이던 문제를 수정했다. 답장은 입력란에 남고 세션에서 답하라는 안내가 표시된다.",
-     "종료할 때 같은 디렉터리의 다른 에이전트 보기가 저장한 초안을 삭제하던 문제를 수정했다.",
-     "업데이트를 위해 재시작한 에이전트 보기가 다른 보기의 입력 텍스트를 표시하던 문제를 수정했다.",
-     "에이전트 보기 미리보기에서 긴 명령·결과·상태가 줄임표 없이 잘리고 승인 대기 명령의 서식이 사라지던 문제를 수정했다.",
-     "Claude in Chrome 연결이 작업 중 끊겼을 때 확장 연결 상태를 잘못 보고하던 문제를 수정했다. 작업을 반복하기 전에 페이지를 확인한다.",
-     "세션 밖에서 사용량 한도를 해제한 뒤에도 다른 기기의 Remote Control 세션에 “Limit reached”가 남던 문제를 수정했다.",
-     "Claude가 단일 파일을 보냈을 때 iOS 앱에서 파일 카드가 빠질 수 있던 문제를 수정했다.",
-     "서버가 모델 접근 갱신을 계속 거부할 때 자체 호스팅 runner 세션이 설명 없이 실패하던 문제를 수정했다. runner가 더 빨리 재시도하고 세션에 경고를 올린다.",
-     "클라우드 세션의 `/permissions`가 사용할 수 없다는 말만 하던 문제를 수정했다. 규칙 위치와 변경 방법을 안내한다.",
-     "세션이 새 worker로 이동할 때 PermissionRequest hook 등이 추가한 세션 범위 거부·확인 규칙을 잃던 문제를 수정했다.",
-     "클라우드 세션에서 질문에 답하지 않고 메시지 세 개를 입력하면 모드 핫 리로드가 꺼지던 문제를 수정했다.",
-     "`/clear` 이후에도 실행 중인 백그라운드 작업이 다른 작업이 시작·종료될 때까지 웹 Claude Code의 작업 목록에서 사라지던 문제를 수정했다.",
-     "클라우드 세션의 숨긴 명령이 모바일·웹 슬래시 명령 메뉴에 나타나던 문제를 수정했다.",
-     "`/rewind`가 디렉터리 심볼릭 링크를 통해 파일을 복원하거나 삭제할 수 있던 문제를 수정했다.",
-     "accept-edits 및 자동 모드에서 `sed` 명령이 권한 확인을 건너뛸 수 있던 문제를 수정했다.",
-     "게이트웨이 URL만 관리 설정에 있어 서버 관리 설정을 가져올 수 없는 LLM 게이트웨이에서 `CLAUDE_CODE_AUTO_MODE_SERVER=1`이 무시되던 문제를 수정했다.",
-     "조작된 환경 변수 접두사가 권한 확인에서 명령 일부를 숨길 수 있던 Bash 권한 우회를 수정했다.",
-     "커넥터 터미널 이름(`mcp__claude_ai_Slack`)으로 쓴 규칙·hook matcher·`disallowedTools`가 Claude Desktop에서 무시되던 문제를 수정했다. Desktop에 이 버전이 포함된 뒤 적용된다.",
-     "worktree 생성 시 발생할 수 있던 샌드박스 탈출을 수정했다.",
-     "자체 호스팅 runner에서 `--trust-workspace false`가 저장소 설정의 hook과 스킬 실행도 막도록 수정했다.",
-     "셸에서 내보낸 LLM 게이트웨이로 시작한 유휴 백그라운드 세션이 업데이트 후 게이트웨이를 벗어나던 문제를 수정했다.",
-     "줄바꿈된 `/status` 도움말 링크와 자동 모드 청구 안내 링크가 주소 일부만 열리던 문제를 수정했다.",
-     "`CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` 설정 시 TLS 검사 프록시의 인증서 오류가 지속되던 문제를 수정했다. 인증서 실패 뒤 설정된 API 호스트와 TLS 핸드셰이크를 수행하며, http:// 프록시가 있으면 통과하지만 API 요청은 보내지 않는다.",
-     "첫 실행 질문에 답이 없을 때 `claude remote-control`이 상태 0으로 조용히 종료하던 문제를 수정했다. 이제 이유를 알리고 1로 종료한다.",
-     "첫 실행 질문에 개행 없는 파이프 입력 `y`를 무시하던 문제를 수정했다. 이제 동의로 처리한다.",
-     "새 이름을 세션 기록에 저장하지 못했을 때 `/rename`이 성공만 알리던 문제를 수정했다. 이름이 유지되지 않을 수 있다고 경고한다.",
-     "플러그인 `subagentStatusLine` 명령에서 `${CLAUDE_PLUGIN_ROOT}`가 치환되지 않던 문제를 수정해 플러그인 자체 스크립트를 참조할 수 있다.",
-     "`claude plugin update`와 `/plugin`의 “Update now”가 새 플러그인 버전의 의존성을 설치하지 않던 문제를 수정했다.",
-     "압축 후 서브에이전트가 시작하거나 넘겨받지 않은 백그라운드 에이전트의 완료 알림을 기다리도록 안내되던 문제를 수정했다.",
-     "백그라운드 에이전트의 후속 보고가 조용히 사라지던 문제를 수정했다. 알림에 거부 사실과 요청 방법을 표시한다.",
-     "Windows에서 다른 프로그램이 연 설정 파일을 더 오래 기다려 저장한다. 저장 중 종료돼 `~/.claude.json`이 비는 가능성을 줄인다.",
-     "Claude in Chrome 연결이 잠시 끊기면 다른 브라우저를 선택하기 전에 해당 세션의 브라우저가 돌아오는지 최대 6초 기다린다.",
-     "Claude in Chrome의 `javascript_tool` 결과는 최대 60,000자까지 파일로 저장하지 않고 대화에 남긴다.",
-     "`claude purge`와 오래된 세션 정리가 완전히 삭제하지 못한 폴더를 재시도하고, 남아 있으면 오류로 보고한다.",
-     "macOS·Windows에서 작업 디렉터리 밖 경로가 안의 경로와 대소문자만 다를 때 거부 메시지에 해당 표기를 표시한다.",
-     "힌트, `/stats`·`/model`·`/sandbox` 세부 정보, 거부된 작업 메시지 등 옅은 회색 보조 텍스트의 대비를 높였다.",
-     "존재하지 않는 문서 업데이트와 반복 거부 쓰기 일시 중단 시 Artifact 데이터베이스 오류 메시지를 개선했다.",
-     "Claude 앱 게이트웨이의 상위 호출 실패 경고가 제공자뿐 아니라 상위 대상 이름도 표시한다.",
-     "게이트웨이 지출 한도 오류에 “spend limit reached · resets Dec 1”을 표시하고, 설정된 경우 `admin.blocked_message`를 뒤에 표시한다.",
-     "`/model` 선택기에서 이전 모델을 현재 모델 목록 뒤에 나열하지 않고 “More models” 행 아래 묶는다.",
-     "터미널 `/context` 표는 각 목록에서 가장 큰 10개 행만 유지한다. 호출 전 MCP 도구는 서버마다 한 행으로 묶는다.",
-     "클라우드 세션에서 요금제 한도를 표시할 수 없으면 `/usage`가 claude.ai의 Settings → Usage로 연결한다.",
-     "[VSCode] 플러그인 마켓플레이스 삭제 확인 시점에 설치된 플러그인을 확인하도록 개선했다.",
-     "MCP task가 기능 플래그 조회 없이 터미널에서 작동한다(Bedrock, Vertex, Foundry, LLM 게이트웨이, `DISABLE_TELEMETRY`). `CLAUDE_CODE_DISABLE_MCP_TASKS=1`로 끌 수 있다.",
-     "프로젝트 외부에서 자동 모드 서버 확인을 끄면 프로젝트 설정 파일이나 플러그인이 다시 켤 수 없도록 변경했다.",
-     "Monitor WebSocket 감시가 모든 Bash 명령의 규칙을 따른다. 거부 규칙은 실행을 막고, 확인 규칙에서는 Monitor 허용·우회·자동 모드도 확인을 건너뛰지 않는다.",
-     "호스트가 네트워크를 관리하는 환경에서는 설정 파일로 `CLAUDE_CODE_PROXY_RESOLVES_HOSTS`를 지정할 수 없다. 프로세스 환경에 설정해야 한다.",
-     "더 넓은 거부 규칙이 명령을 포함하면 세션의 정확한 Bash·PowerShell 확인 규칙도 질문 대신 거부한다.",
-     "조회·표시용 집합 밖의 플래그로 `which`를 실행하기 전에 Bash 도구가 권한을 묻는다.",
-     "`--add-dir` 디렉터리의 자체 신뢰 대화상자를 승인한 뒤에만 그 디렉터리의 플러그인 마켓플레이스를 등록한다.",
-     "Bash 샌드박스가 켜졌을 때 시작 폴더 아래 `.claude/skills`는 그 위치에서 Claude Code를 시작하거나 `/cd`로 이동한 경우에만 불러온다.",
-     "자율 `/loop`는 턴 종료 후 재예약 없이 끝난다. 이전 동작은 `CLAUDE_CODE_LOOP_KEEPALIVE=1`로 유지한다.",
-     "새 메시지가 턴을 중단시킨 뒤 도구 호출이 끝나도 PostToolUse hook을 실행하며, 최대 10초 동안 완료를 기다린다.",
-     "안전장치가 서브에이전트를 중단하면 Claude가 대신 작업하지 않고 더 좁은 프롬프트로 재시도하거나 사용자에게 알리도록 지시한다.",
-     "클라우드 세션이 새 worker로 이동할 때 거부·확인 규칙을 모두 보존할 수 없다면 세션 범위 허용 규칙을 제거한다. 다시 확인받을 수 있다.",
-     "TLS 검사 프록시에서 `ALL_PROXY`만 설정된 경우 자동 인증서 복구를 실행하지 않는다. 대신 프록시의 http:// 주소를 `HTTPS_PROXY`에 설정한다.",
-     "다른 사용자가 썼을 수 있는 Artifact 데이터베이스 행을 저장할 때 파일마다 숨은 표시 파일을 만든다. 이전 버전 내보내기 등 표시 파일이 없는 기존 파일은 보존하고 보고한다.",
-     "`/claude-api managed-agents-onboard` 템플릿을 Claude Console에 맞췄다. Performance tuner를 제거하고 두 항목명을 바꾸며, 프롬프트에서 쓰지 않는 다섯 항목의 웹 검색·가져오기를 끈다.",
-     "확장 프로그램에 저장된 바로가기를 나열·실행하는 `shortcuts_list`, `shortcuts_execute`를 기본 Claude in Chrome 도구에서 제거했다.",
-     "Gateway가 AWS GovCloud와 다른 upstream을 혼합하거나 환경에 기본 URL 변수가 있으면 시작 경고를 표시한다.",
-     "관리 설정이 전달되지 않는 Amazon Bedrock guardrail을 헤더에 지정했지만 `bedrock` upstream에 `guardrail`이 없으면 시작 로그에 경고한다.",
-     "모든 upstream이 Amazon Bedrock일 때 항상 실패하는 웹 검색 도구를 Claude Desktop이 제공하던 문제를 수정했다.",
-     "자체 호스팅 runner가 `--use-anthropic-git-proxy` 또는 `--configure-git`로 시작할 때 검사 실패 전에 등록되던 문제를 수정해 먼저 종료한다.",
-     "자체 호스팅 runner의 `CLAUDE_RUNNER_CHECKOUT_PATH`에서 세션 내 저장소마다 별도 폴더를 쓴다. 이름이 겹치면 끝에 `-2`, `-3` 등을 붙인다.",
-     "세션 종료 시 디버그 로그 업로드를 제거했다. 실패한 세션 로그는 runner 호스트에 남으며 `--remove-session-state` 설정 시 예외다.",
-     "[VSCode] 50,000자를 넘는 프롬프트가 조용히 잘리던 문제를 수정했다. 프롬프트는 채팅 입력란에 남고 알림을 표시하며, 제한 초과 붙여넣기는 알림과 함께 거부한다.",
-     "[VSCode] 설문 또는 “Report a problem” 버튼 클릭이 미완성 프롬프트를 보내던 문제를 수정했다.",
-     "[VSCode] 확장 Web 탭에서 연 클라우드 세션이 `/clear`나 입력 프롬프트의 Retry·Edit로 제거된 턴을 되살리던 문제를 수정했다.",
-     "[VSCode] 확장에서 세션 이름을 바꾸면 삭제된 세션 파일이 다시 생기던 문제를 수정했다.",
-     "[VSCode] 창을 다시 불러온 뒤 승인되지 않은 계획을 수행하던 문제를 수정했다. 다른 권한 모드로 세션을 복귀하면 계획 모드에서 중단된 단계가 알림과 함께 멈춘다.",
-     "[VSCode] Claude 앱 게이트웨이에서 “not signed in” 메시지가 오류처럼 보이고 Sign in 링크를 제공하도록 개선했다.",
-     "[VSCode] Claude 답변의 로그인·커넥터·API 주소 링크는 브라우저를 열지 않고 주소가 포함된 텍스트로 표시한다.",
-     "[VSCode] 드롭한 항목 경로에 `/`가 매우 길게 반복되면 채팅 패널이 멈출 수 있던 문제를 수정했다.",
-     "[VSCode] `claude-vscode.toggleDictation`은 현재 사용하는 보기에서만 받아쓰기를 시작하며, 다시 누르면 중지한다.",
-     "[VSCode] 닫히지 않은 `$$` 수식 구분자가 점점 짧아지는 답변을 스트리밍할 때 채팅 패널이 느려지던 문제를 수정했다.",
-     "[VSCode] 대규모 작업공간의 진단 도구는 문제가 없는 파일을 제외하고 간결한 JSON을 반환하며, 선택적 최소 심각도를 받는다.",
-     "[Cloud sessions] 예약 작업에서 memory 커넥터가 빠지던 문제를 수정했다. 이제 이름 뒤에 짧은 접미사를 붙여 마운트한다.",
-     "[Cloud sessions] 대기 메시지에서 Send now를 눌러도 실행 중인 백그라운드 에이전트가 계속 실행된다.",
-     "[Cloud sessions] 자체 호스팅 환경의 설정 지연 경고 링크가 조직 기본 환경 또는 실행 중인 runner가 있는 환경을 우선 선택하고 이름을 표시한다.",
-     "[Code Review] GitHub 조직 연결을 해제하면 Code Review의 All repositories 설정도 끈다. 다시 연결해도 직접 켜기 전까지 꺼진 상태다.",
-     "[Claude Tag] 채널 목록을 완전히 불러오지 못해도 관리자가 채널 선택 없이 시작할 수 있도록 설정 실행 차단 문제를 수정했다.",
-     "[Claude Tag] Claude Tag가 연결된 Enterprise 조직의 Models 관리 페이지에 모델 기본값 관리 위치로 연결되는 Claude Tag 행을 추가했다.",
-     "[Claude Tag] 관리자 설정에서 자동 모드 허용 규칙을 저장할 때 다른 관리자의 변경을 덮어쓰던 문제를 수정했다. 이제 메시지와 함께 저장을 거부한다."
-    ],
-    "features": [
-     {
-      "index": 2,
-      "title": "MCP 서버가 도구 호출을 task로 실행하면 터미널에서 즉시 백그라운드로 옮기고, 완료 결과를 ",
-      "what": "MCP 서버가 도구 호출을 task로 실행하면 터미널에서 즉시 백그라운드로 옮기고, 완료 결과를 Claude에 전달한다.",
-      "steps": [],
-      "terminal": {
-       "title": "관련 명령 및 설정",
-       "lines": []
-      },
-      "desktop": {
-       "steps": [],
-       "before": "",
-       "after": ""
-      },
-      "screenshot_id": "",
-      "notable": true
-     },
-     {
-      "index": 3,
-      "title": "`CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND` 환경 변수로 MCP t",
-      "what": "`CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND` 환경 변수로 MCP task를 백그라운드로 옮기지 않고 도구 호출 안에서 기다리게 할 수 있다.",
-      "steps": [],
-      "terminal": {
-       "title": "관련 명령 및 설정",
-       "lines": [
-        {
-         "kind": "cmd",
-         "text": "$ CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND"
-        }
-       ]
-      },
-      "desktop": {
-       "steps": [],
-       "before": "",
-       "after": ""
-      },
-      "screenshot_id": "",
-      "notable": false
-     },
-     {
-      "index": 4,
-      "title": "`permissions",
-      "what": "`permissions.denyInsteadOfPrompting` 설정은 권한 확인이 필요한 도구 호출을 거부하고 턴을 계속한다. 터미널 세션, 서브에이전트, 팀원에 적용된다.",
-      "steps": [],
-      "terminal": {
-       "title": "관련 명령 및 설정",
-       "lines": [
-        {
-         "kind": "cmd",
-         "text": "$ permissions.denyInsteadOfPrompting"
-        }
-       ]
-      },
-      "desktop": {
-       "steps": [],
-       "before": "",
-       "after": ""
-      },
-      "screenshot_id": "",
-      "notable": false
-     },
-     {
-      "index": 5,
-      "title": "`/claude-api latency-optimize`가 Claude API 코드의 대기 지점을 ",
-      "what": "`/claude-api latency-optimize`가 Claude API 코드의 대기 지점을 찾고 평가에 맞춰 빠른 설정을 시험한다.",
-      "steps": [],
-      "terminal": {
-       "title": "관련 명령 및 설정",
-       "lines": [
-        {
-         "kind": "cmd",
-         "text": "> /claude-api latency-optimize"
-        }
-       ]
-      },
-      "desktop": {
-       "steps": [],
-       "before": "",
-       "after": ""
-      },
-      "screenshot_id": "",
-      "notable": true
-     },
-     {
-      "index": 6,
-      "title": "`CLAUDE_CODE_DISABLE_FEATURE_FLAGS`는 텔레메트리는 유지하면서 기능 플",
-      "what": "`CLAUDE_CODE_DISABLE_FEATURE_FLAGS`는 텔레메트리는 유지하면서 기능 플래그 가져오기를 중단한다. 각 플래그는 내장 기본값을 사용한다.",
-      "steps": [],
-      "terminal": {
-       "title": "관련 명령 및 설정",
-       "lines": [
-        {
-         "kind": "cmd",
-         "text": "$ CLAUDE_CODE_DISABLE_FEATURE_FLAGS"
-        }
-       ]
-      },
-      "desktop": {
-       "steps": [],
-       "before": "",
-       "after": ""
-      },
-      "screenshot_id": "",
-      "notable": false
-     },
-     {
-      "index": 7,
-      "title": "버전이 이 릴리스 이상인 Claude 앱 게이트웨이를 쓰고 지출 한도가 없는 개발자는 `/usag",
-      "what": "버전이 이 릴리스 이상인 Claude 앱 게이트웨이를 쓰고 지출 한도가 없는 개발자는 `/usage`에서 오늘·이번 주·이번 달 지출을 확인할 수 있다.",
-      "steps": [],
-      "terminal": {
-       "title": "관련 명령 및 설정",
-       "lines": [
-        {
-         "kind": "cmd",
-         "text": "> /usage"
-        }
-       ]
-      },
-      "desktop": {
-       "steps": [],
-       "before": "",
-       "after": ""
-      },
-      "screenshot_id": "",
-      "notable": false
-     },
-     {
-      "index": 8,
-      "title": "Claude 앱 게이트웨이에 `admin",
-      "what": "Claude 앱 게이트웨이에 `admin.pooled_conflict_rule`과 `admin.pooled_priority_order`가 추가돼 여러 그룹에 속한 개발자의 비용을 어느 그룹 예산에서 먼저 지불할지 정한다.",
-      "steps": [],
-      "terminal": {
-       "title": "관련 명령 및 설정",
-       "lines": [
-        {
-         "kind": "cmd",
-         "text": "$ admin.pooled_conflict_rule"
-        },
-        {
-         "kind": "cmd",
-         "text": "$ admin.pooled_priority_order"
-        }
-       ]
-      },
-      "desktop": {
-       "steps": [],
-       "before": "",
-       "after": ""
-      },
-      "screenshot_id": "",
-      "notable": false
-     },
-     {
-      "index": 9,
-      "title": "Claude 앱 게이트웨이의 선택 설정 `login_notice`는 운영자가 정한 메시지를 브라우",
-      "what": "Claude 앱 게이트웨이의 선택 설정 `login_notice`는 운영자가 정한 메시지를 브라우저 인증 페이지와 Claude Code 로그인 화면에 표시한다.",
-      "steps": [],
-      "terminal": {
-       "title": "관련 명령 및 설정",
-       "lines": []
-      },
-      "desktop": {
-       "steps": [],
-       "before": "",
-       "after": ""
-      },
-      "screenshot_id": "",
-      "notable": false
-     },
-     {
-      "index": 10,
-      "title": "Claude 앱 게이트웨이에서 `CLAUDE_GATEWAY_LOG_FORMAT=json`을 설정하",
-      "what": "Claude 앱 게이트웨이에서 `CLAUDE_GATEWAY_LOG_FORMAT=json`을 설정하면 운영 로그를 `severity`, `time`, `message` 필드가 있는 JSON으로 출력한다.",
-      "steps": [],
-      "terminal": {
-       "title": "관련 명령 및 설정",
-       "lines": [
-        {
-         "kind": "cmd",
-         "text": "$ CLAUDE_GATEWAY_LOG_FORMAT=json"
-        }
-       ]
-      },
-      "desktop": {
-       "steps": [],
-       "before": "",
-       "after": ""
-      },
-      "screenshot_id": "",
-      "notable": false
-     },
-     {
-      "index": 11,
-      "title": "다른 정책의 `availableModels`가 한 정책에서 이름으로 지정한 사용자 지정 모델 ID",
-      "what": "다른 정책의 `availableModels`가 한 정책에서 이름으로 지정한 사용자 지정 모델 ID도 허용하는 경우, Claude 앱 게이트웨이가 시작할 때 경고한다.",
-      "steps": [],
-      "terminal": {
-       "title": "관련 명령 및 설정",
-       "lines": []
-      },
-      "desktop": {
-       "steps": [],
-       "before": "",
-       "after": ""
-      },
-      "screenshot_id": "",
-      "notable": false
-     },
-     {
-      "index": 12,
-      "title": "`desktopHome`이 없는 정책이 `coworkTabEnabled: false` 또는 `ch",
-      "what": "`desktopHome`이 없는 정책이 `coworkTabEnabled: false` 또는 `chatSessionRetentionDays`에 의존하면 Claude 앱 게이트웨이가 시작 시 경고한다. Claude Desktop의 11월 10일 변경에 앞서 알려준다.",
-      "steps": [],
-      "terminal": {
-       "title": "관련 명령 및 설정",
-       "lines": []
-      },
-      "desktop": {
-       "steps": [],
-       "before": "",
-       "after": ""
-      },
-      "screenshot_id": "",
-      "notable": false
-     },
-     {
-      "index": 13,
-      "title": "claude",
-      "what": "claude.ai 로그인이 끝난 뒤에도 `ant auth login` 인증으로 계속 실행하면 Claude Console 조직에 비용이 청구된다는 경고를 추가했다.",
-      "steps": [],
-      "terminal": {
-       "title": "관련 명령 및 설정",
-       "lines": []
-      },
-      "desktop": {
-       "steps": [],
-       "before": "",
-       "after": ""
-      },
-      "screenshot_id": "",
-      "notable": false
-     },
-     {
-      "index": 14,
-      "title": "`ant auth login` 인증을 사용해 청구되는 경우 시작 시 비용이 청구될 Claude C",
-      "what": "`ant auth login` 인증을 사용해 청구되는 경우 시작 시 비용이 청구될 Claude Console 조직명을 표시한다.",
-      "steps": [],
-      "terminal": {
-       "title": "관련 명령 및 설정",
-       "lines": []
-      },
-      "desktop": {
-       "steps": [],
-       "before": "",
-       "after": ""
-      },
-      "screenshot_id": "",
-      "notable": false
-     },
-     {
-      "index": 15,
-      "title": "`/tasks`에 “Earlier in this session” 행을 추가해 완료된 서브에이전트를",
-      "what": "`/tasks`에 “Earlier in this session” 행을 추가해 완료된 서브에이전트를 보여준다. 목록에서 사라지거나 재시작한 뒤에도 다시 열고 메시지를 보낼 수 있다.",
-      "steps": [],
-      "terminal": {
-       "title": "관련 명령 및 설정",
-       "lines": [
-        {
-         "kind": "cmd",
-         "text": "> /tasks"
-        }
-       ]
-      },
-      "desktop": {
-       "steps": [],
-       "before": "",
-       "after": ""
-      },
-      "screenshot_id": "",
-      "notable": false
-     },
-     {
-      "index": 16,
-      "title": "클라우드 세션의 `/loop` 확인 메시지에 타이머가 컨테이너와 함께 종료된다는 안내와 계속 실행",
-      "what": "클라우드 세션의 `/loop` 확인 메시지에 타이머가 컨테이너와 함께 종료된다는 안내와 계속 실행되는 loop 제안을 추가한다.",
-      "steps": [],
-      "terminal": {
-       "title": "관련 명령 및 설정",
-       "lines": [
-        {
-         "kind": "cmd",
-         "text": "> /loop"
-        }
-       ]
-      },
-      "desktop": {
-       "steps": [],
-       "before": "",
-       "after": ""
-      },
-      "screenshot_id": "",
-      "notable": false
-     },
-     {
-      "index": 105,
-      "title": "[VSCode] 플러그인 마켓플레이스 삭제 확인 시점에 설치된 플러그인을 확인하도록 개선했다",
-      "what": "[VSCode] 플러그인 마켓플레이스 삭제 확인 시점에 설치된 플러그인을 확인하도록 개선했다.",
-      "steps": [],
-      "terminal": {
-       "title": "관련 명령 및 설정",
-       "lines": []
-      },
-      "desktop": {
-       "steps": [],
-       "before": "",
-       "after": ""
-      },
-      "screenshot_id": "",
-      "notable": false
-     },
-     {
-      "index": 122,
-      "title": "Gateway가 AWS GovCloud와 다른 upstream을 혼합하거나 환경에 기본 URL 변",
-      "what": "Gateway가 AWS GovCloud와 다른 upstream을 혼합하거나 환경에 기본 URL 변수가 있으면 시작 경고를 표시한다.",
-      "steps": [],
-      "terminal": {
-       "title": "관련 명령 및 설정",
-       "lines": []
-      },
-      "desktop": {
-       "steps": [],
-       "before": "",
-       "after": ""
-      },
-      "screenshot_id": "",
-      "notable": false
-     },
-     {
-      "index": 123,
-      "title": "관리 설정이 전달되지 않는 Amazon Bedrock guardrail을 헤더에 지정했지만 `be",
-      "what": "관리 설정이 전달되지 않는 Amazon Bedrock guardrail을 헤더에 지정했지만 `bedrock` upstream에 `guardrail`이 없으면 시작 로그에 경고한다.",
-      "steps": [],
-      "terminal": {
-       "title": "관련 명령 및 설정",
-       "lines": []
-      },
-      "desktop": {
-       "steps": [],
-       "before": "",
-       "after": ""
-      },
-      "screenshot_id": "",
-      "notable": false
-     },
-     {
-      "index": 128,
-      "title": "[VSCode] 50,000자를 넘는 프롬프트가 조용히 잘리던 문제를 수정했다",
-      "what": "[VSCode] 50,000자를 넘는 프롬프트가 조용히 잘리던 문제를 수정했다. 프롬프트는 채팅 입력란에 남고 알림을 표시하며, 제한 초과 붙여넣기는 알림과 함께 거부한다.",
-      "steps": [],
-      "terminal": {
-       "title": "관련 명령 및 설정",
-       "lines": []
-      },
-      "desktop": {
-       "steps": [],
-       "before": "",
-       "after": ""
-      },
-      "screenshot_id": "",
-      "notable": false
-     },
-     {
-      "index": 129,
-      "title": "[VSCode] 설문 또는 “Report a problem” 버튼 클릭이 미완성 프롬프트를 보내던",
-      "what": "[VSCode] 설문 또는 “Report a problem” 버튼 클릭이 미완성 프롬프트를 보내던 문제를 수정했다.",
-      "steps": [],
-      "terminal": {
-       "title": "관련 명령 및 설정",
-       "lines": []
-      },
-      "desktop": {
-       "steps": [],
-       "before": "",
-       "after": ""
-      },
-      "screenshot_id": "",
-      "notable": false
-     },
-     {
-      "index": 130,
-      "title": "[VSCode] 확장 Web 탭에서 연 클라우드 세션이 `/clear`나 입력 프롬프트의 Retr",
-      "what": "[VSCode] 확장 Web 탭에서 연 클라우드 세션이 `/clear`나 입력 프롬프트의 Retry·Edit로 제거된 턴을 되살리던 문제를 수정했다.",
-      "steps": [],
-      "terminal": {
-       "title": "관련 명령 및 설정",
-       "lines": [
-        {
-         "kind": "cmd",
-         "text": "> /clear"
-        }
-       ]
-      },
-      "desktop": {
-       "steps": [],
-       "before": "",
-       "after": ""
-      },
-      "screenshot_id": "",
-      "notable": false
-     },
-     {
-      "index": 131,
-      "title": "[VSCode] 확장에서 세션 이름을 바꾸면 삭제된 세션 파일이 다시 생기던 문제를 수정했다",
-      "what": "[VSCode] 확장에서 세션 이름을 바꾸면 삭제된 세션 파일이 다시 생기던 문제를 수정했다.",
-      "steps": [],
-      "terminal": {
-       "title": "관련 명령 및 설정",
-       "lines": []
-      },
-      "desktop": {
-       "steps": [],
-       "before": "",
-       "after": ""
-      },
-      "screenshot_id": "",
-      "notable": false
-     },
-     {
-      "index": 132,
-      "title": "[VSCode] 창을 다시 불러온 뒤 승인되지 않은 계획을 수행하던 문제를 수정했다",
-      "what": "[VSCode] 창을 다시 불러온 뒤 승인되지 않은 계획을 수행하던 문제를 수정했다. 다른 권한 모드로 세션을 복귀하면 계획 모드에서 중단된 단계가 알림과 함께 멈춘다.",
-      "steps": [],
-      "terminal": {
-       "title": "관련 명령 및 설정",
-       "lines": []
-      },
-      "desktop": {
-       "steps": [],
-       "before": "",
-       "after": ""
-      },
-      "screenshot_id": "",
-      "notable": false
-     },
-     {
-      "index": 133,
-      "title": "[VSCode] Claude 앱 게이트웨이에서 “not signed in” 메시지가 오류처럼 보이",
-      "what": "[VSCode] Claude 앱 게이트웨이에서 “not signed in” 메시지가 오류처럼 보이고 Sign in 링크를 제공하도록 개선했다.",
-      "steps": [],
-      "terminal": {
-       "title": "관련 명령 및 설정",
-       "lines": []
-      },
-      "desktop": {
-       "steps": [],
-       "before": "",
-       "after": ""
-      },
-      "screenshot_id": "",
-      "notable": false
-     },
-     {
-      "index": 134,
-      "title": "[VSCode] Claude 답변의 로그인·커넥터·API 주소 링크는 브라우저를 열지 않고 주소가",
-      "what": "[VSCode] Claude 답변의 로그인·커넥터·API 주소 링크는 브라우저를 열지 않고 주소가 포함된 텍스트로 표시한다.",
-      "steps": [],
-      "terminal": {
-       "title": "관련 명령 및 설정",
-       "lines": []
-      },
-      "desktop": {
-       "steps": [],
-       "before": "",
-       "after": ""
-      },
-      "screenshot_id": "",
-      "notable": false
-     },
-     {
-      "index": 135,
-      "title": "[VSCode] 드롭한 항목 경로에 `/`가 매우 길게 반복되면 채팅 패널이 멈출 수 있던 문제를",
-      "what": "[VSCode] 드롭한 항목 경로에 `/`가 매우 길게 반복되면 채팅 패널이 멈출 수 있던 문제를 수정했다.",
-      "steps": [],
-      "terminal": {
-       "title": "관련 명령 및 설정",
-       "lines": []
-      },
-      "desktop": {
-       "steps": [],
-       "before": "",
-       "after": ""
-      },
-      "screenshot_id": "",
-      "notable": false
-     },
-     {
-      "index": 136,
-      "title": "[VSCode] `claude-vscode",
-      "what": "[VSCode] `claude-vscode.toggleDictation`은 현재 사용하는 보기에서만 받아쓰기를 시작하며, 다시 누르면 중지한다.",
-      "steps": [],
-      "terminal": {
-       "title": "관련 명령 및 설정",
-       "lines": [
-        {
-         "kind": "cmd",
-         "text": "$ claude-vscode.toggleDictation"
-        }
-       ]
-      },
-      "desktop": {
-       "steps": [],
-       "before": "",
-       "after": ""
-      },
-      "screenshot_id": "",
-      "notable": false
-     },
-     {
-      "index": 137,
-      "title": "[VSCode] 닫히지 않은 `$$` 수식 구분자가 점점 짧아지는 답변을 스트리밍할 때 채팅 패널",
-      "what": "[VSCode] 닫히지 않은 `$$` 수식 구분자가 점점 짧아지는 답변을 스트리밍할 때 채팅 패널이 느려지던 문제를 수정했다.",
-      "steps": [],
-      "terminal": {
-       "title": "관련 명령 및 설정",
-       "lines": []
-      },
-      "desktop": {
-       "steps": [],
-       "before": "",
-       "after": ""
-      },
-      "screenshot_id": "",
-      "notable": false
-     },
-     {
-      "index": 138,
-      "title": "[VSCode] 대규모 작업공간의 진단 도구는 문제가 없는 파일을 제외하고 간결한 JSON을 반환",
-      "what": "[VSCode] 대규모 작업공간의 진단 도구는 문제가 없는 파일을 제외하고 간결한 JSON을 반환하며, 선택적 최소 심각도를 받는다.",
-      "steps": [],
-      "terminal": {
-       "title": "관련 명령 및 설정",
-       "lines": []
-      },
-      "desktop": {
-       "steps": [],
-       "before": "",
-       "after": ""
-      },
-      "screenshot_id": "",
-      "notable": false
-     }
-    ]
-   }
+   "hash": "ddee0e37eb18",
+   "ko": null
   },
   {
    "id": "codex@changelog:codex-2026-11-05-app",
