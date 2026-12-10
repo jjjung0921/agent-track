@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T03:17:02.480Z",
+ "generatedAt": "2026-12-10T07:09:18.841Z",
  "releases": [
   {
    "id": "claude-code@2.1.341",
@@ -642,7 +642,397 @@
     }
    ],
    "hash": "27b90767225c",
-   "ko": null
+   "ko": {
+    "model": "codex-cli",
+    "summary": "이 릴리스는 요청 헤더를 추가하는 명령 설정과 자체 호스팅 러너의 상태 점검·지표를 추가했다. 또한 CLI, 데스크톱 앱, VS Code의 세션·설정·입력 관련 문제를 폭넓게 수정했다.",
+    "items": [
+     "모델 요청에 HTTP 헤더를 추가하는 명령 설정 `customHeadersHelper`를 추가했다. 짧은 만료 시간의 토큰이 필요한 게이트웨이에서 사용할 수 있다.",
+     "관리자 또는 사용자 설정 최상위에 `\"defaultMode\": \"default\"`가 있어 세션이 자동 모드로 시작되던 문제를 수정했다. 이제 수동 모드로 시작한다.",
+     "`DISABLE_TELEMETRY` 또는 `DO_NOT_TRACK`이 설정됐거나 VS Code에서 편집기 텔레메트리가 꺼진 경우 claude.ai 계정의 플러그인과 스킬이 동기화되지 않던 문제를 수정했다.",
+     "여러 세션이 원격 MCP 서버를 동시에 사용한 뒤 다시 로그인하라고 하거나 서버 질문에 대한 답변이 사라지던 문제를 수정했다.",
+     "대화에서 이미지가 간혹 누락되던 문제를 수정했다.",
+     "큰 이미지가 많은 대화에서 압축이 실패하거나 큰 파일을 많이 읽은 일부 턴에서 `Autocompact is thrashing`이 표시되던 문제를 수정했다.",
+     "예약 작업이 여러 세션에서 중복 실행되거나 재시작한 백그라운드 세션에서 실행되지 않던 문제를 수정했다.",
+     "재시작 후 백그라운드 세션이 첫 프롬프트나 도구 호출을 반복하던 문제를 수정했다.",
+     "macOS에서 로그아웃하면 백그라운드 세션의 로그인과 네트워크 접근이 끊기던 문제를 수정했다. 이제 `claude agents`를 다음에 열 때 다시 시작한다.",
+     "Sonnet 5.5, Haiku 5.5 등의 모델에서 자동 모드가 일부 작업을 거부하던 문제를 수정했다. 요금이 부과되는 안전 검토 안내는 이제 답변을 기다린다.",
+     "데스크톱 앱이나 IDE에서 계획을 수락한 뒤에도 \"Always allow\" 규칙을 다시 묻던 문제를 수정했다.",
+     "`claude -p`에서 재개한 세션에 이전 메시지가 빠지거나 변경되지 않은 파일의 편집을 거부하던 문제를 수정했다.",
+     "`/compact` 같은 내장 명령이 실패할 때 `claude -p`가 오류 대신 빈 줄을 출력하던 문제를 수정했다.",
+     "`/model`과 `/fast`가 빠른 모드가 꺼져 있어도 켜졌다고 표시하던 문제를 수정했다.",
+     "한 턴에서 Claude가 큰 파일을 여러 번 편집할 때 데스크톱 앱, VS Code, `claude -p`의 메모리 사용량이 1GB 이상 늘던 문제를 수정했다.",
+     "데스크톱 앱에서 되감기하거나 메시지를 편집한 뒤 Claude가 워크트리 밖에서 작업하던 문제를 수정했다.",
+     "macOS에서 Claude의 `pkill` 명령이 데스크톱 앱의 다른 세션까지 종료하던 문제를 수정했다.",
+     "npm이나 git이 응답하지 않을 때 `claude doctor`, `claude update`, `/status`, 플러그인 설치가 최대 10분간 멈추던 문제를 수정했다.",
+     "매우 큰 diff를 펼치거나 MCP 서버가 수천 개인 다른 에이전트 설정을 가져오거나 `FileChanged` 훅이 감시하는 수천 개 파일을 변경할 때 멈추던 문제를 수정했다.",
+     "세션을 백그라운드로 옮긴 뒤 완료된 서브에이전트가 메시지를 받지 못하던 문제를 수정했다.",
+     "업데이트 후 agents 화면에서 새 세션에 적용할 `/model`, `/effort`, `/fast` 선택을 기억하지 못하던 문제를 수정했다.",
+     "출력을 다른 명령으로 파이프한 경우 실패한 Xcode, Swift, Android Gradle 테스트 실행이 실패로 표시되지 않던 문제를 수정했다.",
+     "다른 프로그램의 `settings.json` 편집을 Claude가 되돌리거나 잘못 입력한 권한 규칙을 경고 전에 삭제하던 문제를 수정했다.",
+     "서버 설정에 유효한 값이 없을 때 `cleanupPeriodDays`를 제외한 MDM 및 `managed-settings.json` 규칙이 무시되던 문제를 수정했다. 이제 해당 규칙으로 시작을 중단할 수 있다(`sandbox.failIfUnavailable`).",
+     "macOS 관리형 환경설정 프로필의 `Settings` 키 아래 설정이 무시되던 문제를 수정했다. 그 안의 `cleanupPeriodDays`는 이제 오래된 대화를 삭제한다.",
+     "자체 토큰 서비스를 지정한 자격 증명 파일을 사용할 때 2.1.340 이후 Vertex 요청이 거부되던 문제를 수정했다. 계속 거부되면 환경에서 `CLAUDE_CODE_GOOGLE_CREDENTIAL_HOSTS`를 해당 호스트로 설정할 수 있다.",
+     "프록시가 필요한 네트워크에서 AWS 프로필이 역할을 맡을 때 데스크톱 앱의 Bedrock 요청이 실패하던 문제를 수정했다.",
+     "`claude --teleport`가 세션 링크를 받지 못하고, 필요하지 않은 경우에도 `/teleport`가 다시 로그인을 요구하던 문제를 수정했다.",
+     "클라우드 세션의 `/code-review`가 저장소의 REVIEW.md를 따르지 않던 문제를 수정했다.",
+     "클라우드 세션에서 답변이 누락되거나 Stop을 무시하거나 되감기로 제거한 메시지가 되살아나던 문제를 수정했다.",
+     "Claude in Chrome이 다른 세션의 브라우저로 전환하거나 연결이 응답을 멈췄을 때 브라우저가 연결되지 않았다고 표시하던 문제를 수정했다.",
+     "`claude attach`가 종료된 뒤 터미널을 사용할 수 없거나 다른 프로그램 종료 후 키보드 입력이 멈추던 문제를 수정했다. 이제 Enter를 누르면 복구된다.",
+     "빠르게 입력하거나 받아쓰기할 때 \"down\", \"escape\" 같은 단어가 메뉴와 질문의 키 입력으로 처리되던 문제를 수정했다.",
+     "전체 화면 모드에서 선택한 텍스트가 복사되지 않거나 아래로 스크롤한 뒤 새 출력을 따라가지 않던 문제를 수정했다.",
+     "매우 긴 목록의 항목 누락, 목록 안 표가 일반 텍스트로 표시되는 문제, 힌디어·벵골어 등의 문자가 창 오른쪽에서 잘리는 문제를 수정했다.",
+     "Remote Control 연결이 요청 거부 한 번으로 종료되거나 모든 작업 중지를 눌러도 Claude가 다시 시작되던 문제를 수정했다.",
+     "Remote Control 세션이 재연결 후 제목이 바뀌거나 새 이름이 VS Code 또는 Claude 앱에 전달되지 않던 문제를 수정했다.",
+     "안전 장치가 대화를 다른 모델로 전환했을 때 Remote Control의 휴대폰과 웹에서 이를 알리지 않던 문제를 수정했다.",
+     "Windows에서 앱을 종료한 뒤에도 Claude가 실행한 명령이나 되감기 후의 백그라운드 명령이 계속 실행되던 문제를 수정했다.",
+     "Windows에서 VS Code에서 신뢰한 폴더를 터미널에서 다시 묻거나 그 반대의 경우가 발생하던 문제를 수정했다.",
+     "`/compact`, 자동 압축, `/rewind`의 속도를 개선했다. 이제 초안을 먼저 만들지 않고 요약을 바로 쓴다.",
+     "플러그인이 많은 경우, 특히 Windows에서 플러그인 로딩 속도를 개선했다.",
+     "agents 화면이 열려 있는 동안 완료된 에이전트가 준비 상태로 유지되는 시간을 보통 1시간에서 최대 4시간으로 늘렸다.",
+     "계획 승인에서 \"Yes\"가 선택된 상태로 입력을 시작하면 이제 입력한 내용을 Claude에 피드백으로 전달한다.",
+     "Linux와 WSL에서 샌드박스를 시작할 수 없는 이유를 Claude Code가 표시하도록 개선했다.",
+     "클라우드 세션에서 네트워크 설정이 사이트를 차단했음을 Claude가 알 수 있게 했다. 이에 따라 다른 사이트를 시도할 가능성이 줄어든다.",
+     "조직에서 자동 모드를 끄면 실행 중인 세션에도 적용된다. 세션이 다음에 자동 모드로 진입한 직후 반영된다.",
+     "샌드박스 명령은 이제 기본적으로 저장된 SSH, 클라우드 및 유사한 로그인을 읽지 않는다. `sandbox.filesystem.allowRead`로 개별 항목을 허용하거나 `sandbox.credentials.preset`을 `\"none\"`으로 설정해 모두 허용할 수 있다.",
+     "Claude Desktop 관리자용 변경: Desktop에서 저장된 로그인 숨기기를 일시 중지했다. 단, 텔레메트리가 꺼져 있거나 타사 제공자에서 Claude Code 자체 설정이 샌드박스를 켠 경우는 제외한다.",
+     "Claude Desktop 관리자용 변경: 접근을 유지하려면 관리 설정에서 `sandbox.credentials.preset`을 `\"none\"`으로 설정한다. `parentSettingsBehavior: \"merge\"`가 없으면 해당 설정의 어떤 값이든 샌드박스를 끈다.",
+     "데모 모드(`IS_DEMO`)와 백그라운드 세션에서 폴더 신뢰를 묻도록 변경했다. 건너뛰려면 `~/.claude.json`에서 `projects[\"<path>\"].hasTrustDialogAccepted`를 `true`로 설정한다(Windows 경로에는 `/` 사용).",
+     "신뢰하지 않은 다른 저장소(예: 하위 모듈)의 워크트리를 사용하기 전에 확인하도록 변경했다.",
+     "`claude -p`가 다른 계정 또는 API 키의 세션을 이어가기 전에 멈추도록 변경했다(순차 배포 중). `--allow-account-switch` 또는 `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1`로 계속할 수 있다.",
+     "자동 모드에서 요청하지 않는 한 Claude가 자신이 시작한 프로그램만 중지하도록 변경했다.",
+     "조직에서 제한한 claude.ai 커넥터 중 자체 설정이 없는 도구는 매번 사용 전에 확인하도록 변경했다.",
+     "MCP 로그인에서 로컬 포트를 선택하는 방식을 변경했다. 제공자가 하나의 포트만 허용하면 `--callback-port`로 지정한다.",
+     "\"You should know\" 플러그인이 메모를 덜 자주 표시하도록 변경했다.",
+     "대화상자의 키 안내를 `enter to confirm`처럼 소문자로 변경했다. 이전 문구를 찾는 스크립트는 업데이트해야 한다.",
+     "Gateway의 `desktop` 설정이 Claude Desktop에서 제거된 값이면 시작을 거부하지 않고 경고와 함께 시작하도록 변경했다.",
+     "Windows에서 `PreToolUse` 훅이 백슬래시를 두 배로 만든 Bash 명령 대부분을 거부하도록 변경했다. 2.1.340부터 해당 훅은 필요하지 않으며 `rm`이 잘못된 파일을 삭제하게 할 수 있으므로 제거한다.",
+     "Windows의 Bash 명령이 바로가기(`.lnk`)와 시스템 파일을 쓰거나 이동하거나 삭제하기 전에 확인하도록 변경했다.",
+     "자체 호스팅 러너에 `--health-host 127.0.0.1`, 오케스트레이터의 `/readyz` 페이지, 거부된 모델 요청과 세션 해제 관련 지표를 추가했다.",
+     "실행할 수 없는 훅과 읽을 수 없는 호스트 설정에 대해 자체 호스팅 러너가 시작 시 경고하도록 했다.",
+     "자체 호스팅 러너가 Anthropic API의 대기 요청, 긴 도구 목록, 일부 실패하거나 남은 git fetch로 인해 세션을 시작하지 못하던 문제를 수정했다.",
+     "열린 파일 한도에 도달하면 모든 세션이 끝나거나 내부 오류 후 세션이 계속 실행되던 자체 호스팅 러너 문제를 수정했다.",
+     "서버나 프록시가 세션을 거부했을 때 세션 워크트리가 삭제되거나 다른 대화가 연결되던 자체 호스팅 러너 문제를 수정했다.",
+     "post-session 훅이 실행한 프로그램이 계속 돌 때 러너가 종료되지 않거나 훅 출력이 끝나지 않으면 시간 제한과 종료를 무시하던 문제를 수정했다.",
+     "세션을 시작하는 git 명령을 변경했다. `git` 래퍼는 `symbolic-ref`, `for-each-ref`, `version`, `refs/worktree/`로의 fetch 같은 새 명령을 허용해야 한다.",
+     "도구 목록이 매우 긴 세션을 시작하는 방식을 변경했다. 래퍼 스크립트는 `--session-args-file`, `--sdk-url`, `CLAUDE_CONFIG_DIR`을 전달하고 이 버전 이상을 시작해야 한다.",
+     "창을 다시 불러온 뒤 세션이 다시 열리거나 Claude 탭을 다른 창으로 옮길 때 메시지 입력란의 텍스트가 사라지던 문제를 수정했다.",
+     "열린 폴더가 Windows 네트워크 공유 최상위일 때 채팅과 세션 기록이 사라지던 문제를 수정했다.",
+     "AWS 로그인이 1분 넘게 걸리면 Amazon Bedrock에서 채팅이 시작되지 않던 문제를 수정했다. 대기 중에도 로그인 링크와 코드가 표시된다.",
+     "50,000자 초과 붙여넣기를 거부하던 문제를 수정했다. 이제 약 150KB까지 첨부된다.",
+     "다른 확장 프로그램이나 페이지 번역기가 채팅 텍스트를 변경할 때 \"Something went wrong\" 오류가 나던 문제를 수정했다.",
+     "effort 슬라이더를 Max로 올린 뒤 새 세션이 Extra high effort로 시작하던 문제를 수정했다.",
+     "`@terminal` 멘션이 다른 터미널의 출력을 보내거나 아무것도 보내지 않던 문제를 수정했다.",
+     "Claude Code를 여는 링크가 프롬프트를 잘라내거나 깨뜨리던 문제를 수정했다.",
+     "터미널의 Claude가 파일을 클릭하기 전까지 열린 파일을 알지 못하던 문제를 수정했다.",
+     "Session history에서 유휴 채팅을 보관한 뒤에도 Claude가 계속 실행되던 문제를 수정했다.",
+     "긴 채팅과 세션이 많은 세션 기록의 속도를 개선했다.",
+     "권한 요청과 질문이 표시될 때 키보드 포커스를 메시지 입력란에 두도록 변경했다. 따라서 요청이 나타나도 계속 입력할 수 있다.",
+     "홈 폴더를 포함해 신뢰한 폴더에서만 채팅을 시작하도록 변경했다.",
+     "웹의 클라우드 세션이 재시작된 뒤 서브에이전트를 자동으로 재개하도록 추가했다. 서브에이전트의 권한 요청에는 계속 답할 수 있다.",
+     "세션을 시작하지 못해 반복 예약 작업이 건너뛰어지거나 서브에이전트 작업 중인데 완료로 표시되던 문제를 수정했다.",
+     "`/goal`로 목표를 설정한 뒤 작업 표시기와 Stop 버튼이 사라지던 문제를 수정했다.",
+     "자체 호스팅 환경에서 세션을 시작할 수 없을 때 저장소 준비 실패나 브랜치 또는 태그를 찾지 못한 원인을 표시하도록 오류를 개선했다.",
+     "Remote Control에서 claude.ai/code 세션의 Changes 창에 \"Compare against\"를 추가했다. 푸시된 커밋을 다른 GitHub 브랜치와 비교할 수 있다.",
+     "Remote Control에서 claude.ai/code의 새 세션 시작 위치를 고르는 방식을 개선했다. 이제 컴퓨터를 먼저 고른 뒤 해당 컴퓨터의 폴더를 선택한다.",
+     "Claude Tag 관리자 설정에 github.com 저장소의 읽기 전용 권한을 추가했다. Slack에서 Claude가 저장소를 읽을 수 있지만 푸시하거나 댓글을 달 수 없다.",
+     "GitHub 코드 리뷰 댓글에서 URL 경로의 ID처럼 꺾쇠 괄호로 감싼 자리표시자 이름이 간혹 누락되던 문제를 수정했다."
+    ],
+    "features": [
+     {
+      "index": 0,
+      "title": "요청 헤더 추가 명령 설정",
+      "what": "`customHeadersHelper` 설정으로 모델 요청에 HTTP 헤더를 추가하는 명령을 지정한다. 짧은 만료 시간의 토큰이 필요한 게이트웨이를 위한 기능이다.",
+      "steps": [
+       "`customHeadersHelper` 설정을 지정한다.",
+       "설정한 명령으로 모델 요청에 HTTP 헤더를 추가한다."
+      ],
+      "terminal": {
+       "title": "관련 설정 및 명령",
+       "lines": [
+        {
+         "kind": "comment",
+         "text": "`customHeadersHelper`는 모델 요청에 HTTP 헤더를 추가하는 명령을 지정한다."
+        }
+       ]
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": true
+     },
+     {
+      "index": 61,
+      "title": "자체 호스팅 러너 상태 점검 및 지표",
+      "what": "자체 호스팅 러너에 `--health-host 127.0.0.1`과 오케스트레이터의 `/readyz` 페이지를 추가했다. 거부된 모델 요청과 세션 해제 관련 지표도 제공한다.",
+      "steps": [
+       "러너를 `--health-host 127.0.0.1` 옵션으로 시작한다.",
+       "오케스트레이터의 `/readyz` 페이지로 상태를 확인한다.",
+       "거부된 모델 요청 및 세션 해제 지표를 확인한다."
+      ],
+      "terminal": {
+       "title": "관련 설정 및 명령",
+       "lines": [
+        {
+         "kind": "comment",
+         "text": "상태 점검 호스트 옵션: `--health-host 127.0.0.1`"
+        },
+        {
+         "kind": "comment",
+         "text": "상태 점검 페이지: `/readyz`"
+        }
+       ]
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": true
+     },
+     {
+      "index": 62,
+      "title": "시작 시 설정 오류 경고",
+      "what": "자체 호스팅 러너가 실행할 수 없는 훅과 읽을 수 없는 호스트 설정에 대해 시작 시 경고한다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 69,
+      "title": "세션 재개 시 입력 텍스트 보존",
+      "what": "창을 다시 불러온 뒤 세션이 재개되거나 Claude 탭을 다른 창으로 옮길 때 메시지 입력란의 텍스트가 사라지던 문제를 수정했다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 70,
+      "title": "Windows 네트워크 공유의 세션 기록",
+      "what": "열린 폴더가 Windows 네트워크 공유의 최상위일 때 채팅과 세션 기록이 사라지던 문제를 수정했다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 71,
+      "title": "Bedrock 로그인 대기 표시",
+      "what": "AWS 로그인이 1분 넘게 걸리면 Amazon Bedrock에서 채팅이 시작되지 않던 문제를 수정했다. 로그인 링크와 코드가 대기 중에도 표시된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 72,
+      "title": "긴 텍스트 붙여넣기",
+      "what": "50,000자를 넘는 붙여넣기가 거부되던 문제를 수정했다. 이제 약 150KB까지 첨부된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 73,
+      "title": "확장 프로그램의 텍스트 변경 처리",
+      "what": "다른 확장 프로그램이나 페이지 번역기가 채팅 텍스트를 변경할 때 표시되던 \"Something went wrong\" 오류를 수정했다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 74,
+      "title": "새 세션 effort 설정",
+      "what": "effort 슬라이더를 Max로 올린 뒤 새 세션이 Extra high effort로 시작하던 문제를 수정했다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 75,
+      "title": "터미널 멘션 출력",
+      "what": "`@terminal` 멘션이 다른 터미널의 출력을 보내거나 출력을 전혀 보내지 않던 문제를 수정했다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 76,
+      "title": "Claude Code 링크 프롬프트",
+      "what": "Claude Code를 여는 링크가 프롬프트를 잘라내거나 깨뜨리던 문제를 수정했다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 77,
+      "title": "열린 파일 정보 전달",
+      "what": "터미널의 Claude가 파일을 클릭하기 전까지 열린 파일을 알지 못하던 문제를 수정했다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 78,
+      "title": "채팅 보관 시 실행 종료",
+      "what": "Session history에서 유휴 채팅을 보관한 뒤에도 Claude가 계속 실행되던 문제를 수정했다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 79,
+      "title": "긴 채팅 및 세션 기록 속도",
+      "what": "긴 채팅과 세션이 많은 세션 기록의 속도를 개선했다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 80,
+      "title": "입력란 키보드 포커스",
+      "what": "권한 요청과 질문이 표시될 때 키보드 포커스를 메시지 입력란에 두도록 변경했다. 요청이 나타나도 입력을 이어갈 수 있다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 81,
+      "title": "신뢰한 폴더에서 채팅 시작",
+      "what": "홈 폴더를 포함해 신뢰한 폴더에서만 채팅을 시작하도록 변경했다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     }
+    ]
+   }
   },
   {
    "id": "codex@rust-v0.175.0",
