@@ -1,6 +1,18 @@
 {
- "generatedAt": "2026-12-11T05:51:58.879Z",
+ "generatedAt": "2026-12-11T05:58:05.695Z",
  "releases": [
+  {
+   "id": "codex@rust-v0.177.1",
+   "tool": "codex",
+   "version": "0.177.1",
+   "date": "2026-12-11T05:52:49Z",
+   "prerelease": false,
+   "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.1",
+   "source": "github-releases",
+   "items": [],
+   "hash": "97d170e1550e",
+   "ko": null
+  },
   {
    "id": "codex@rust-v0.176.1",
    "tool": "codex",
@@ -116459,51 +116471,6 @@
       },
       "screenshot_id": "",
       "notable": false
-     }
-    ]
-   }
-  },
-  {
-   "id": "codex@rust-v0.142.1",
-   "tool": "codex",
-   "version": "0.142.1",
-   "date": "2026-06-25T00:36:09Z",
-   "prerelease": false,
-   "url": "https://github.com/openai/codex/releases/tag/rust-v0.142.1",
-   "source": "github-releases",
-   "items": [
-    {
-     "cat": "new",
-     "text": "Added opt-in Windows system proxy support for authentication, including PAC, WPAD, static proxies, and bypass rules.",
-     "surfaces": [
-      "cli"
-     ]
-    }
-   ],
-   "hash": "d09314bbbcd6",
-   "ko": {
-    "model": "codex-cli",
-    "summary": "Windows에서 시스템 프록시를 인증에 선택적으로 사용할 수 있다. PAC, WPAD, 고정 프록시 및 우회 규칙을 지원한다.",
-    "items": [
-     "인증에 Windows 시스템 프록시를 선택적으로 지원하며 PAC, WPAD, 고정 프록시, 우회 규칙을 포함한다."
-    ],
-    "features": [
-     {
-      "index": 0,
-      "title": "Windows 시스템 프록시 인증 지원",
-      "what": "Windows 시스템 프록시를 인증에 선택적으로 사용할 수 있다. PAC, WPAD, 고정 프록시 및 우회 규칙을 지원한다.",
-      "steps": [],
-      "terminal": {
-       "title": "",
-       "lines": []
-      },
-      "desktop": {
-       "steps": [],
-       "before": "",
-       "after": ""
-      },
-      "screenshot_id": "",
-      "notable": true
      }
     ]
    }
