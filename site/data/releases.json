@@ -1,6 +1,18 @@
 {
- "generatedAt": "2026-12-12T09:44:02.264Z",
+ "generatedAt": "2026-12-13T04:38:11.980Z",
  "releases": [
+  {
+   "id": "codex@rust-v0.177.4",
+   "tool": "codex",
+   "version": "0.177.4",
+   "date": "2026-12-12T21:59:07Z",
+   "prerelease": false,
+   "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.4",
+   "source": "github-releases",
+   "items": [],
+   "hash": "97d170e1550e",
+   "ko": null
+  },
   {
    "id": "codex@rust-v0.177.3",
    "tool": "codex",
