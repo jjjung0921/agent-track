@@ -88316,5 +88316,745 @@
    ],
    "features": []
   }
+ },
+ "claude-code@2.1.348": {
+  "hash": "ba52a7786410",
+  "ko": {
+   "model": "codex-cli",
+   "summary": "훅 입력에 첨부 파일 정보를 추가하고, 전체 화면 모드의 키 탐색과 설정 백업 복구를 지원한다. VS Code 검토 흐름과 대화 화면도 개선하고 여러 세션·도구·플러그인 문제를 수정한다.",
+   "items": [
+    "`UserPromptSubmit` 훅 입력에 프롬프트와 함께 보낸 이미지·문서 및 이미지별 파일 경로를 담는 `attachments`를 추가한다.",
+    "전체 화면 모드에서 빈 프롬프트에서 `Shift+Left`를 누르면 선택용 커서가 나타나고, `Ctrl+]`로 커서 아래 링크를 연다.",
+    "`CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP`을 설정하면 `claude -p`가 손상된 `~/.claude.json`을 종료하는 대신 최신 정상 백업에서 복구한다.",
+    "관리 훅의 실행 실패·시간 초과·잘못된 JSON에도 `claude -p`가 계속 진행하면 stderr에 경고한다. Windows에서는 터미널의 텍스트 출력일 때만 적용된다.",
+    "스크린 리더 모드의 권한 프롬프트에 메모 입력란을 추가한다. 옵션을 선택한 뒤 Tab을 누른다.",
+    "Windows에서 Git Bash 명령줄에 직접 입력한 홈 폴더 `rm`을 차단한다. 스크립트, `bash -c`, PowerShell에서 실행하는 경우는 해당하지 않는다.",
+    "짧은 네트워크 끊김 뒤 일부 HTTP MCP 서버의 도구가 사라지던 문제를 수정한다(2.1.347 회귀).",
+    "게이트웨이나 클라우드 프록시가 새 베타 헤더를 거부해 403을 반환할 때 최신 모델의 모든 메시지가 실패하던 문제를 수정한다(2.1.347 회귀).",
+    "앱 재시작 또는 세션 재개 후 중지했던 백그라운드 명령·에이전트·모니터·MCP 호출을 Claude가 다시 시작하던 문제를 수정한다.",
+    "사용량 한도에 도달한 뒤 백그라운드 명령, 예약 작업, 팀원 또는 알림이 Claude를 깨울 때마다 한도 메시지가 반복되던 문제를 수정한다.",
+    "`/compact` 또는 `!` 명령 중 입력한 메시지가 메시지마다 별도 턴으로 전송되던 문제를 수정한다.",
+    "2.1.341~2.1.346에서 시작한 대화에서 기억해 달라고 요청한 비밀번호와 코드를 자동 메모리에서 제거하던 문제를 수정한다.",
+    "터미널, VS Code 또는 Claude Desktop Code 탭에서 승인한 계획 단계가 자동 모드에서 차단되던 문제를 수정한다.",
+    "`PreToolUse` 또는 `PermissionRequest` 훅에 `package.json` 같은 공통 프로젝트 파일이 언급됐다는 이유로 자동 모드가 첫 편집을 거부하던 문제를 수정한다(2.1.346 회귀).",
+    "삭제하지 않는 일부 Bash 명령을 위험한 삭제로 판단해 자동 모드가 거부하던 문제를 수정한다.",
+    "백그라운드 하위 에이전트가 끝난 뒤에만 계속하라는 요청에서 Claude가 무한정 기다리던 문제를 수정한다.",
+    "세션 후반에 게이트웨이가 설명 없는 400 또는 422로 거부할 때 자동 모드가 메시지를 최대 13회 전송하던 문제를 수정한다(2.1.347 회귀).",
+    "하위 에이전트가 응답할 때 느린 커밋·푸시가 백그라운드로 넘어가고, 실패한 커밋 훅이 Claude의 다음 편집을 지울 수 있던 문제를 수정한다.",
+    "자동 모드가 아닌 재개 세션에서 게이트웨이 뒤 비-Claude 모델이 이전 사고 내용을 요구하면 매 메시지마다 400 오류가 나던 문제를 수정한다(2.1.347 회귀).",
+    "압축 직후 재개한 세션이 이전 파일 백업을 덮어써 코드 되돌리기에서 잘못된 내용을 복원하던 문제를 수정한다.",
+    "클라우드 및 `claude remote-control` 세션의 되돌리기가 재시작 후 취소되거나 서버 저장 전에도 완료로 표시되던 문제를 수정한다.",
+    "파일 읽기 도중 중지된 뒤 Claude가 보지 못한 노트북이나 구형 모델의 파일을 덮어쓸 수 있던 문제를 수정한다.",
+    "토큰 갱신 중 `gh` 호출을 중지해 GitHub CLI(`gh` 2.103+)에서 로그아웃되던 문제를 수정한다. Linux에서 `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB`을 사용하면 `gh` 2.104+도 필요하다.",
+    "세션 이름 변경이나 자동 제목이 이전 이름으로 되돌아가고, 백그라운드 세션이 첫 턴 뒤 이름 변경되던 문제를 수정한다.",
+    "느린 연결이나 바쁜 컨테이너의 전체 화면 모드에서 마우스 이동이 Claude를 중단하거나 `35;61;29M` 같은 문자를 프롬프트에 입력하던 문제를 수정한다.",
+    "전체 화면 밖에서 열 너비가 스트리밍 중 바뀔 때 긴 표의 텍스트가 스크롤 기록에서 유실되거나 반복되던 문제를 수정한다.",
+    "실행 취소(`Ctrl+_`)가 붙여넣기·자동 완성·기록 선택과 함께 입력 텍스트를 지우거나 대화상자 뒤에 작동하지 않던 문제를 수정한다. 전송한 이전 프롬프트를 불러와 초안을 바꾼 경우에도 초안을 복원한다.",
+    "`↑`를 누른 뒤 대화상자나 `Ctrl+O`를 열면 작성 중 프롬프트가 사라지고, 중지한 프롬프트를 `↑`로 복원할 때 이미지가 빠지던 문제를 수정한다.",
+    "보관한 `!` 또는 `/` 명령이 프롬프트에 혼자 돌아와 다음 줄과 함께 실행되던 문제를 수정한다. 이제 `Ctrl+S`를 기다린다.",
+    "붙여넣은 이미지 뒤에 새 줄을 입력하면 프롬프트에 공백이 추가되던 문제를 수정한다(anthropics/claude-code#91929).",
+    "플러그인 마켓플레이스 업데이트가 폴더의 미푸시 변경사항을 삭제하던 문제를 수정한다. 변경사항은 잠시 `~/.claude/plugins/.trash`로 이동한다.",
+    "자동 플러그인 업데이트가 npm 패키지를 설치하지 못하는 플러그인으로 정상 플러그인을 교체하던 문제를 수정한다.",
+    "Apple Git이 HTTPS 로그인을 키체인에 보관하는 macOS에서 비공개 저장소의 `git-subdir` 플러그인을 설치하지 못하던 문제를 수정한다.",
+    "다시 불러오기에 3초 넘게 걸리면 실행 중 세션에서 `~/.claude`의 사용자 에이전트·명령·출력 스타일이 사라지던 문제를 수정한다.",
+    "`/branch` 후 또는 다른 계정으로 세션을 복사한 뒤 이전 하위 에이전트에게 메시지를 보낼 때 “No transcript found for agent ID”가 나타나던 문제를 수정한다.",
+    "`parallel() expects an array of functions, not promises` 오류로 일부 워크플로가 즉시 실패하던 문제를 수정한다.",
+    "`/cd`로 이동한 새 폴더의 `CLAUDE.md`를 하위 에이전트가 받지 못하고 해당 폴더의 `CLAUDE.md`, `AGENTS.md`, 규칙에 대한 `InstructionsLoaded` 훅이 실행되지 않던 문제를 수정한다.",
+    "`.bash_profile` 같은 셸 시작 파일이 디렉터리를 바꾸면 Bash 명령이 잘못된 폴더에서 실행되던 문제를 수정한다.",
+    "macOS 및 Linux에서 샌드박스 명령 뒤 심볼릭 링크인 `.git/hooks` 또는 설정 파일이 삭제되던 문제를 수정한다. 이제 이름을 변경하고 Claude가 알린다.",
+    "macOS 및 Linux에서 상태 표시줄·훅·셸 명령을 중지할 때 같은 프로세스 ID를 받은 무관한 프로세스까지 종료되던 문제를 수정한다.",
+    "서버가 설정 메시지를 거부하면 커넥터에 도구가 표시되지 않던 문제를 수정한다.",
+    "로그인하지 않은 플러그인 MCP 서버가 같은 주소를 사용하면 대화형 세션에서 claude.ai 커넥터가 숨겨지던 문제를 수정한다.",
+    "MCP 서버 양식이 로그인·재연결 뒤 취소되거나 서버 취소 뒤에도 열려 있고, 양식이 열린 동안 HTTP 도구 호출이 60초 뒤 시간 초과되던 문제를 수정한다.",
+    "배포 이름이 기본값인 Microsoft Foundry에서 `claude-haiku-4-5-20251001` 같은 날짜형 모델 ID가 실패하던 문제를 수정한다.",
+    "Amazon Bedrock에서 `anthropic-user-profile-id` 사용자 지정 헤더가 적용되지 않던 문제를 수정한다. `claude gateway`에서도 지원 모델의 요청 본문에 ID를 넣는다.",
+    "IP 주소로 지정된 수집기에 TLS를 사용하는 gRPC OpenTelemetry 내보내기 문제를 수정한다.",
+    "`CLAUDE_CODE_MAX_TOOL_USE_CONCURRENCY`가 한 응답의 동시 도구 호출 수를 제한하지 못하던 문제를 수정한다.",
+    "바이트 순서 표시가 없는 여러 UTF-16 파일에서 Read 도구가 깨진 텍스트를 표시하던 문제를 수정한다.",
+    "최신 GitHub CLI를 사용하는 클라우드 세션에서 `/code-review <number>`가 해당 PR 대신 체크아웃된 브랜치를 검토하던 문제를 수정한다.",
+    "설정 파일을 쓸 수 없는데도 `/permissions`와 `/config`가 변경됐다고 알리던 문제를 수정한다.",
+    "`claude purge`가 프로젝트 폴더 밖 Git worktree의 대화 기록을 조용히 남기던 문제를 수정한다. 이제 해당 기록에 경고한다.",
+    "macOS 27에서 Claude in Chrome 설정이 끝없이 기다리고 `/chrome`이 설치된 확장 프로그램을 감지하지 못하던 문제를 수정한다.",
+    "`gettext`가 없는 Fedora에서 알 수 없는 명령이 메모리가 소진될 때까지 셸을 시작하던 문제를 수정한다(anthropics/claude-code#115140).",
+    "스크린 리더 모드에서 Claude 답변의 링크 주소가 표시되지 않던 문제를 수정한다.",
+    "스크린 리더 모드와 Terminal.app에서 폴더 신뢰 프롬프트에 보안 안내 주소가 표시되지 않던 문제를 수정한다.",
+    "스크린 리더 모드에서 `/tasks`의 셸 및 에이전트 페이지 타이머가 매초 다시 그려지던 문제를 수정한다.",
+    "스크린 리더 모드 메뉴 텍스트 입력란에서 Ctrl+Backspace, Option+Delete, Ctrl+W로 단어를 삭제하지 못하던 문제를 수정한다.",
+    "화면 돋보기가 `/diff` 및 다른 플러그인 패널의 선택 행을 따라가지 않던 문제를 수정한다. `CLAUDE_CODE_ACCESSIBILITY=1`이면 커서가 해당 행으로 이동한다.",
+    "Linux에서 `pkill -f`가 이를 실행한 Bash 명령을 종료하고 `pgrep -f`가 해당 명령의 셸을 찾던 문제를 수정한다.",
+    "샌드박스처럼 폴더는 읽기 전용이지만 파일은 쓸 수 있을 때 Linux에서 `~/.claude.json`이 저장되지 않고 초기 설정이 반복되던 문제를 수정한다.",
+    "`claude remote-control`이 시작할 때마다 보관된 세션을 다시 열고 관리자가 허용한 뒤에도 실행을 거부하던 문제를 수정한다.",
+    "로그인이 만료된 상태에서 백그라운드 세션을 삭제하면 로그아웃되던 문제를 수정한다(2.1.347 회귀).",
+    "Windows에서 Claude가 셸 명령을 실행하는 동안 느린 Git 저장소의 대용량 파일 저장·이동·재작성이 실패하던 대부분의 경우를 수정한다.",
+    "밝은 테마에서 회색 텍스트와 색상 단어의 대비를 개선한다.",
+    "자동 모드가 명령을 차단한 뒤 파이프나 `&&`가 있는 명령도 한 번만이 아니라 세션 동안 허용할 수 있도록 안내를 개선한다.",
+    "권한 규칙이 프로그램은 허용하지만 `xargs` 경유 실행은 허용하지 않는 경우 `claude -p`와 `dontAsk` 모드가 포기하지 않고 프로그램을 직접 실행하도록 개선한다.",
+    "플러그인 스킬이 많은 세션의 시작 시간을 개선한다. 느린 디스크에서 효과가 가장 크다.",
+    "데스크톱과 웹의 Remote Control 및 클라우드 세션에서 브랜치가 기준 브랜치보다 얼마나 뒤처졌는지, PR에 가져올 새 커밋이 있는지 표시한다.",
+    "Git Bash 시작에 10초 넘게 걸리는 일부 느린 Windows PC에서 Bash 명령 속도를 개선한다. 해당 환경의 `ssh`는 이제 암호 문구가 있는 키에 SSH 에이전트가 필요하다.",
+    "터미널과 클라우드의 Opus 5.5 및 최대 노력 미만 Fable에서 `/code-review`가 놓친 버그를 찾고 사소한 발견을 숨기도록 변경한다. `--include-nits` 또는 `--include-pre-existing`로 표시할 수 있다.",
+    "자동 메모리의 `MEMORY.md`를 Claude가 반드시 따를 지침으로 제시하지 않는다. 엄격한 규칙은 `CLAUDE.md`에 둔다.",
+    "VS Code와 `claude -p`는 Console API 키로 실행할 때 Claude 계획에 관한 대화가 계속되기 전에 멈춘다. 이어가려면 VS Code에서 `/fork`, `claude -p`에서 `--fork-session` 또는 `--allow-account-switch`를 사용한다.",
+    "Claude 로그인 상태에서 OpenTelemetry 비용·토큰·API 요청 데이터에 타사 플러그인과 스킬 이름을 포함한다. 이름을 제외하려면 `OTEL_LOG_TOOL_DETAILS=0`을 설정한다.",
+    "`.credentials.json`을 마운트한 컨테이너에서 로그아웃하면 호스트에서도 로그아웃하고 저장된 플러그인 비밀 정보를 지운다.",
+    "`claude -p`와 파이프 입력 실행에서 파이프 인수로 일반 단어 하나보다 많은 값을 받는 스킬·명령의 `!` 셸 줄은 Claude가 실행하도록 남긴다. 신뢰하는 인수는 프롬프트에 전달한다.",
+    "샌드박스·클라우드·Remote Control 세션의 diff 보기에서 저장소 자체 Git 필터가 내용을 바꾸는 파일(예: `nbstripout` 대상 노트북)은 내용을 표시하지 않는다.",
+    "Artifact 도구가 최대 23 MiB 페이지와 파일을 게시한다. 이전 한도는 페이지·텍스트 파일 16 MiB, 그 외 파일 15 MiB였다.",
+    "Mods의 `ui.offer`가 프롬프트 제안을 생성하기 전에도 실행되어 모드가 제안을 거부할 수 있다. `place: \"toast\"`를 지정하면 토스트만 감지한다.",
+    "자체 호스팅 러너에 오케스트레이터 메트릭을 추가한다. 모든 `spawn-runner` 훅 슬롯이 사용 중인 때와 Anthropic에 보고하지 못한 실패를 보여준다.",
+    "저장소 다운로드 실패 후 파일이 디스크에 남아 용량을 채우던 자체 호스팅 러너 문제를 수정한다.",
+    "Gerrit 또는 오래된 Git 서버가 대형 저장소를 준비할 때 `git fetch`가 2분 뒤 중단되던 문제를 수정한다. 이제 최대 10분 기다린다.",
+    "안전 검사에 403으로 응답하는 게이트웨이 뒤에서 자체 호스팅 러너의 자동 모드 턴이 인증 오류로 실패하던 문제를 수정한다.",
+    "자체 호스팅 러너에서 (호환성 변경) `--nested-model-access` 동작을 2.1.346 기준으로 되돌린다. 서버 관리 설정 또는 Anthropic 관리 Git에서는 중첩 모델을 사용할 수 없다.",
+    "자체 호스팅 러너의 워크스페이스 신뢰 없는 Git 읽기는 일반 Git LFS를 제외하고 클론 필터 대부분을 건너뛴다. diff가 실패하거나 잘못된 변경을 표시할 수 있고 부분 클론은 전체 fetch가 필요할 수 있다.",
+    "자체 호스팅 러너의 해당 Git 읽기는 심볼릭 링크된 `.git/index` 또는 `.git/objects` 항목에서 실패한다. `timeout` 같은 접두 명령 뒤와 Windows의 `git ls-remote`는 먼저 확인을 요청한다.",
+    "자체 호스팅 러너의 Git 읽기에 사용하는 사용자 `git` 래퍼는 `--exec-path`, `rev-parse`, `config`를 허용하고 `PATH` 및 `GIT_*` 변수를 전달해야 한다.",
+    "[VS Code] Git 저장소에서 자동 또는 우회 권한 모드의 Bash 명령으로 Claude가 바꾼 파일도 Review Session Changes에 포함한다.",
+    "[VS Code] 메시지 입력란의 숫자, 채팅을 클릭한 뒤 입력하고 누른 Enter, Find에서 누른 Enter로 권한 프롬프트가 실수로 응답되던 문제를 수정한다(anthropics/claude-code#116867).",
+    "[VS Code] 상태 표시줄에서 선택한 Python 환경을 세션이 무시하던 문제를 수정한다.",
+    "[VS Code] Windows 매핑 또는 `subst` 드라이브에서 같은 파일을 입력할 때 Claude 편집 내용이 사라지고, 되돌리기가 편집 중 작성한 미저장 텍스트를 삭제하던 문제를 수정한다.",
+    "[VS Code] 채팅을 클릭한 뒤 diff에서 Save로 닫으면 제안 편집이 유실되고 키 입력이 가려진 채팅으로 가던 문제를 수정한다. 이제 diff가 채팅 뒤에 열린다.",
+    "[VS Code] Claude 탭의 미전송 프롬프트가 VS Code를 닫았다 다시 열 때 사라지던 문제를 수정한다.",
+    "[VS Code] Claude가 하위 폴더로 이동한 뒤 파일 링크가 다른 폴더의 동명 파일을 열고 Remote Control에서 하위 폴더 링크가 열리지 않던 문제를 수정한다.",
+    "[VS Code] 일부 코드를 편집한 뒤 선택 코드 전체를 현재 내용으로 취급하고, 메시지 입력란에서 선택을 지워도 편집 수락·거부 뒤 선택이 되살아나던 문제를 수정한다.",
+    "[VS Code] Claude in Chrome이 연결됐을 때 브라우저 자동화 내용으로 세션 제목이 정해지던 문제를 수정한다.",
+    "[VS Code] 로그아웃하면 열린 채팅의 Remote Control도 끈다. 로그인 후 `/remote-control`로 다시 켤 수 있다.",
+    "[VS Code] 새 화면에서는 사용자 메시지를 오른쪽 말풍선으로 표시하고 선택 코드·터미널 출력·브라우저 탭을 내부 칩으로 보여준다.",
+    "[Claude Code 웹] 일부 클라우드 및 Remote Control 세션에서 긴 대화를 복사할 때 메시지가 누락되면 사용할 수 있는 대화 복사 버튼을 추가한다.",
+    "[Claude Code 웹] 일부 클라우드 세션에 `/memory`를 추가해 세션이 불러온 `CLAUDE.md` 파일을 보여준다.",
+    "[Claude Code 웹] 자체 호스팅 환경에서 러너 응답이 끊긴 세션이 관리자 상세 정보에 Active로 표시되던 문제를 수정한다. 이제 “Runner not responding”으로 표시한다.",
+    "[Claude Code 웹] 자체 호스팅 환경의 관리자 상세 정보에서 연결된 러너 없이 대기 중인 세션과 시작 실패 후 재시도를 기다리는 세션을 표시한다.",
+    "[Remote Control] 데스크톱 앱에서 Claude 답변을 읽은 뒤에도 휴대폰에서 세션이 읽지 않음으로 남아 있던 문제를 수정한다.",
+    "[Claude Tag] Slack의 다른 스레드나 채널에 Claude가 대신 게시할 때 사람들에게 알림이 가던 문제를 수정한다. 게시물은 이제 해당 사용자를 멘션하는 대신 프로필로 연결한다.",
+    "[Claude Tag] 봇이 시작한 Slack 스레드에서 Claude를 태그한 사람의 이름이 PR 설명에 빠지던 문제를 수정한다."
+   ],
+   "features": [
+    {
+     "index": 0,
+     "title": "훅 첨부 파일 정보",
+     "what": "`UserPromptSubmit` 훅 입력에 프롬프트와 함께 보낸 이미지와 문서를 담는 `attachments`를 추가한다. 각 이미지에는 파일 경로가 포함된다.",
+     "steps": [],
+     "terminal": {
+      "title": "",
+      "lines": [
+       {
+        "kind": "comment",
+        "text": "`UserPromptSubmit` 훅 입력에 `attachments`가 추가된다."
+       }
+      ]
+     },
+     "desktop": {
+      "steps": [],
+      "before": "",
+      "after": ""
+     },
+     "screenshot_id": "",
+     "notable": false
+    },
+    {
+     "index": 1,
+     "title": "전체 화면 키 탐색",
+     "what": "전체 화면 모드에서 빈 프롬프트에서 `Shift+Left`를 누르면 선택용 커서가 나타난다. `Ctrl+]`를 누르면 커서 아래 링크를 연다.",
+     "steps": [],
+     "terminal": {
+      "title": "",
+      "lines": [
+       {
+        "kind": "comment",
+        "text": "전체 화면 모드의 키 동작이 추가된다."
+       },
+       {
+        "kind": "ui",
+        "text": "빈 프롬프트에서 Shift+Left: 선택 커서"
+       },
+       {
+        "kind": "ui",
+        "text": "Ctrl+]: 커서 아래 링크 열기"
+       }
+      ]
+     },
+     "desktop": {
+      "steps": [],
+      "before": "",
+      "after": ""
+     },
+     "screenshot_id": "",
+     "notable": true
+    },
+    {
+     "index": 2,
+     "title": "설정 백업 복구",
+     "what": "`CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP`을 설정하면 `claude -p`가 손상된 `~/.claude.json`을 최신 정상 백업에서 복원한다. 이 경우 종료하지 않고 계속 진행한다.",
+     "steps": [],
+     "terminal": {
+      "title": "",
+      "lines": [
+       {
+        "kind": "comment",
+        "text": "환경 변수 설정 예시이며, 값은 원문에 지정되지 않았다."
+       },
+       {
+        "kind": "cmd",
+        "text": "$ export CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP=1"
+       },
+       {
+        "kind": "cmd",
+        "text": "$ claude -p"
+       }
+      ]
+     },
+     "desktop": {
+      "steps": [],
+      "before": "",
+      "after": ""
+     },
+     "screenshot_id": "",
+     "notable": true
+    },
+    {
+     "index": 3,
+     "title": "관리 훅 실패 경고",
+     "what": "관리 훅을 실행할 수 없거나 시간 초과 또는 잘못된 JSON을 반환해도 `claude -p`가 계속 진행하면 stderr에 경고를 출력한다. Windows에서는 터미널의 텍스트 출력일 때만 경고한다.",
+     "steps": [],
+     "terminal": {
+      "title": "",
+      "lines": [
+       {
+        "kind": "comment",
+        "text": "`claude -p`가 계속 진행하는 경우 stderr 경고가 추가된다."
+       },
+       {
+        "kind": "cmd",
+        "text": "$ claude -p"
+       }
+      ]
+     },
+     "desktop": {
+      "steps": [],
+      "before": "",
+      "after": ""
+     },
+     "screenshot_id": "",
+     "notable": false
+    },
+    {
+     "index": 4,
+     "title": "스크린 리더 권한 메모",
+     "what": "스크린 리더 모드의 권한 프롬프트에 메모 입력란을 추가한다. 옵션을 선택한 다음 Tab을 누르는 흐름이다.",
+     "steps": [],
+     "terminal": {
+      "title": "",
+      "lines": [
+       {
+        "kind": "comment",
+        "text": "스크린 리더 모드의 권한 프롬프트에서 사용한다."
+       },
+       {
+        "kind": "ui",
+        "text": "옵션 선택 후 Tab을 눌러 메모 입력"
+       }
+      ]
+     },
+     "desktop": {
+      "steps": [],
+      "before": "",
+      "after": ""
+     },
+     "screenshot_id": "",
+     "notable": false
+    },
+    {
+     "index": 5,
+     "title": "홈 폴더 삭제 방지",
+     "what": "Windows Git Bash 명령줄에 직접 입력한 홈 폴더 `rm`을 거부하는 검사를 추가한다. 스크립트, `bash -c`, PowerShell에서 실행하는 명령에는 적용되지 않는다.",
+     "steps": [],
+     "terminal": {
+      "title": "",
+      "lines": [
+       {
+        "kind": "comment",
+        "text": "Windows Git Bash에서 직접 입력한 홈 폴더 rm을 검사한다."
+       }
+      ]
+     },
+     "desktop": {
+      "steps": [],
+      "before": "",
+      "after": ""
+     },
+     "screenshot_id": "",
+     "notable": false
+    },
+    {
+     "index": 71,
+     "title": "Console API 키 계획 제한",
+     "what": "Console API 키로 실행하는 경우 VS Code와 `claude -p`는 Claude 계획 관련 대화가 이어지기 전에 멈춘다. 계속하려면 VS Code에서 `/fork`, 또는 `claude -p`에 `--fork-session`이나 `--allow-account-switch`를 사용한다.",
+     "steps": [],
+     "terminal": {
+      "title": "",
+      "lines": [
+       {
+        "kind": "comment",
+        "text": "계획 대화를 계속할 때 사용할 수 있는 선택지."
+       },
+       {
+        "kind": "cmd",
+        "text": "> /fork"
+       },
+       {
+        "kind": "cmd",
+        "text": "$ claude -p --fork-session"
+       },
+       {
+        "kind": "cmd",
+        "text": "$ claude -p --allow-account-switch"
+       }
+      ]
+     },
+     "desktop": {
+      "steps": [],
+      "before": "",
+      "after": ""
+     },
+     "screenshot_id": "",
+     "notable": false
+    },
+    {
+     "index": 78,
+     "title": "자체 호스팅 오케스트레이터 메트릭",
+     "what": "자체 호스팅 러너에 오케스트레이터 메트릭을 추가한다. 메트릭은 모든 `spawn-runner` 훅 슬롯이 사용 중인 때와 Anthropic에 보고할 수 없었던 실패를 보여준다.",
+     "steps": [],
+     "terminal": {
+      "title": "",
+      "lines": [
+       {
+        "kind": "comment",
+        "text": "모든 `spawn-runner` 훅 슬롯이 사용 중인 상태와 보고되지 않은 실패를 보여준다."
+       }
+      ]
+     },
+     "desktop": {
+      "steps": [],
+      "before": "",
+      "after": ""
+     },
+     "screenshot_id": "",
+     "notable": false
+    },
+    {
+     "index": 86,
+     "title": "Bash 변경 파일 검토",
+     "what": "Git 저장소에서 자동 또는 우회 권한 모드의 Bash 명령으로 Claude가 변경한 파일을 Review Session Changes에 포함한다.",
+     "steps": [],
+     "terminal": {
+      "title": "",
+      "lines": []
+     },
+     "desktop": {
+      "steps": [],
+      "before": "",
+      "after": ""
+     },
+     "screenshot_id": "",
+     "notable": false
+    },
+    {
+     "index": 87,
+     "title": "권한 프롬프트 오응답 방지",
+     "what": "VS Code의 권한 프롬프트가 메시지 입력란에 입력한 숫자, 채팅 클릭 후 입력하고 누른 Enter, Find에서 누른 Enter로 실수로 응답되던 문제를 수정한다.",
+     "steps": [],
+     "terminal": {
+      "title": "",
+      "lines": []
+     },
+     "desktop": {
+      "steps": [],
+      "before": "",
+      "after": ""
+     },
+     "screenshot_id": "",
+     "notable": false
+    },
+    {
+     "index": 88,
+     "title": "VS Code Python 환경 적용",
+     "what": "상태 표시줄에서 선택한 Python 환경을 세션이 무시하던 문제를 수정한다.",
+     "steps": [],
+     "terminal": {
+      "title": "",
+      "lines": []
+     },
+     "desktop": {
+      "steps": [],
+      "before": "",
+      "after": ""
+     },
+     "screenshot_id": "",
+     "notable": false
+    },
+    {
+     "index": 89,
+     "title": "편집 중 파일 변경 보존",
+     "what": "Windows 매핑 또는 `subst` 드라이브에서 같은 파일을 입력할 때 Claude의 편집이 사라지던 문제를 수정한다. Claude가 편집하는 동안 사용자가 입력한 미저장 텍스트를 이후 되돌리기가 삭제하던 문제도 수정한다.",
+     "steps": [],
+     "terminal": {
+      "title": "",
+      "lines": []
+     },
+     "desktop": {
+      "steps": [],
+      "before": "",
+      "after": ""
+     },
+     "screenshot_id": "",
+     "notable": false
+    },
+    {
+     "index": 90,
+     "title": "제안 편집 diff 동작",
+     "what": "채팅을 클릭한 뒤 제안 편집 diff를 Save로 닫으면 변경 내용이 사라지고 키 입력이 채팅으로 전달되던 문제를 수정한다. 이제 diff가 해당 채팅 뒤에 열린다.",
+     "steps": [],
+     "terminal": {
+      "title": "",
+      "lines": []
+     },
+     "desktop": {
+      "steps": [],
+      "before": "",
+      "after": ""
+     },
+     "screenshot_id": "",
+     "notable": false
+    },
+    {
+     "index": 91,
+     "title": "미전송 프롬프트 보존",
+     "what": "VS Code를 닫았다 다시 열 때 Claude 탭의 미전송 프롬프트가 사라지던 문제를 수정한다.",
+     "steps": [],
+     "terminal": {
+      "title": "",
+      "lines": []
+     },
+     "desktop": {
+      "steps": [],
+      "before": "",
+      "after": ""
+     },
+     "screenshot_id": "",
+     "notable": false
+    },
+    {
+     "index": 92,
+     "title": "파일 링크 경로 수정",
+     "what": "Claude가 하위 폴더로 이동한 뒤 파일 링크가 다른 폴더의 같은 이름 파일을 열던 문제를 수정한다. Remote Control에서 해당 하위 폴더로 연결된 링크가 열리지 않던 문제도 수정한다.",
+     "steps": [],
+     "terminal": {
+      "title": "",
+      "lines": []
+     },
+     "desktop": {
+      "steps": [],
+      "before": "",
+      "after": ""
+     },
+     "screenshot_id": "",
+     "notable": false
+    },
+    {
+     "index": 93,
+     "title": "선택 코드 동기화",
+     "what": "Claude가 선택한 코드 일부를 편집한 뒤에도 기존 선택 전체를 현재 내용으로 취급하던 문제를 수정한다. 메시지 입력란에서 선택을 제거해도 편집을 수락하거나 거부한 뒤 선택이 다시 나타나던 문제도 수정한다.",
+     "steps": [],
+     "terminal": {
+      "title": "",
+      "lines": []
+     },
+     "desktop": {
+      "steps": [],
+      "before": "",
+      "after": ""
+     },
+     "screenshot_id": "",
+     "notable": false
+    },
+    {
+     "index": 94,
+     "title": "세션 제목 수정",
+     "what": "Claude in Chrome이 연결됐을 때 브라우저 자동화 내용을 세션 제목으로 사용하던 문제를 수정한다.",
+     "steps": [],
+     "terminal": {
+      "title": "",
+      "lines": []
+     },
+     "desktop": {
+      "steps": [],
+      "before": "",
+      "after": ""
+     },
+     "screenshot_id": "",
+     "notable": false
+    },
+    {
+     "index": 95,
+     "title": "로그아웃 시 Remote Control 해제",
+     "what": "VS Code에서 로그아웃하면 열린 채팅의 Remote Control도 끈다. 로그인 후 `/remote-control`로 다시 켤 수 있다.",
+     "steps": [],
+     "terminal": {
+      "title": "",
+      "lines": [
+       {
+        "kind": "comment",
+        "text": "로그인 후 Remote Control을 다시 켜는 명령."
+       },
+       {
+        "kind": "cmd",
+        "text": "> /remote-control"
+       }
+      ]
+     },
+     "desktop": {
+      "steps": [],
+      "before": "",
+      "after": ""
+     },
+     "screenshot_id": "",
+     "notable": false
+    },
+    {
+     "index": 96,
+     "title": "VS Code 대화 화면 개편",
+     "what": "새 화면에서 사용자 메시지는 오른쪽 말풍선으로 표시한다. 선택 코드, 터미널 출력, 브라우저 탭은 말풍선 안에 칩으로 표시한다.",
+     "steps": [],
+     "terminal": {
+      "title": "",
+      "lines": [
+       {
+        "kind": "comment",
+        "text": "메시지와 포함된 콘텐츠의 새 표시 방식."
+       },
+       {
+        "kind": "ui",
+        "text": "사용자 메시지: 오른쪽 말풍선"
+       },
+       {
+        "kind": "ui",
+        "text": "선택 코드 · 터미널 출력 · 브라우저 탭: 말풍선 안 칩"
+       }
+      ]
+     },
+     "desktop": {
+      "steps": [],
+      "before": "",
+      "after": ""
+     },
+     "screenshot_id": "",
+     "notable": true
+    },
+    {
+     "index": 101,
+     "title": "Remote Control 읽음 상태 수정",
+     "what": "데스크톱 앱에서 Claude의 답변을 읽은 뒤에도 휴대폰에서 세션이 읽지 않음으로 표시되던 문제를 수정한다.",
+     "steps": [],
+     "terminal": {
+      "title": "",
+      "lines": []
+     },
+     "desktop": {
+      "steps": [],
+      "before": "",
+      "after": ""
+     },
+     "screenshot_id": "",
+     "notable": false
+    }
+   ]
+  }
+ },
+ "codex@rust-v0.178.0": {
+  "hash": "c9740a12e221",
+  "ko": {
+   "model": "codex-cli",
+   "summary": "모델을 지정하지 않은 적격 계정의 새 채팅은 GPT-6.3 Astra를 기본으로 사용한다. `/goal`, Persistent 모드, Cloud 채팅의 스킬 선택, 지출 현황 및 `codex exec --json` 보고가 개선된다.",
+   "items": [
+    "모델을 설정하지 않은 적격 소비자·비즈니스 계정의 새 채팅은 GPT-6.3 Astra를 기본으로 사용한다. `Try in this thread`를 선택하면 저장된 기본값을 바꾸지 않고 현재 대화에서 전환한다.",
+    "지원되는 채팅에서 `/goal`을 단독으로 실행한 뒤 작업을 보내 목표를 시작한다. `/persistent`로 Persistent 모드를 전환하고, `Tab`으로 현재 턴을 조정할 수 있으며 대기 중에도 가능하다.",
+    "Windows에서 실험적 `/agents` 통합으로 Cloud 채팅을 열 수 있다. Cloud 채팅에서 `$`를 입력하면 업로드한 스킬, ChatGPT 기본 스킬, 설치된 플러그인의 스킬을 선택한다.",
+    "로컬 채팅에서 실험 설정을 켜거나 Codex를 재시작하지 않고 `/statusline`에서 사용자 지정 MCP 푸터를 선택한다.",
+    "`/status`가 지원되는 제공자와 게이트웨이의 월간 지출을 보여주며, 지출 한도의 70%와 85%에 도달하면 경고한다.",
+    "`codex exec --json`에 이전에 누락됐던 도구 호출, 훅 프롬프트, 하위 에이전트 활동이 포함된다. 경고에도 라벨을 붙여 스크립트가 오류와 구분할 수 있다.",
+    "채팅을 전환·재개·분기해도 각 채팅의 권한과 작업 공간 폴더를 유지한다. 재연결 후 권한 변경을 확인할 수 없으면 대기 중인 프롬프트를 보류한다.",
+    "`codex exec resume`과 `codex exec fork`는 별도 지정이 없으면 저장된 모델, 제공자, 추론 강도를 유지한다. 명시적 프롬프트가 있으면 파이프로 전달된 입력을 그 뒤에 덧붙인다.",
+    "`codex exec`는 활성 목표의 후속 턴이 끝날 때까지 기다린 뒤 최종 답변을 반환한다.",
+    "Cloud에 재연결하면 놓친 답변을 복구하고 초안을 계속 편집할 수 있다. 메시지 전달 여부를 확인할 수 없으면 검토를 위해 보류한다.",
+    "Linux와 macOS 샌드박스에서 쓰기 가능 폴더가 겹치는 경우 보호된 작업 공간 메타데이터를 읽기 전용으로 유지한다.",
+    "Unix에서 종료 중이거나 시작에 실패한 경우 로컬 MCP 서버가 남긴 자식 프로세스를 Codex가 종료한다.",
+    "사용자 지정 상태 표시줄 안내서에 Codex 클라이언트가 지원하는 UI 요소를 확인하고 이전 클라이언트를 처리하는 방법이 추가된다.",
+    "앱 서버 참조 문서에 채팅 기록을 읽을 때 이미지와 도구 출력을 필요할 때 불러오는 방법이 추가된다.",
+    "Linux x86-64 musl 빌드가 AVX나 BMI2가 없는 구형 CPU에서도 실행된다.",
+    "exec 서버는 연결당 기본 최대 32개 요청을 동시에 처리한다. 파일 변경과 각 프로세스 표준 입력 쓰기는 계속 순서대로 처리된다."
+   ],
+   "features": [
+    {
+     "index": 0,
+     "title": "새 채팅의 기본 모델",
+     "what": "모델을 지정하지 않은 적격 소비자 및 비즈니스 계정의 새 채팅은 GPT-6.3 Astra를 기본으로 사용한다. `Try in this thread`를 선택하면 저장된 기본값은 바꾸지 않고 현재 대화에서 전환한다.",
+     "steps": [
+      "새 채팅을 연다.",
+      "현재 대화에서 모델을 바꾸려면 `Try in this thread`를 선택한다."
+     ],
+     "terminal": {
+      "title": "",
+      "lines": []
+     },
+     "desktop": {
+      "steps": [],
+      "before": "",
+      "after": ""
+     },
+     "screenshot_id": "",
+     "notable": true
+    },
+    {
+     "index": 1,
+     "title": "목표와 Persistent 모드",
+     "what": "지원되는 채팅에서 `/goal`을 단독으로 실행한 다음 작업을 보내 목표를 시작한다. `/persistent`로 Persistent 모드를 전환하고 `Tab`으로 현재 턴을 조정할 수 있으며, 대기 중에도 턴을 조정할 수 있다.",
+     "steps": [
+      "지원되는 채팅에서 `/goal`을 단독으로 실행한다.",
+      "작업을 보낸다.",
+      "`/persistent`로 Persistent 모드를 전환한다.",
+      "`Tab`으로 현재 턴을 조정한다. 대기 중에도 조정할 수 있다."
+     ],
+     "terminal": {
+      "title": "채팅 명령",
+      "lines": [
+       {
+        "kind": "cmd",
+        "text": "> /goal"
+       },
+       {
+        "kind": "comment",
+        "text": "이어서 작업을 보낸다."
+       },
+       {
+        "kind": "cmd",
+        "text": "> /persistent"
+       },
+       {
+        "kind": "comment",
+        "text": "Tab으로 현재 턴을 조정할 수 있다."
+       }
+      ]
+     },
+     "desktop": {
+      "steps": [],
+      "before": "",
+      "after": ""
+     },
+     "screenshot_id": "",
+     "notable": true
+    },
+    {
+     "index": 2,
+     "title": "Windows Cloud 채팅의 스킬 선택",
+     "what": "Windows 사용자는 실험적 `/agents` 통합을 통해 Cloud 채팅을 열 수 있다. Cloud 채팅에서 `$`를 입력하면 업로드한 스킬, 기본 ChatGPT 스킬 또는 설치된 플러그인의 스킬을 선택한다.",
+     "steps": [
+      "Windows에서 실험적 `/agents` 통합으로 Cloud 채팅을 연다.",
+      "Cloud 채팅에서 `$`를 입력한다.",
+      "업로드한 스킬, ChatGPT 기본 스킬 또는 설치된 플러그인의 스킬을 선택한다."
+     ],
+     "terminal": {
+      "title": "Cloud 채팅",
+      "lines": [
+       {
+        "kind": "cmd",
+        "text": "> /agents"
+       },
+       {
+        "kind": "comment",
+        "text": "Cloud 채팅에서 $를 입력해 스킬을 선택한다."
+       }
+      ]
+     },
+     "desktop": {
+      "steps": [],
+      "before": "",
+      "after": ""
+     },
+     "screenshot_id": "",
+     "notable": false
+    },
+    {
+     "index": 3,
+     "title": "사용자 지정 MCP 푸터",
+     "what": "로컬 채팅의 `/statusline`에서 사용자 지정 MCP 푸터를 선택할 수 있다. 실험 설정을 켜거나 Codex를 재시작할 필요가 없다.",
+     "steps": [
+      "로컬 채팅에서 `/statusline`을 실행한다.",
+      "사용자 지정 MCP 푸터를 선택한다."
+     ],
+     "terminal": {
+      "title": "로컬 채팅",
+      "lines": [
+       {
+        "kind": "cmd",
+        "text": "> /statusline"
+       }
+      ]
+     },
+     "desktop": {
+      "steps": [],
+      "before": "",
+      "after": ""
+     },
+     "screenshot_id": "",
+     "notable": false
+    },
+    {
+     "index": 4,
+     "title": "월간 지출과 한도 경고",
+     "what": "`/status`는 지원되는 제공자와 게이트웨이의 월간 지출을 표시한다. 지출 한도의 70%와 85%에 도달하면 Codex가 경고한다.",
+     "steps": [
+      "`/status`를 실행해 월간 지출을 확인한다."
+     ],
+     "terminal": {
+      "title": "",
+      "lines": [
+       {
+        "kind": "cmd",
+        "text": "> /status"
+       }
+      ]
+     },
+     "desktop": {
+      "steps": [],
+      "before": "",
+      "after": ""
+     },
+     "screenshot_id": "",
+     "notable": false
+    },
+    {
+     "index": 5,
+     "title": "`codex exec --json` 활동 보고",
+     "what": "`codex exec --json`은 이전에 빠졌던 도구 호출, 훅 프롬프트, 하위 에이전트 활동을 보고한다. 경고에 라벨을 붙여 스크립트가 경고와 오류를 구분할 수 있다.",
+     "steps": [],
+     "terminal": {
+      "title": "명령",
+      "lines": [
+       {
+        "kind": "cmd",
+        "text": "$ codex exec --json"
+       }
+      ]
+     },
+     "desktop": {
+      "steps": [],
+      "before": "",
+      "after": ""
+     },
+     "screenshot_id": "",
+     "notable": false
+    }
+   ]
+  }
  }
 }
