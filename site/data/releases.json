@@ -1,6 +1,25 @@
 {
- "generatedAt": "2026-12-16T21:11:52.362Z",
+ "generatedAt": "2026-12-17T06:03:59.661Z",
  "releases": [
+  {
+   "id": "claude-code@2.1.351",
+   "tool": "claude-code",
+   "version": "2.1.351",
+   "date": "2026-12-16T22:48:43.441Z",
+   "prerelease": false,
+   "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21351",
+   "items": [
+    {
+     "cat": "changed",
+     "text": "Bug fixes and reliability improvements",
+     "surfaces": [
+      "cli"
+     ]
+    }
+   ],
+   "hash": "c5a5ee9c7fc5",
+   "ko": null
+  },
   {
    "id": "claude-code@2.1.350",
    "tool": "claude-code",
