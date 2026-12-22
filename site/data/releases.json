@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-22T00:46:20.031Z",
+ "generatedAt": "2026-12-22T04:43:44.805Z",
  "releases": [
   {
    "id": "claude-code@2.1.354",
@@ -1135,7 +1135,716 @@
     }
    ],
    "hash": "a0d2f93b97f4",
-   "ko": null
+   "ko": {
+    "model": "codex-cli",
+    "summary": "Claude Opus 5.6과 Sonnet 5.6이 추가되고 대부분의 요금제와 제공처에서 기본 모델이 된다. 커넥터 파일 전송과 여러 터미널·VS Code 개선도 포함된다.",
+    "items": [
+     "대부분의 요금제와 제공처에서 기본 Opus가 된 Claude Opus 5.6(`claude-opus-5-6`)이 추가된다. 컨텍스트는 100만 토큰, 가격은 백만 토큰당 $4/$20이다.",
+     "대부분의 요금제와 제공처에서 기본 Sonnet이 된 Claude Sonnet 5.6(`claude-sonnet-5-6`)이 추가된다. 컨텍스트는 100만 토큰, 가격은 백만 토큰당 $2/$10이다.",
+     "계정에 저장한 Opus 5.5·Sonnet 5.5 선택이 5.6으로 옮겨진다. Enterprise는 관리자가 허용한 뒤 적용되며 설정의 모델 ID는 유지된다. 되돌리려면 `/model claude-opus-5-5`를 사용한다.",
+     "Opus 5.6·Sonnet 5.6의 기본 effort는 medium이다. 5.5에서 저장한 수준과 자동 압축 구간은 이어지지 않으므로 `/effort` 또는 `/autocompact`로 다시 설정한다.",
+     "Enterprise에서는 관리자가 켜기 전까지 두 5.6 모델을 쓸 수 없다. 허용 후 `opus`, `sonnet`과 저장된 5.5 선택은 5.6을 쓰지만 기본 모델은 당분간 Opus 5.5다.",
+     "Amazon Bedrock의 Mantle 엔드포인트(`bedrock-mantle`)에서는 두 5.6 모델을 아직 쓸 수 없다.",
+     "Google Cloud Agent Platform(Vertex)과 Google Cloud의 Claude Models(Anthropic 관리형)에서 Opus 5.6의 fast mode가 추가된다.",
+     "Opus 5.6 fast mode를 지원하지 않는 곳에서는 fast mode를 켠 새 터미널·VS Code 세션이 Opus 5.5를 유지한다. 모델 메뉴에서 Opus 5.6을 선택하면 전환된다.",
+     "기본 Opus는 데이터 보관이 필요하다. 조직이 해당 모델의 데이터 미보관을 확인받지 않았다면, Opus 5.5 유지를 위해 `ANTHROPIC_DEFAULT_OPUS_MODEL`을 설정한다.",
+     "Claude 앱 게이트웨이는 5.5 모델을 유지한다. `auto_include_builtin_models`에는 두 5.6 모델이 빠지며, 관리자가 `models`에 넣기 전에는 거부된다.",
+     "Microsoft Foundry의 기본 모델이 Sonnet 5.6으로 바뀐다. `claude-sonnet-5-6`을 배포하거나 `ANTHROPIC_DEFAULT_SONNET_MODEL`을 배포된 모델로 설정한다.",
+     "Bedrock의 EU·일본·호주는 5.6 프로필이 없어 이전 Opus·Sonnet을 유지한다. `ANTHROPIC_BEDROCK_REGION_PREFIX=global`은 모든 모델을 글로벌 프로필로 옮긴다.",
+     "Google Cloud Agent Platform과 대부분의 Bedrock 지역에서 Opus·Sonnet이 5.6으로 바뀐다. 할당량이 없으면 요청이 실패하거나 멈출 수 있어 두 기본 모델 환경 변수를 설정한다.",
+     "대부분의 Bedrock 지역과 Claude Platform on AWS에서 `sonnet`·`opusplan`이 Sonnet 5.6으로 바뀌어 할 일 목록이 꺼진다. `CLAUDE_CODE_ENABLE_TODO_TOOLS=1`로 유지한다.",
+     "Bedrock에서 Sonnet 5.6으로 옮겨진 터미널·VS Code 세션은 모드 미설정 시 auto mode로 시작한다. `disableAutoMode`를 `\"disable\"`로 설정하면 중지된다.",
+     "지원하는 커넥터로 로컬 파일을 보낼 수 있다. 터미널·VS Code·데스크톱 앱에서 지원하고 `-p`는 제외된다. 커넥터별 첫 파일 전 확인을 요청하며 Team·Enterprise에서는 소유자가 File transfers를 켜야 한다.",
+     "커넥터가 제공한 파일을 `~/.claude/projects` 아래 `connector-downloads`에 저장할 수 있다. 터미널·VS Code·데스크톱 앱에서 지원하고 `-p`는 제외된다. Team·Enterprise에서는 소유자가 File transfers를 켜야 한다.",
+     "Shift+Up/Down으로 effort를 조절할 수 있다. Apple Terminal은 Ctrl+X 다음 = 또는 -를 쓴다. 클라우드는 최신 모델만 지원하며 Claude 앱 게이트웨이와 텔레메트리를 끈 Claude API는 제외된다.",
+     "허용할 때까지 샌드박스 명령이 열 수 없는 경로를 지정하는 `sandbox.filesystem.ask`가 추가된다.",
+     "데스크톱 앱이나 다른 터미널에 열린 대화를 터미널에서 재개하면, 두 세션이 서로의 작업을 볼 수 없다는 알림이 표시된다.",
+     "자동 메모리의 `MEMORY.md`가 로드 한도인 200줄 또는 25KB를 넘으면 시작 경고와 `/status` 행이 표시된다.",
+     "전체 화면의 넓은 표·코드 블록을 마우스로 가로 스크롤할 수 있다. 타사 제공처는 제외되며 `CLAUDE_CODE_HORIZONTAL_SCROLL=0`을 설정하면 줄바꿈한다.",
+     "iTerm2 3.7.9 이상에서 전체 화면 대화 기록에 이미지 썸네일이 표시된다. tmux와 타사 제공처는 제외된다.",
+     "콘텐츠 필터가 응답을 중단했는데도 `claude -p --json-schema`와 스키마를 쓰는 workflow agent가 성공으로 보고하던 문제를 고친다.",
+     "홈 폴더 경로에 역슬래시가 있을 때 Linux·macOS에서 npm 업데이트가 실패하던 문제를 고친다.",
+     "`/code-review --base <branch>`가 자신의 변경 대신 기준 브랜치를 검토하던 문제를 고친다.",
+     "auto mode에서 Read·Grep·Glob만 허용된 하위 에이전트에 최근 메시지가 전달되던 문제를 고친다.",
+     "백그라운드 세션을 삭제할 때 그 안에서 시작된 중지 세션의 미커밋 변경까지 worktree와 함께 삭제되던 문제를 고친다.",
+     "사용량 또는 턴 한도 뒤 재개된 전용 worktree의 백그라운드 하위 에이전트가 변경 전에는 주 checkout을 편집하던 문제를 고친다.",
+     "여러 에이전트가 동시에 종료될 때 완료된 에이전트의 worktree와 브랜치가 남던 문제를 고친다.",
+     "sshfs 저장에서 서버가 새 내용을 저장하지 못할 때 파일이 비거나 손상되던 문제를 고친다. 이제 저장에 실패하고 기존 파일을 보존한다.",
+     "`~/.claude/projects`의 끊어진 링크나 파일 때문에 대화를 저장하지 못하면 첫 실패 때 폴더를 명시해 터미널에 경고한다.",
+     "`/clear` 같은 슬래시 명령과 메시지를 대기열에 넣은 뒤 Up을 누르면 둘이 합쳐져 메시지가 전송되지 않던 문제를 고친다.",
+     "Monitor나 백그라운드 명령 종료 또는 완료 직전 메시지 수신으로 `claude -p`가 하위 에이전트 결과보다 먼저 종료되던 문제를 고친다.",
+     "예약된 깨우기가 실행을 유지하는데도 `claude -p`가 10분 뒤 백그라운드 하위 에이전트와 workflow를 멈추던 문제를 고친다.",
+     "Claude가 설정한 대체 타이머 때문에 `claude -p`가 백그라운드 작업 종료 뒤에도 남아 두 번째 답변 후 종료되던 문제를 고친다.",
+     "백그라운드 작업을 기다리는 `claude -p`가 SIGTERM이나 Ctrl+C로 중단되면 답변을 출력하지 않던 문제를 고친다.",
+     "결과 뒤 사용량 한도 알림이 오면 `claude -p`가 \"No messages returned from query\"와 종료 코드 1을 내던 문제를 고친다.",
+     "`tools` 목록이 있는 에이전트를 `--agent`로 지정할 때 `claude -p --json-schema`가 구조화된 출력을 내지 않던 문제를 고친다.",
+     "시스템 프롬프트의 차트 안내가 바뀌어 재시작 후 `claude -p`와 Agent SDK 세션에서 프롬프트 캐시가 빗나가던 문제를 고친다.",
+     "클라우드 세션에서 하위 에이전트가 2분 넘게 실행된 자신의 하위 에이전트 결과를 잃던 문제를 고친다.",
+     "클라우드 세션이 응답 도중 종료되면 도구 호출 결과를 모른 채 반복하던 문제를 고친다. 이제 호출 시작과 결과 미확인을 알린다.",
+     "동시 실행 한도를 넘게 하위 에이전트를 요청하면 중간에 멈춰 질문하던 문제를 고친다. 다른 에이전트가 끝나면 나머지를 시작한다.",
+     "Ctrl+X Ctrl+K로 모든 에이전트를 멈춘 직후 다음 하위 에이전트 묶음이 시작되던 문제를 고친다.",
+     "데스크톱 앱·VS Code·클라우드 세션에서 후속 메시지를 보내도 실행 중 하위 에이전트의 웹 검색 한도가 초기화되지 않던 문제를 고친다.",
+     "`claude stop`, `attach`, `logs`, `respawn`, `rm`이 `/status`의 전체 세션 ID를 받지 않던 문제를 고친다.",
+     "`claude agents`의 목록 정렬이 바뀔 때 답장 입력란이 닫혀 나머지 답장이 다른 세션으로 가던 문제를 고친다.",
+     "두 창에 열린 세션의 알림과 `/loop`가 중복 실행되던 문제를 고친다. 마지막으로 입력한 창에서 한 번 실행된다.",
+     "`/goal` 실행 중 Esc를 누른 뒤 1분 이내 또는 자동 계속을 껐는데 사용량 한도 해제 확인 시 Claude가 저절로 재시작하던 문제를 고친다.",
+     "클라우드·Remote Control 세션에서 파일을 첨부한 `/goal`이 목표를 설정하지 못하거나 파일을 잃던 문제를 고친다.",
+     "기본 모델이 활성화되지 않은 Bedrock·Google Cloud Agent Platform·Foundry에서 `claude --model default`가 실패하던 문제를 고친다.",
+     "Foundry·Bedrock·Vertex에서 모델 별칭과 `--fallback-model` 또는 `fallbackModel` 목록이 모두 불가할 때 턴이 실패하던 문제를 고친다. 이제 이전 모델 버전이 답한다.",
+     "`availableModels`나 조직에서 이전 버전만 허용할 때 `model: opus` 또는 `sonnet`인 스킬·명령이 세션 모델을 쓰던 문제를 고친다.",
+     "Bedrock·Vertex의 새 모델 제안에서 Yes가 고정 모델을 다른 지역으로 옮기거나 프로젝트 설정에 모델이 고정돼도 제안이 반복되던 문제를 고친다.",
+     "타사 제공처에서 `/model`의 별칭 행을 Enter로 선택하면 `sonnet`이나 `opus[1m]` 대신 고정 모델 ID가 저장되던 문제를 고친다.",
+     "Foundry·Bedrock Mantle에서 `/model`로 Sonnet을 선택한 뒤 최신 Sonnet이 없어 다음 세션이 실패하던 문제를 고친다.",
+     "Claude 앱 게이트웨이가 제공처 ID로만 모델을 나열하거나 Haiku 5.5만 나열할 때 요청이 실패하던 문제를 고친다.",
+     "로그인이 대화 도중 만료되고 `/login`으로 갱신될 때 기본 모델 대화가 다른 모델로 바뀌던 문제를 고친다.",
+     "한 턴용 스킬·명령의 `model`이 백그라운드 전환 또는 `--continue`·`--resume` 뒤에도 유지되던 문제를 고친다.",
+     "fast mode를 꺼도 해당 턴의 나머지와 하위 에이전트에서 계속 켜지던 문제를 고친다.",
+     "Foundry·Vertex에서 서버의 keep-alive 신호가 이어지는데도 긴 응답이 5분 뒤 끊기던 문제를 고친다.",
+     "`CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS`를 쓰거나 스트림이 실패한 뒤 Bedrock의 긴 응답이 오지 않거나 5분 뒤 재요청되던 문제를 고친다.",
+     "이미지 입력을 받지 않는 모델에 이미지가 전달된 뒤 모든 메시지와 `/compact`가 실패하던 문제를 고친다. 이제 `--fallback-model` 대신 이미지 없이 답한다.",
+     "손상된 PNG를 읽거나 붙여넣을 때 API 오류가 나고 함께 있던 정상 이미지가 대화에서 빠지던 문제를 고친다.",
+     "`find -print0`처럼 명령 출력에 NUL 바이트가 있으면 일부 게이트웨이에서 이후 메시지가 모두 실패하던 문제를 고친다.",
+     "Claude Code가 서버 주소에 슬래시를 더해 일부 Microsoft Entra ID MCP 서버 로그인이 실패하던 문제를 고친다.",
+     "CI나 `ssh`의 `-t` 없는 실행처럼 터미널 없이 `claude mcp login`을 실행하면 MCP 서버에서 로그아웃되던 문제를 고친다.",
+     "MCP 서버의 클라이언트 등록 오류가 HTML이면 `/mcp` 및 `claude mcp list`·`get`·`login`이 HTML을 그대로 보이던 문제를 고친다. 이제 API 키 등 확인 대상을 안내한다.",
+     "MCP 세션 만료 직후 `mcp_tool` 훅이 건너뛰어지거나 원격 HTTPS 서버 연결 거부 후 계속 꺼지던 문제를 고친다. 응답이 없을 때 차단하려면 `\"onFailure\": \"block\"`을 설정한다.",
+     "설정 폴더가 읽기 전용일 때 SessionStart·Setup·CwdChanged·FileChanged 훅이 건너뛰어지던 문제를 고친다.",
+     "게이트웨이가 기본 모델을 아직 제공하지 않아 프롬프트 훅이 판정하지 못하던 문제를 고친다. 이제 대화의 이전 대체 모델도 시도한다.",
+     "서버 관리 설정에서 새로 활성화한 플러그인이 VS Code·데스크톱 앱의 캐시된 설정 때문에 꺼져 있던 문제를 고친다.",
+     "매개변수 이름 없는 `C:/` 경로의 MCP deny·ask 규칙 경고가 없고, 저장한 규칙이 작동하지 않아도 Claude에 알리지 않던 문제를 고친다.",
+     "게이트웨이가 종료 이유를 대문자 `END_TURN`으로 보낼 때 auto mode가 안전한 동작을 차단하던 문제를 고친다.",
+     "작업 폴더 밖으로 이어진 링크에서 `cp` 또는 `$`·패턴을 쓴 `sed -n`이 파일을 읽기만 하는데 auto mode가 허가를 묻던 문제를 고친다.",
+     "서로 다른 사이트에서 일하는 병렬 하위 에이전트가 Claude in Chrome 동작을 중복하던 문제를 고친다.",
+     "추적 브랜치가 많은 저장소에서 auto mode의 메모리 사용량이 도구 호출마다 늘던 문제를 고친다.",
+     "Bedrock·Vertex·Foundry·게이트웨이에서 `Read` 거부 규칙이 있을 때 `cd` 후 허용된 읽기만 하거나 `$$(`가 텍스트일 뿐인데 Bash 허가를 묻던 문제를 고친다.",
+     "열린 세션에서 `/permissions`가 프로젝트에 저장된 규칙을 표시하지 않던 문제를 고친다.",
+     "Git 저장소 밖에서 시작한 세션이 worktree 진입을 승인받은 뒤 \"Cannot enter an existing worktree\"로 실패하던 문제를 고친다.",
+     "Git 응답이 잠시 느릴 때 정상 worktree를 거부하고 `.git` 항목을 지우라고 안내하던 문제를 고친다.",
+     "Bash 도구의 `grep`이 `grep -vE '(^#|^\\s*$)'` 같은 필터에서 행을 숨기거나 빈 행을 남기던 문제를 고친다.",
+     "`~/.bashrc`나 `~/.zshrc`가 없는 계정에서 Bash 명령의 `module`·`ml`·`spack`을 찾지 못하던 문제를 고친다.",
+     "Mac에서 `~/.zshrc`에 설정한 fnm이 Claude Desktop Code 탭의 `fnm use`에 적용되지 않던 문제를 고친다.",
+     "긴 명령 출력 저장 실패로 결과가 잘렸거나 \"Send now\"가 Grep·Glob 검색을 중단해 결과가 일부뿐일 때 Claude에 알리지 않던 문제를 고친다.",
+     "Linux에서 여러 세션이 실행되면 샌드박스 명령이 시작되지 않거나 macOS에서 Claude Code 종료 뒤에도 계속 실행되던 문제를 고친다.",
+     "잠자던 노트북이 잠깐 깨어났을 때 유휴 세션의 로그인 갱신으로 예기치 않게 로그아웃되던 원인을 고친다.",
+     "남은 `.oauth_refresh.lock` 폴더에 파일이 있어 로그인 만료 뒤 모든 프롬프트가 401로 실패하던 문제를 고친다.",
+     "로그인 중 잠깐의 서버·네트워크 오류로 구독 요금제가 저장되지 않아 Sonnet이 기본값이 될 수 있던 문제를 고친다.",
+     "`/usage` Stats가 응답을 중복 계산해 토큰 합계를 2~3배 크게 보이던 문제를 고친다. 디스크에 대화 기록이 남은 날짜의 저장된 합계도 수정된다.",
+     "`/usage` Stats에서 Workflow agent와 100MB가 넘는 대화 기록의 초반이 빠지던 문제를 고친다.",
+     "API 키 없는 Console 로그인에서 `/feedback`이 보고서를 전송하지 않고 파일로 저장하거나 VS Code에 세션 설문이 나타나지 않던 문제를 고친다.",
+     "Mac에서 `NODE_OPTIONS=--use-system-ca`로 연결하지 못하던 문제를 고친다. `CLAUDE_CODE_CERT_STORE=system`이 없으면 모든 OS에서 내장 인증서도 유지한다.",
+     "`/config`의 푸시 알림 스위치가 기기 간 값을 덮어쓰거나 로그인 만료 뒤 저장되지 않던 문제를 고친다. 저장 실패 시 경고한다.",
+     "대기열 메시지가 다음 메시지를 위해 IDE에서 선택한 행을 가져가던 문제를 고친다.",
+     "프로젝트 밖 파일로 이어진 링크를 거치는 CLAUDE.md 가져오기가 확인 없이 빠지던 문제를 고친다.",
+     "`--no-session-persistence` 또는 `CLAUDE_CODE_SKIP_PROMPT_HISTORY`로 정상 종료한 뒤 임시 폴더에 백그라운드 명령·monitor 출력이 남던 문제를 고친다. 백그라운드 세션 출력은 유지된다.",
+     "전체 화면에서 긴 프롬프트 끝이 작업 목록 아래로 잘리던 문제를 고친다.",
+     "Claude Desktop Code 탭에서 작업 도중 첨부한 파일을 읽을 때 다시 허가를 묻던 문제를 고친다.",
+     "Claude Desktop Code 탭에서 Bash의 `PostToolUse` 훅이 실행될 때 셸 명령으로 편집한 파일의 diff가 보이지 않거나 프로젝트의 `alwaysThinkingEnabled`가 무시되던 문제를 고친다.",
+     "타사 제공처 토큰이 만료된 뒤 Claude Desktop에서 모델 전환이 실패하고 auto mode가 명령을 차단하던 문제를 고친다.",
+     "Linux Wayland에서 `wl-copy`가 설치되면 인증서·Perl 코드 같은 복사한 텍스트를 다른 앱에 붙여넣지 못하던 문제를 고친다.",
+     "Remote Control 시작 실패가 재개 세션의 worktree와 푸시하지 않은 커밋을 삭제하던 문제를 고친다. `WorktreeCreate` 훅의 폴더도 유지되며 훅 실패 시 폴더를 백업하고 제거한다.",
+     "`claude remote-control`이 제공하는 세션에서 보낸 파일이 Claude 모바일 앱에서 열리지 않던 문제를 고친다.",
+     "Remote Control 세션이 API 오류·사용량 한도 뒤 유휴 상태로 보이거나 필수 조직 설정을 불러오지 못했는데도 계속 작업 중으로 보이던 문제를 고친다.",
+     "`ALL_PROXY`만 설정했을 때 `NO_PROXY`의 단독 도메인 누락, 무응답 프록시 뒤 느린 종료, 로그인 정보의 `%`로 인한 시작 실패를 고친다.",
+     "Windows에서 Bash 약 3만 자, PowerShell 약 3만 2천 자를 넘는 긴 명령이 거부되거나 시작되지 않던 문제를 고친다.",
+     "Windows에서 Git worktree가 수백 개인 저장소의 auto mode에 \"EMFILE: too many open files\"가 발생하던 문제를 고친다.",
+     "Windows에서 상대 경로 `Read` 거부 규칙이 있으면 주로 하위 에이전트의 Grep·Glob 검색이 \"Refusing to search\"로 실패하던 문제를 고친다.",
+     "Windows에서 백그라운드 작업이나 대기열 프롬프트가 다음 턴을 시작할 때 답변이 잠깐 사라지거나 늦게 나타나던 문제를 고친다.",
+     "Windows에서 회사 정책이 레지스트리 도구를 막으면 `/desktop`과 `claude --desktop`이 Claude Desktop 미설치로 잘못 알리던 문제를 고친다.",
+     "`SubagentStop` 훅이 구조화된 출력을 차단하거나 `last_assistant_message`에서 읽게 한 변경을 되돌린다. `StructuredOutput`의 `PreToolUse` 훅을 사용한다.",
+     "`/goal` 입력 한도가 4,000자에서 8,000자로 늘고 목표 달성 후 더 빨리 멈춘다. 턴 한도 같은 제한만으로 종료돼도 알린다.",
+     "하위 에이전트의 도구 호출을 거절하면 다른 방법을 찾으려는 일이 줄어든다.",
+     "사용량 한도 뒤 재개한 하위 에이전트에 파일 변경 가능성을 알려 대기 중 사용자가 편집한 내용을 덮어쓸 가능성을 줄인다.",
+     "전체 화면의 샌드박스 허가 선택지를 키뿐 아니라 클릭으로도 답할 수 있다.",
+     "`/doctor prompt-audit`가 저장된 메모리도 검사해 Claude의 글을 악화시키는 문체 규칙을 찾는다.",
+     "`/claude-api` 스킬에 Opus 5.6·Sonnet 5.6의 이전·프롬프트 안내와 Linux·WSL·macOS용 `ant` CLI 한 줄 설치 제안이 추가된다.",
+     "Bedrock에서 지역 프로필이 없는 전체 모델 ID는 `global.` 프로필로 갈 수 있다. 지역을 유지하려면 `modelOverrides`로 지역 프로필에 연결한다.",
+     "Claude Platform on AWS, Google Cloud의 Anthropic 관리형 Claude Models, Bedrock Mantle에서 새 모델을 쓸 수 없으면 이전 Opus·Sonnet으로 전환한다.",
+     "`enforceAvailableModels` 목록이 이전 기본 모델은 허용하고 새 모델은 허용하지 않을 때 첫 항목 대신 이전 기본 모델을 유지한다.",
+     "Bedrock·Google Cloud Agent Platform·Foundry에서 `model: opus`·`sonnet`·`haiku`를 지정한 스킬·명령은 해당 계열의 세션 버전을 쓴다.",
+     "Google Cloud Agent Platform의 5.6 모델은 지정 환경 변수가 없으면 5.5의 지역 설정을 쓴다. 그 지역에 5.6이 없으면 5.5를 유지한다.",
+     "Google Cloud Agent Platform에서 터미널의 `/fast`가 fast mode 가능 지역이면 Opus 5.6으로 전환한다.",
+     "Google Cloud Agent Platform에서 `--settings`의 `\"fastMode\": true`가 Opus 5.6을 2배 가격의 fast mode로 실행한다. `global`·`us`·`eu`에서 적용되며 `-p`에는 알림이 없다.",
+     "`CLAUDE_CODE_EXTRA_BODY`가 thinking을 `disabled`나 `between_tools`로 설정하면 Sonnet 5.6의 `sonnet`이 오류를 낸다. 설정을 없애거나 `between_tools`를 받는 Sonnet 5.5에 고정한다.",
+     "Claude가 시작한 MCP 로그인은 2.1.353에서 추가된 Claude Code의 두 번째 질문 없이 브라우저에서 완료된다.",
+     "`mcp_tool` 훅은 서버 재시작·연결 끊김 때 차단 대신 재시도해 두 번 실행될 수 있다. 재시도 실패 시 차단하려면 `\"onFailure\": \"block\"`을 설정한다.",
+     "관리형 `PostToolUse` 훅이 실패한 도구 호출의 출력을 다시 써도 오류 상태는 유지된다.",
+     "베타를 끈 Bedrock 요청이나 스트림 실패 뒤 요청은 최대 15분 기다리고 재시도 횟수를 줄인다. `CLAUDE_CODE_RETRY_WATCHDOG`가 설정되면 제외되며 `CLAUDE_STREAM_IDLE_TIMEOUT_MS=300000`으로 이전 동작을 복원한다.",
+     "npm에서 설치한 플러그인은 npm 7 이상이 필요하다. `npm` 래퍼는 `NODE_OPTIONS`를 전달하고 같은 폴더를 유지해야 한다.",
+     "`forceLoginOrgUUID`와 `forceRemoteSettingsRefresh`를 함께 쓰면 다른 조직 로그인으로 일부 세션이 시작되지 않는다. `claude auth logout` 후 `claude auth login`을 실행한다.",
+     "`/rewind`는 재개 또는 `/branch` 이전 프롬프트를 골라도 현재 허가 모드를 유지한다. plan mode 프롬프트는 여전히 plan mode를 켠다.",
+     "@-멘션은 프로젝트 밖으로 이어지는 일부 심볼릭 링크를 제외한다. 첨부하려면 대상 파일에 `Read` 허용 규칙을 추가한다.",
+     "상태 요약과 `--bg` 이름 생성은 `CLAUDE_CODE_EXTRA_BODY`의 `inference_geo`를 전달한다. 작은 모델이 Haiku 4.5면 세션 모델을 쓴다.",
+     "상세 베타 추적에서 `OTEL_LOG_ASSISTANT_RESPONSES=0`은 요청 span의 `response.model_output`도 제외한다. 유지하려면 변수를 해제하거나 `1`로 설정한다.",
+     "Linux GNOME에서 동작 줄이기를 설정하면 대부분의 애니메이션이 멈춘다. 되돌리려면 `/config`에서 \"Reduce motion\"을 끈다.",
+     "클라우드·Remote Control 세션은 커넥터 목록 갱신 시 `workspace` 같은 예약 이름의 커넥터를 건너뛴다. 사용하려면 이름을 바꾼다.",
+     "Windows에서 네트워크 공유를 가리키는 프로젝트 에이전트·명령·`.mcp.json`은 폴더를 신뢰한 뒤 로드된다.",
+     "입력 위의 \"Sandbox blocked\" 행을 제거한다. 차단 사이트는 해당 명령 아래에 표시되고 백그라운드 명령 종료 알림에는 개수가 나온다.",
+     "Self-hosted runner에서 split index를 쓰면 workspace trust 없이 Git 읽기가 실패하던 문제를 고친다. `index.sparse`를 함께 쓰는 경우는 제외된다.",
+     "Self-hosted runner에서 `git --version`이 실패하거나 멈추면 Git이 없는 것처럼 `found <none>`을 표시하던 문제를 고친다.",
+     "Self-hosted runner의 거부된 저장소 설정 오류에 파일과 항목이 표시된다. 기존 오류 문구에 맞춘 경보는 `[runner:session] repo-committed`를 찾도록 수정한다.",
+     "Self-hosted runner의 기본 Opus·Sonnet이 바뀐다. 접근권·할당량이 없으면 세션이 실패·정지·모델 전환될 수 있으므로 두 기본 모델 환경 변수를 설정한다.",
+     "두 기본 모델 변수는 `claude-opus-5-6`을 이름으로 지정한 세션에는 적용되지 않는다. 게이트웨이에 모델을 추가하거나 runner 설정에 `\"fallbackModel\": [\"claude-opus-5-5\"]`를 넣는다.",
+     "VS Code의 새 디자인에서 다른 창에 있을 때 Claude가 사용자를 필요로 하면 시스템 알림을 받을 수 있다. `claudeCode.systemNotifications`로 켠다.",
+     "VS Code에서 `DISABLE_PROMPT_CACHING`이나 `DISABLE_PROMPT_CACHING_OPUS` 같은 모델별 변수가 캐시를 끄면 닫을 수 있는 경고가 표시된다.",
+     "VS Code 메시지 입력란에서 허가 질문에 숫자로 답할 수 있다. 숫자를 입력한 뒤 Enter로 확인한다.",
+     "VS Code에서 터미널 diff를 저장해 수락할 때 Claude의 편집이나 파일의 미저장 텍스트가 사라지던 문제를 고친다.",
+     "VS Code 충돌 또는 종료·재실행 시 사이드바의 미전송 프롬프트가 사라지던 문제를 고친다.",
+     "VS Code에서 되감은 프롬프트가 원래 세션에서 완료되거나 백그라운드 작업 종료 때 되감은 편집이 다시 적용되던 문제를 고친다.",
+     "VS Code 창 재로드 뒤 Rewind 목록에서 압축 전 프롬프트가 빠지거나 `/compact` 직후 되감기·분기로 스킬과 `/goal`이 사라지던 문제를 고친다.",
+     "VS Code에서 첫 프롬프트로 되감거나 분기하면 plan mode가 사라지고, 미전송 메시지가 있는 새 세션을 다시 열거나 옮기면 auto mode가 되던 문제를 고친다.",
+     "VS Code에서 위로 스크롤한 뒤 허가 질문에 답하면 채팅이 끝으로 튀거나 명령 완료 시 읽던 위치에서 벗어나던 문제를 고친다.",
+     "VS Code의 새 디자인을 껐을 때 실패 요청이 재시도 대기 중이라는 표시가 없던 문제를 고친다.",
+     "VS Code의 차단 명령 아래 샌드박스 질문에 초점이 있을 때 입력한 텍스트는 메시지 입력란으로 가며 질문이 닫혀도 유지된다.",
+     "VS Code 편집기 탭의 Session history에서 작업 중 세션을 선택하면 새 탭에 열린다. 그 탭을 닫아도 작업이 멈추지 않는다.",
+     "VS Code 새 디자인의 채팅 글자가 테마의 텍스트 색을 쓰고 굵은 글자는 한 단계 더 진해진다.",
+     "[Remote Control] 컴퓨터가 몇 시간 잠든 동안 연 세션이 영구 종료되던 문제를 고친다. 깨어나면 계속할 수 있다.",
+     "[Code Review] 관리 설정에서 저장소별 월 지출 한도를 선택적으로 지정할 수 있다. 기본 한도 또는 특정 저장소의 한도를 설정한다."
+    ],
+    "features": [
+     {
+      "index": 0,
+      "title": "Claude Opus 5.6",
+      "what": "Claude Opus 5.6(`claude-opus-5-6`)이 추가되며 대부분의 요금제와 제공처에서 기본 Opus가 된다. 컨텍스트는 100만 토큰이고 가격은 백만 토큰당 $4/$20이다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": true
+     },
+     {
+      "index": 1,
+      "title": "Claude Sonnet 5.6",
+      "what": "Claude Sonnet 5.6(`claude-sonnet-5-6`)이 추가되며 대부분의 요금제와 제공처에서 기본 Sonnet이 된다. 컨텍스트는 100만 토큰이고 가격은 백만 토큰당 $2/$10이다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": true
+     },
+     {
+      "index": 6,
+      "title": "Opus 5.6 fast mode 확대",
+      "what": "Google Cloud Agent Platform(Vertex)에서 Opus 5.6 fast mode가 추가된다. Google Cloud의 Claude Models(Anthropic 관리형)에서도 지원한다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 7,
+      "title": "fast mode 세션의 모델 선택",
+      "what": "Opus 5.6 fast mode가 불가능한 곳에서는 fast mode를 켠 새 터미널·VS Code 세션이 Opus 5.5를 유지한다. 모델 메뉴에서 Opus 5.6을 선택하면 전환된다.",
+      "steps": [
+       "fast mode를 켠 상태에서 새 세션을 시작한다.",
+       "Opus 5.6으로 전환하려면 모델 메뉴에서 선택한다."
+      ],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 14,
+      "title": "Bedrock의 자동 모드 시작",
+      "what": "Amazon Bedrock에서 Sonnet 5.6으로 옮겨진 터미널·VS Code 세션은 모드가 지정되지 않았으면 auto mode로 시작한다. `disableAutoMode`를 `\"disable\"`로 설정하면 이를 중지한다.",
+      "steps": [
+       "Bedrock에서 Sonnet 5.6 세션을 시작한다.",
+       "자동 모드를 끄려면 `disableAutoMode`를 `\"disable\"`로 설정한다."
+      ],
+      "terminal": {
+       "title": "",
+       "lines": [
+        {
+         "kind": "comment",
+         "text": "설정값: `disableAutoMode` = `\"disable\"`"
+        }
+       ]
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 15,
+      "title": "커넥터로 로컬 파일 전송",
+      "what": "지원하는 커넥터로 로컬 파일을 보낼 수 있다. 터미널·VS Code·데스크톱 앱에서 지원하지만 `-p`는 제외된다. Claude는 커넥터별 첫 파일 전 확인을 요청하며 Team·Enterprise에서는 소유자가 File transfers를 켜야 한다.",
+      "steps": [
+       "Team·Enterprise에서는 소유자가 File transfers를 켠다.",
+       "지원 커넥터로 로컬 파일을 보낼 때 첫 파일 전 Claude의 확인 요청에 답한다."
+      ],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [
+        {
+         "title": "파일 전송",
+         "note": "지원 커넥터로 로컬 파일을 보낸다.",
+         "changed": true
+        },
+        {
+         "title": "첫 파일 확인",
+         "note": "커넥터별 첫 파일 전 Claude의 확인 요청에 답한다.",
+         "changed": true
+        }
+       ],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 16,
+      "title": "커넥터 제공 파일 저장",
+      "what": "커넥터가 제공하는 파일을 `~/.claude/projects` 아래 `connector-downloads`에 저장한다. 터미널·VS Code·데스크톱 앱에서 지원하지만 `-p`는 제외되며 Team·Enterprise에서는 소유자가 File transfers를 켜야 한다.",
+      "steps": [
+       "Team·Enterprise에서는 소유자가 File transfers를 켠다.",
+       "커넥터가 제공한 파일을 저장한다."
+      ],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [
+        {
+         "title": "파일 제공",
+         "note": "커넥터가 파일을 제공한다.",
+         "changed": false
+        },
+        {
+         "title": "파일 저장",
+         "note": "`~/.claude/projects` 아래 `connector-downloads`에 저장한다.",
+         "changed": true
+        }
+       ],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 17,
+      "title": "키보드로 effort 조절",
+      "what": "Shift+Up/Down으로 effort를 조절할 수 있으며 Apple Terminal에서는 Ctrl+X 다음 = 또는 -를 사용한다. 클라우드에서는 최신 모델만 지원하고 Claude 앱 게이트웨이와 텔레메트리를 끈 Claude API에서는 지원하지 않는다.",
+      "steps": [
+       "Shift+Up/Down을 누른다.",
+       "Apple Terminal에서는 Ctrl+X 다음 = 또는 -를 누른다."
+      ],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 18,
+      "title": "샌드박스 경로 확인",
+      "what": "`sandbox.filesystem.ask`가 추가된다. 지정한 경로는 프롬프트에서 허용할 때까지 샌드박스 명령이 열 수 없다.",
+      "steps": [
+       "`sandbox.filesystem.ask`에 경로를 지정한다.",
+       "해당 경로를 여는 프롬프트에서 허용한다."
+      ],
+      "terminal": {
+       "title": "",
+       "lines": [
+        {
+         "kind": "comment",
+         "text": "설정 키: `sandbox.filesystem.ask`"
+        }
+       ]
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 19,
+      "title": "중복 대화 재개 알림",
+      "what": "데스크톱 앱이나 다른 터미널에 아직 열린 대화를 터미널에서 재개하면 알림이 표시된다. 두 세션은 서로의 작업을 볼 수 없다는 점을 알린다.",
+      "steps": [
+       "데스크톱 앱이나 다른 터미널에 열린 대화를 터미널에서 재개한다.",
+       "서로의 작업을 볼 수 없다는 알림을 확인한다."
+      ],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [
+        {
+         "title": "대화 열림",
+         "note": "데스크톱 앱이나 다른 터미널에서 대화가 열려 있다.",
+         "changed": false
+        },
+        {
+         "title": "터미널 재개",
+         "note": "터미널에서 같은 대화를 재개하면 알림이 표시된다.",
+         "changed": true
+        }
+       ],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 20,
+      "title": "자동 메모리 한도 경고",
+      "what": "자동 메모리의 `MEMORY.md`가 200줄 또는 25KB 로드 한도를 넘으면 시작할 때 경고가 표시된다. `/status`에도 해당 내용이 표시된다.",
+      "steps": [
+       "시작 시 한도 초과 경고를 확인한다.",
+       "`/status`에서 한도 상태를 확인한다."
+      ],
+      "terminal": {
+       "title": "",
+       "lines": [
+        {
+         "kind": "cmd",
+         "text": "> /status"
+        }
+       ]
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 21,
+      "title": "전체 화면 가로 스크롤",
+      "what": "전체 화면에서 넓은 표와 코드 블록을 마우스로 가로 스크롤할 수 있다. 타사 제공처는 제외되며 `CLAUDE_CODE_HORIZONTAL_SCROLL=0`을 설정하면 줄바꿈한다.",
+      "steps": [
+       "전체 화면에서 넓은 표나 코드 블록을 마우스로 가로 스크롤한다.",
+       "줄바꿈하려면 `CLAUDE_CODE_HORIZONTAL_SCROLL=0`을 설정한다."
+      ],
+      "terminal": {
+       "title": "",
+       "lines": [
+        {
+         "kind": "comment",
+         "text": "줄바꿈 설정: `CLAUDE_CODE_HORIZONTAL_SCROLL=0`"
+        }
+       ]
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 22,
+      "title": "전체 화면 이미지 썸네일",
+      "what": "iTerm2 3.7.9 이상에서 전체 화면 대화 기록에 이미지 썸네일이 표시된다. tmux와 타사 제공처에서는 지원하지 않는다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 145,
+      "title": "VS Code 시스템 알림",
+      "what": "VS Code의 새 디자인에서 Claude가 사용자를 필요로 할 때 다른 창에 있으면 시스템 알림을 받을 수 있다. 선택 기능이며 `claudeCode.systemNotifications`로 켠다.",
+      "steps": [
+       "`claudeCode.systemNotifications`를 켠다.",
+       "다른 창에 있을 때 Claude의 알림을 받는다."
+      ],
+      "terminal": {
+       "title": "",
+       "lines": [
+        {
+         "kind": "comment",
+         "text": "설정 키: `claudeCode.systemNotifications`"
+        }
+       ]
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 146,
+      "title": "프롬프트 캐시 해제 경고",
+      "what": "VS Code에서 `DISABLE_PROMPT_CACHING`이 프롬프트 캐시를 끄면 닫을 수 있는 경고가 표시된다. `DISABLE_PROMPT_CACHING_OPUS` 같은 모델별 변수에도 적용된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 147,
+      "title": "허가 질문 숫자 응답",
+      "what": "VS Code 메시지 입력란에서 숫자 키로 허가 질문에 답하지 못하던 문제를 고친다. 숫자를 입력한 뒤 Enter를 눌러 확인한다.",
+      "steps": [
+       "메시지 입력란에 선택지 번호를 입력한다.",
+       "Enter를 눌러 확인한다."
+      ],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 148,
+      "title": "터미널 diff 수락 시 편집 보존",
+      "what": "VS Code에서 터미널 diff를 저장해 수락할 때 Claude의 편집이 사라지던 경우를 고친다. 파일에 입력해 둔 미저장 텍스트도 보존한다.",
+      "steps": [
+       "터미널 diff를 저장해 수락한다.",
+       "Claude의 편집과 파일의 미저장 텍스트가 유지되는지 확인한다."
+      ],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 149,
+      "title": "미전송 프롬프트 보존",
+      "what": "VS Code가 충돌하거나 닫혔다가 다시 열릴 때 사이드바의 미전송 프롬프트가 사라지던 문제를 고친다. 재실행 후에도 작성 중인 프롬프트가 유지된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 150,
+      "title": "되감기 후 원래 세션 동작 수정",
+      "what": "VS Code에서 되감은 프롬프트가 원래 세션에서 완료되던 문제를 고친다. 백그라운드 작업이 끝날 때 되감은 편집을 원래 세션에서 다시 적용하던 문제도 고친다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 151,
+      "title": "Rewind 기록과 상태 복원",
+      "what": "VS Code 창을 다시 연 뒤 Rewind 목록에서 압축 전 프롬프트가 빠지던 문제를 고친다. `/compact` 직후 되감기나 분기로 스킬과 `/goal`이 사라지던 문제도 고친다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 152,
+      "title": "되감기와 재로드의 모드 유지",
+      "what": "VS Code에서 세션 첫 프롬프트로 되감거나 분기할 때 plan mode가 사라지던 문제를 고친다. 미전송 메시지가 있는 새 세션을 다시 열거나 다른 창으로 옮길 때 auto mode로 바뀌던 문제도 고친다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 153,
+      "title": "VS Code 채팅 스크롤 위치",
+      "what": "VS Code에서 위로 스크롤한 뒤 허가 질문에 답하면 채팅이 끝으로 이동하던 문제를 고친다. 새 디자인에서 명령이 끝날 때 읽던 위치를 벗어나던 문제도 고친다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 154,
+      "title": "재시도 대기 표시",
+      "what": "VS Code의 새 디자인이 꺼져 있을 때 실패한 요청의 재시도 대기 상태가 표시되지 않던 문제를 고친다. 패널에서 그 상태를 확인할 수 있다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 155,
+      "title": "샌드박스 질문 중 입력 보존",
+      "what": "VS Code에서 차단된 명령 아래 샌드박스 질문에 초점이 있을 때 입력한 텍스트가 메시지 입력란으로 간다. 질문이 닫혀도 입력 내용이 사라지지 않는다.",
+      "steps": [
+       "차단된 명령 아래 샌드박스 질문에 초점을 둔다.",
+       "입력한 텍스트가 메시지 입력란에 유지된다."
+      ],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 156,
+      "title": "Session history의 새 탭",
+      "what": "VS Code 편집기 탭의 Session history에서 Claude가 작업 중인 세션을 선택하면 새 탭에 열린다. 새 탭을 닫아도 작업은 멈추지 않는다.",
+      "steps": [
+       "편집기 탭의 Session history에서 작업 중인 세션을 선택한다.",
+       "새 탭에서 열린 세션을 확인한다."
+      ],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     },
+     {
+      "index": 157,
+      "title": "VS Code 테마 글자색",
+      "what": "VS Code 새 디자인의 채팅 텍스트가 테마의 텍스트 색을 사용한다. 굵은 글자는 한 단계 더 진하게 표시된다.",
+      "steps": [],
+      "terminal": {
+       "title": "",
+       "lines": []
+      },
+      "desktop": {
+       "steps": [],
+       "before": "",
+       "after": ""
+      },
+      "screenshot_id": "",
+      "notable": false
+     }
+    ]
+   }
   },
   {
    "id": "claude-code@2.1.353",
