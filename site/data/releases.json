@@ -1,6 +1,150 @@
 {
- "generatedAt": "2026-12-22T23:16:01.853Z",
+ "generatedAt": "2026-12-23T06:12:39.536Z",
  "releases": [
+  {
+   "id": "claude-code@2.1.357",
+   "tool": "claude-code",
+   "version": "2.1.357",
+   "date": "2026-12-23T02:55:03.622Z",
+   "prerelease": false,
+   "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21357",
+   "items": [
+    {
+     "cat": "changed",
+     "text": "Bug fixes and reliability improvements",
+     "surfaces": [
+      "cli"
+     ]
+    }
+   ],
+   "hash": "c5a5ee9c7fc5",
+   "ko": null
+  },
+  {
+   "id": "codex@rust-v0.180.0",
+   "tool": "codex",
+   "version": "0.180.0",
+   "date": "2026-12-23T01:47:07Z",
+   "prerelease": false,
+   "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+   "source": "github-releases",
+   "items": [
+    {
+     "cat": "new",
+     "text": "Set reasoning effort with `--effort` in `codex exec` and `codex review`. Local runs also support `--verbosity` and `--reasoning-summary`.",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "new",
+     "text": "Control service tier, approval reviewer, web search, and memory reads directly from local `codex exec` commands.",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "new",
+     "text": "Eligible `workspace-write` sessions now default to automatic approval review, while respecting explicit reviewer choices and managed policies.",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "new",
+     "text": "Codex can follow long-running MCP tasks to completion and display live progress in the TUI and `codex exec`.",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "new",
+     "text": "Start a new session, resume a thread by name or ID, or open settings while a turn is running.",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "new",
+     "text": "Open file links from either chat in split view, with local documents and media opening in their desktop apps and source locations staying in the sidebar.",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Fixed `/export` silently omitting messages when conversation history was only partially loaded.",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Reopening a disconnected Cloud thread now avoids resending confirmed messages and preserves interrupted input for review.",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Automatic context compaction now accounts for incoming prompt text before starting a turn, reducing context overflows.",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Fixed Enter and Backspace not working correctly in external editors on Windows.",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Corrected right-to-left rendering for Markdown tables and prose containing inline hex colors.",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "fixed",
+     "text": "Fixed Linux sandbox permission enforcement across symlinks and bind mounts, and prevented concurrent sandbox runs from removing mount points still in use.",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "Added configuration examples for applying shared OpenTelemetry resource attributes to logs, traces, and metrics.",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "Documented how app-server clients receive progress updates for long-running MCP tasks.",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "Reduced project configuration discovery overhead by reusing Git checkout lookups and checking configuration directories concurrently.",
+     "surfaces": [
+      "cli"
+     ]
+    },
+    {
+     "cat": "changed",
+     "text": "Enabled rotating TUI diagnostic logs by default and included recent session logs in diagnostic reports.",
+     "surfaces": [
+      "cli"
+     ]
+    }
+   ],
+   "hash": "c124de511c39",
+   "ko": null
+  },
   {
    "id": "claude-code@2.1.356",
    "tool": "claude-code",
